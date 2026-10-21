@@ -1,0 +1,29 @@
+// Shared by the page modules: breakpoints and placeholders only, so this
+// file never outputs CSS by itself. Colours are CSS variables from
+// app/globals.scss (var(--surface), var(--text)…), so every theme works.
+
+$phone: 600px;
+$tablet: 900px;
+
+%button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 600;
+  text-align: center;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+%display {
+  font-family: var(--font-display);
+  font-weight: 700;
+}

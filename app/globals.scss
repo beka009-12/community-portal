@@ -1,0 +1,151 @@
+// Colour tokens. Components use these names, never raw hex, so a theme is
+// just another set of values. Light is the default; html[data-theme] is set
+// by THEME_SCRIPT (src/lib/theme.ts) before the first paint.
+
+@mixin dark-tokens {
+  --bg: #0e0f12;
+  --surface: #17181c;
+  --surface-2: #202127;
+  --text: #f2f2f4;
+  --text-2: #c4c6cc;
+  --muted: #9a9da6;
+  --line: #2a2c33;
+  --line-strong: #3a3d45;
+
+  --accent: #3d57ff;
+  --accent-hover: #2f4bff;
+  --accent-text: #8a9bff;
+  --accent-soft: #1e2452;
+  --on-accent: #ffffff;
+  --on-accent-2: #eef0ff;
+
+  --inverse: #e9e9ec;
+  --on-inverse: #111214;
+  --on-inverse-2: #3a3d44;
+  --on-inverse-muted: #5b5e66;
+
+  --success: #6fd391;
+  --success-bg: #163423;
+  --danger: #ff8a8a;
+  --danger-bg: #2a1517;
+  --danger-line: #5c2a2e;
+
+  --hover: rgba(255, 255, 255, 0.08);
+  --focus-ring: rgba(138, 155, 255, 0.3);
+  --shadow: rgba(0, 0, 0, 0.6);
+
+  color-scheme: dark;
+}
+
+:root {
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --surface-2: #f1f0eb;
+  --text: #111214;
+  --text-2: #3a3d44;
+  --muted: #5b5e66;
+  --line: #e2e0d9;
+  --line-strong: #d6d3ca;
+
+  // --accent fills buttons (white text on it), --accent-text is accent-coloured
+  // text and icons on a surface. Same in light, apart in dark for contrast.
+  --accent: #2f4bff;
+  --accent-hover: #1a2fc2;
+  --accent-text: #2f4bff;
+  --accent-soft: #e4e8ff;
+  --on-accent: #ffffff;
+  --on-accent-2: #e4e8ff;
+
+  // The contrasting block: dark on the light theme, light on the dark one.
+  --inverse: #111214;
+  --on-inverse: #ffffff;
+  --on-inverse-2: #c9cbd1;
+  --on-inverse-muted: #a9acb4;
+
+  --success: #1f7a3f;
+  --success-bg: #e3f4e8;
+  --danger: #c81e1e;
+  --danger-bg: #fdf0f0;
+  --danger-line: #f3c4c4;
+
+  --hover: rgba(17, 18, 20, 0.06);
+  --focus-ring: rgba(47, 75, 255, 0.15);
+  --shadow: rgba(17, 18, 20, 0.25);
+
+  --font-display: var(--font-unbounded), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  @include dark-tokens;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    @include dark-tokens;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  outline: none;
+  border: none;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  @media (max-width: 1450px) {
+    padding: 0 20px;
+  }
+}
+
+button,
+svg,
+a {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

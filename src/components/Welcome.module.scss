@@ -1,0 +1,716 @@
+@use "../styles/portal" as *;
+
+.Welcome {
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+// Declared before the blocks below, so their padding-top/bottom win.
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+
+  @media (max-width: $phone) {
+    padding: 0 16px;
+  }
+}
+
+/* Header */
+
+.header {
+  border-bottom: 1px solid var(--line);
+}
+
+.headerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.mark {
+  width: 38px;
+  height: auto;
+}
+
+.brandName {
+  @extend %display;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+.brandChip {
+  padding: 3px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+
+  @media (max-width: 720px) {
+    display: none;
+  }
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+// The hero repeats this link right below, so phones keep only "Войти".
+.navLink {
+  @extend %button;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-weight: 500;
+
+  &:hover {
+    background: var(--hover);
+  }
+
+  @media (max-width: 480px) {
+    display: none;
+  }
+}
+
+.navLogin {
+  @extend %button;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--on-accent);
+
+  &:hover {
+    background: var(--accent-hover);
+  }
+}
+
+/* Hero */
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 56px;
+  padding-top: 88px;
+  padding-bottom: 72px;
+
+  @media (max-width: $phone) {
+    gap: 40px;
+    padding-top: 40px;
+    padding-bottom: 48px;
+  }
+}
+
+.heroText {
+  display: flex;
+  flex: 999 1 520px;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+
+  @media (max-width: $phone) {
+    gap: 20px;
+  }
+}
+
+.badge {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.title {
+  @extend %display;
+  font-size: clamp(30px, 5vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  overflow-wrap: break-word;
+}
+
+.lead {
+  max-width: 600px;
+  font-size: 19px;
+  color: var(--text-2);
+
+  @media (max-width: $phone) {
+    font-size: 17px;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.primary,
+.secondary {
+  @extend %button;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 14px;
+
+  @media (max-width: $phone) {
+    flex: 1 1 100%;
+  }
+}
+
+.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+
+  &:hover {
+    background: var(--accent-hover);
+  }
+}
+
+.secondary {
+  border: 1.5px solid var(--text);
+  background: var(--surface);
+
+  &:hover {
+    background: var(--inverse);
+    color: var(--on-inverse);
+  }
+}
+
+// A sketch of the cabinet, not real data.
+.preview {
+  position: relative;
+  flex: 1 1 340px;
+  min-width: 0;
+  max-width: 440px;
+  padding: 24px 0;
+}
+
+.previewGlow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 78%;
+  height: 70%;
+  border-radius: 28px;
+  background: var(--accent);
+  opacity: 0.12;
+}
+
+.previewCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: 0 24px 48px -24px var(--shadow);
+}
+
+.previewHead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.previewAvatar {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--text);
+}
+
+.previewLines {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lineDark,
+.lineLight {
+  display: block;
+  height: 10px;
+  border-radius: 6px;
+}
+
+.lineDark {
+  background: var(--text-2);
+
+  .previewLines & {
+    height: 12px;
+    background: var(--text);
+  }
+}
+
+.lineLight {
+  background: var(--line-strong);
+}
+
+.active,
+.roleLead,
+.roleMember {
+  flex: none;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.active {
+  padding: 4px 10px;
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.roleLead {
+  padding: 3px 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.roleMember {
+  padding: 3px 10px;
+  background: var(--line);
+  color: var(--text-2);
+}
+
+.previewTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  span {
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    font-size: 12px;
+    font-weight: 500;
+  }
+}
+
+.previewList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.previewCaption {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.previewRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+/* Stats */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--line);
+
+  @media (max-width: $tablet) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// dt comes first for screen readers; the number shows on top.
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 28px 24px;
+  background: var(--surface);
+
+  @media (max-width: $phone) {
+    padding: 20px 16px;
+  }
+}
+
+.statValue {
+  @extend %display;
+  font-size: clamp(28px, 4vw, 40px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.statLabel {
+  color: var(--muted);
+}
+
+/* Sections */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-top: 104px;
+
+  @media (max-width: $phone) {
+    gap: 24px;
+    padding-top: 72px;
+  }
+}
+
+.heading {
+  @extend %display;
+  font-size: clamp(26px, 3.4vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.headingRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+
+  .muted {
+    max-width: 420px;
+  }
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Who are you */
+
+.audience {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 20px;
+}
+
+.memberCard,
+.clientCard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 36px;
+  border-radius: 24px;
+
+  @media (max-width: $phone) {
+    padding: 24px;
+  }
+}
+
+.cardIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+}
+
+.cardTitle {
+  @extend %display;
+  font-size: clamp(20px, 2vw, 24px);
+  line-height: 1.2;
+}
+
+.perks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+.check {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+}
+
+.cardButton {
+  @extend %button;
+  min-height: 52px;
+  margin-top: auto;
+  padding: 0 20px;
+  border-radius: 14px;
+}
+
+.cardNote {
+  font-size: 14px;
+}
+
+.memberCard {
+  border: 1px solid var(--line);
+  background: var(--surface);
+
+  p {
+    color: var(--text-2);
+  }
+
+  .cardIcon {
+    background: var(--inverse);
+    color: var(--on-inverse);
+  }
+
+  .check {
+    color: var(--accent-text);
+  }
+
+  .cardButton {
+    background: var(--accent);
+    color: var(--on-accent);
+
+    &:hover {
+      background: var(--accent-hover);
+    }
+  }
+
+  .cardNote {
+    color: var(--muted);
+  }
+}
+
+// The contrasting card: dark on the light theme, light on the dark one.
+.clientCard {
+  background: var(--inverse);
+  color: var(--on-inverse);
+
+  p {
+    color: var(--on-inverse-2);
+  }
+
+  .cardIcon {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  .cardButton {
+    background: var(--surface);
+    color: var(--text);
+
+    &:hover {
+      background: var(--line);
+    }
+  }
+
+  .cardNote {
+    color: var(--on-inverse-muted);
+  }
+
+  :focus-visible {
+    outline-color: var(--on-inverse);
+  }
+}
+
+/* What's inside */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: 20px;
+}
+
+.feature {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+
+  @media (max-width: $phone) {
+    padding: 24px;
+  }
+}
+
+.featureIcon {
+  display: flex;
+  color: var(--accent-text);
+}
+
+.featureTitle {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Steps */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: 20px;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 2px solid var(--text);
+}
+
+.stepNumber {
+  @extend %display;
+  font-size: 15px;
+  color: var(--accent-text);
+}
+
+/* Banner for clients */
+
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: clamp(28px, 5vw, 64px);
+  border-radius: 28px;
+  background: var(--accent);
+  color: var(--on-accent);
+
+  @media (max-width: $phone) {
+    gap: 24px;
+    border-radius: 20px;
+  }
+
+  :focus-visible {
+    outline-color: var(--on-accent);
+  }
+}
+
+.bannerText {
+  display: flex;
+  flex: 999 1 480px;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+
+  p {
+    font-size: 18px;
+    color: var(--on-accent-2);
+
+    @media (max-width: $phone) {
+      font-size: 16px;
+    }
+  }
+}
+
+.bannerTitle {
+  @extend %display;
+  font-size: clamp(24px, 3vw, 40px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+// A white button on the blue banner in both themes.
+.bannerButton {
+  @extend %button;
+  flex: none;
+  min-height: 56px;
+  padding: 0 28px;
+  border-radius: 16px;
+  background: var(--on-accent);
+  color: #111214;
+  font-size: 17px;
+
+  &:hover {
+    background: var(--on-accent-2);
+  }
+
+  @media (max-width: $phone) {
+    flex: 1 1 100%;
+  }
+}
+
+/* Footer */
+
+.footer {
+  padding-top: 72px;
+  padding-bottom: 32px;
+}
+
+.footerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.footerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: var(--text);
+    }
+  }
+}

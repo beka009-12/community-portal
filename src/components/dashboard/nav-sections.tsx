@@ -1,0 +1,55 @@
+import type { ReactNode } from "react";
+import {
+  MembersIcon,
+  OverviewIcon,
+  ProfileIcon,
+  ProjectsIcon,
+  RequestsIcon,
+  ResumeIcon,
+  TeamsIcon,
+} from "@/src/ui/icons";
+
+export type DashboardArea = "account" | "admin";
+
+export interface DashboardLink {
+  href: string;
+  label: string;
+  icon: ReactNode;
+  count?: number;
+  // Accent badge = needs attention; plain number = just a total.
+  alert?: boolean;
+}
+
+export interface DashboardSection {
+  label: string;
+  homeHref: string;
+  navLabel: string;
+  links: DashboardLink[];
+}
+
+// One frame, two menus: what a member works with, and what the admin manages.
+export const NAV_SECTIONS: Record<DashboardArea, DashboardSection> = {
+  account: {
+    label: "кабинет",
+    homeHref: "/account",
+    navLabel: "Разделы кабинета",
+    links: [
+      { href: "/account", label: "Профиль", icon: <ProfileIcon /> },
+      { href: "/account/resume", label: "Резюме", icon: <ResumeIcon /> },
+      { href: "/account/projects", label: "Мои проекты", icon: <ProjectsIcon /> },
+      { href: "/account/teams", label: "Мои команды", icon: <TeamsIcon /> },
+    ],
+  },
+  admin: {
+    label: "админка",
+    homeHref: "/admin",
+    navLabel: "Разделы админки",
+    links: [
+      { href: "/admin", label: "Обзор", icon: <OverviewIcon /> },
+      { href: "/admin/users", label: "Пользователи", icon: <MembersIcon /> },
+      { href: "/admin/teams", label: "Команды", icon: <TeamsIcon /> },
+      { href: "/admin/projects", label: "Проекты", icon: <ProjectsIcon /> },
+      { href: "/admin/requests", label: "Заявки", icon: <RequestsIcon /> },
+    ],
+  },
+};

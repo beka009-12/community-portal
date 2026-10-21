@@ -1,0 +1,20 @@
+@use "../../styles/portal" as *;
+
+.PageHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.title {
+  @extend %display;
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.description {
+  max-width: 60ch;
+  color: var(--muted);
+}

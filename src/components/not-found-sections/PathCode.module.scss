@@ -1,0 +1,61 @@
+// Spans the whole screen width so the path enters and leaves at the edges;
+// the page clips the overflow.
+.PathCode {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.05em;
+  width: 100vw;
+  font-family: var(--font-display);
+  font-size: clamp(96px, 22vw, 232px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--text);
+}
+
+// Both halves meet at the node in the exact centre. `translate` centres the
+// line without touching `transform`, which motion uses to draw it in.
+.built,
+.unbuilt {
+  position: absolute;
+  top: 50%;
+  height: max(3px, 0.028em);
+  translate: 0 -50%;
+}
+
+.built {
+  left: 0;
+  right: 50%;
+  background: var(--accent-text);
+  transform-origin: left center;
+}
+
+.unbuilt {
+  left: 50%;
+  right: 0;
+  background: repeating-linear-gradient(to right, var(--line-strong) 0 0.09em, transparent 0.09em 0.18em);
+}
+
+// The page colour behind the glyphs hides the line, so it reads as passing
+// behind the digits.
+.digit {
+  position: relative;
+  z-index: 1;
+  padding: 0 0.04em;
+  background: var(--bg);
+}
+
+.node {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 0.6em;
+  height: 0.6em;
+  margin: 0 0.04em;
+  border: max(4px, 0.055em) solid var(--accent-text);
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: 0 0 0 0.07em var(--accent-soft);
+}

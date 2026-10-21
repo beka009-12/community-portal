@@ -1,0 +1,110 @@
+"use client";
+
+import { type FC, type ReactNode, useSyncExternalStore } from "react";
+import { THEME_STORAGE_KEY, isTheme, type Theme } from "@/src/lib/theme";
+import scss from "./ThemeSwitcher.module.scss";
+
+const CHANGE_EVENT = "mc-theme-change";
+
+const subscribe = (onChange: () => void) => {
+  window.addEventListener(CHANGE_EVENT, onChange);
+  return () => window.removeEventListener(CHANGE_EVENT, onChange);
+};
+
+// The <head> script has already put the saved theme on <html>.
+const readTheme = (): Theme => {
+  const value = document.documentElement.dataset.theme;
+  return isTheme(value) ? value : "light";
+};
+
+// The server can't know the choice: no button is pressed until hydration.
+const readServerTheme = (): Theme | null => null;
+
+function applyTheme(theme: Theme) {
+  document.documentElement.dataset.theme = theme;
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch {
+    // Storage is blocked: the theme still applies until the page reloads.
+  }
+  window.dispatchEvent(new Event(CHANGE_EVENT));
+}
+
+interface IOption {
+  value: Theme;
+  label: string;
+  icon: ReactNode;
+}
+
+const OPTIONS: IOption[] = [
+  {
+    value: "light",
+    label: "Светлая",
+    icon: (
+      <>
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+      </>
+    ),
+  },
+  {
+    value: "dark",
+    label: "Тёмная",
+    icon: <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" />,
+  },
+  {
+    value: "system",
+    label: "Системная",
+    icon: (
+      <>
+        <rect x="3" y="4" width="18" height="12" rx="2" />
+        <path d="M8 20h8M12 16v4" />
+      </>
+    ),
+  },
+];
+
+interface IThemeSwitcherProps {
+  // Icons only, at any width: for narrow spots like the cabinet sidebar.
+  compact?: boolean;
+}
+
+const ThemeSwitcher: FC<IThemeSwitcherProps> = ({ compact = false }) => {
+  const current = useSyncExternalStore(subscribe, readTheme, readServerTheme);
+
+  return (
+    <div
+      className={`${scss.switcher} ${compact ? scss.compact : ""}`}
+      role="group"
+      aria-label="Тема оформления"
+    >
+      {OPTIONS.map((option) => (
+        <button
+          key={option.value}
+          type="button"
+          className={scss.option}
+          aria-pressed={current === option.value}
+          title={compact ? option.label : undefined}
+          onClick={() => applyTheme(option.value)}
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            {option.icon}
+          </svg>
+          <span className={scss.label}>{option.label}</span>
+        </button>
+      ))}
+    </div>
+  );
+};
+
+export default ThemeSwitcher;

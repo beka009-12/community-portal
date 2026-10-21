@@ -1,0 +1,22 @@
+.ComingSoon {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 640px;
+  padding: 32px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 20px;
+  background: var(--surface);
+
+  @media (max-width: 600px) {
+    padding: 24px 20px;
+  }
+}
+
+.title {
+  font-weight: 600;
+}
+
+.text {
+  color: var(--muted);
+}

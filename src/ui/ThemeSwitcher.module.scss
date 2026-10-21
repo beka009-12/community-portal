@@ -1,0 +1,74 @@
+@use "../styles/portal" as *;
+
+.switcher {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    color: var(--text);
+  }
+
+  &[aria-pressed="true"] {
+    background: var(--inverse);
+    color: var(--on-inverse);
+  }
+
+  @media (max-width: $phone) {
+    padding: 0 10px;
+  }
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// Phones show icons only; the text stays for screen readers.
+.label {
+  @media (max-width: $phone) {
+    @include visually-hidden;
+  }
+}
+
+// Fills its spot with three equal icon buttons.
+.compact {
+  display: flex;
+
+  .option {
+    flex: 1;
+    padding: 0;
+  }
+
+  .label {
+    @include visually-hidden;
+  }
+}

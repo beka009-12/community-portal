@@ -1,0 +1,282 @@
+@use "../styles/portal" as *;
+
+$split: 960px;
+
+.Login {
+  display: grid;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.55;
+
+  @media (min-width: $split) {
+    grid-template-columns: minmax(380px, 5fr) 7fr;
+  }
+}
+
+.mark {
+  width: 38px;
+  height: auto;
+}
+
+/* Side panel: desktop only, phones go straight to the form */
+
+.panel {
+  display: none;
+
+  @media (min-width: $split) {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    height: 100dvh;
+    padding: 32px 48px 40px;
+    overflow: hidden;
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  :focus-visible {
+    outline-color: var(--on-accent);
+  }
+}
+
+.brand {
+  display: flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  border-radius: 10px;
+
+  // The blue logo would vanish on the blue panel.
+  .mark {
+    filter: brightness(0) invert(1);
+  }
+}
+
+.brandName {
+  @extend %display;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+.panelText {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: auto;
+}
+
+.panelTitle {
+  @extend %display;
+  max-width: 12ch;
+  font-size: clamp(30px, 3vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.perks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+  font-size: 17px;
+  color: var(--on-accent-2);
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 3px;
+    color: var(--on-accent);
+  }
+}
+
+// Member cards fanned out, running off the panel's right edge.
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-right: -48px;
+}
+
+.member {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 18px 0 0 18px;
+  background: var(--surface);
+  box-shadow: 0 16px 32px -20px rgba(6, 14, 70, 0.6);
+
+  &:nth-child(2) {
+    margin-left: 32px;
+  }
+
+  &:nth-child(3) {
+    margin-left: 64px;
+  }
+}
+
+.avatar {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--text);
+}
+
+.lines {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+
+  span {
+    height: 10px;
+    border-radius: 6px;
+    background: var(--line-strong);
+
+    &:first-child {
+      width: 70%;
+      background: var(--text-2);
+    }
+
+    &:last-child {
+      width: 45%;
+    }
+  }
+}
+
+.role {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-text);
+
+  .member:first-child & {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+}
+
+/* Form side */
+
+.main {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 16px 40px;
+
+  @media (min-width: $split) {
+    padding: 32px 48px 48px;
+  }
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  @media (min-width: $split) {
+    justify-content: flex-start;
+  }
+}
+
+// The panel carries the logo on desktop.
+.mobileBrand {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  border-radius: 10px;
+
+  @media (min-width: $split) {
+    display: none;
+  }
+}
+
+.back {
+  @extend %button;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px 0 12px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 15px;
+  font-weight: 500;
+
+  &:hover {
+    border-color: var(--text);
+  }
+}
+
+// Top-anchored, not centred: errors appearing in the form don't move the heading.
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding-top: clamp(24px, 9vh, 104px);
+}
+
+.card {
+  width: 100%;
+  padding: 40px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: 0 24px 48px -32px var(--shadow);
+
+  @media (max-width: $phone) {
+    padding: 28px 20px;
+    border-radius: 20px;
+  }
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.title {
+  @extend %display;
+  margin-bottom: 10px;
+  font-size: clamp(26px, 4vw, 34px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  margin-bottom: 28px;
+  color: var(--muted);
+}
+
+.note {
+  font-size: 14px;
+  text-align: center;
+  color: var(--muted);
+}

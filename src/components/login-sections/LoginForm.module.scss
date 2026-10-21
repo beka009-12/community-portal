@@ -1,0 +1,172 @@
+@use "../../styles/portal" as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  label {
+    font-size: 14px;
+    font-weight: 600;
+  }
+}
+
+// Input with an icon on the left; the icon turns blue while the field is in use.
+.control {
+  position: relative;
+
+  // 16px keeps iOS from zooming into the field.
+  input {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 14px 12px 46px;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+
+    &:hover {
+      border-color: var(--muted);
+    }
+
+    &:focus-visible {
+      outline: none;
+      border-color: var(--accent-text);
+      box-shadow: 0 0 0 4px var(--focus-ring);
+    }
+
+    &[aria-invalid="true"] {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+  }
+
+  &:focus-within .icon {
+    color: var(--accent-text);
+  }
+}
+
+.icon {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  color: var(--muted);
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: color 0.2s ease;
+}
+
+// The password field also has the show/hide button on the right.
+.control:has(.toggle) input {
+  padding-right: 52px;
+}
+
+.error {
+  font-size: 13px;
+  color: var(--danger);
+}
+
+.hint {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.toggle {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--text);
+  }
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--danger-line);
+  border-radius: 12px;
+  background: var(--danger-bg);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--danger);
+}
+
+.alertIcon {
+  flex: none;
+  margin-top: 1px;
+}
+
+.submit {
+  @extend %button;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 4px;
+  border-radius: 14px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-body);
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 12px 24px -12px rgba(47, 75, 255, 0.6);
+
+  &:hover:not(:disabled) {
+    background: var(--accent-hover);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: progress;
+  }
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// globals.scss cuts animations to ~0 under reduced motion; a frozen
+// spinner would read as a hang, so this one keeps turning, slowly.
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2s !important;
+  }
+}
