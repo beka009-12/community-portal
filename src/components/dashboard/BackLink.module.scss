@@ -1,0 +1,13 @@
+.BackLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 8px;
+  font-size: 15px;
+  color: var(--muted);
+
+  &:hover {
+    color: var(--text);
+  }
+}

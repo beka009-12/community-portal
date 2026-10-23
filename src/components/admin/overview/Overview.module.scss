@@ -1,0 +1,107 @@
+@use "../../../styles/portal" as *;
+
+.alert {
+  margin-bottom: 24px;
+}
+
+// KPI row: one number per tile, each opens its section.
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--muted);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px var(--focus-ring);
+  }
+}
+
+.tileLabel {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.tileValue {
+  @extend %display;
+  font-size: 34px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.tileCaption {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.more {
+  align-self: flex-start;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.statuses {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  list-style: none;
+}
+
+.status {
+  display: grid;
+  grid-template-columns: minmax(110px, 170px) 1fr minmax(3ch, auto);
+  align-items: center;
+  gap: 14px;
+  font-size: 15px;
+}
+
+.statusLink {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+// Single hue: the job is magnitude, the status name is the label.
+.meter {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--surface-2);
+}
+
+.meterFill {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--accent);
+}
+
+.statusCount {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}

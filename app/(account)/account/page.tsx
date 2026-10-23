@@ -1,17 +1,11 @@
 import type { Metadata } from "next";
-import ComingSoon from "@/src/components/dashboard/ComingSoon";
-import PageHeader from "@/src/components/dashboard/PageHeader";
+import Account from "@/src/components/Account";
 
 export const metadata: Metadata = {
   title: "Профиль — Motion Community",
 };
 
 const page = () => {
-  return (
-    <>
-      <PageHeader title="Профиль" description="Имя, должность, «о себе», навыки и ссылки. Заполненный профиль попадает на витрину сообщества." />
-      <ComingSoon>Здесь можно будет редактировать профиль и загрузить аватар.</ComingSoon>
-    </>
-  );
+  return <Account />;
 };
 export default page;

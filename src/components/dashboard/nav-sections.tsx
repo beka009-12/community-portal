@@ -8,6 +8,7 @@ import {
   ResumeIcon,
   TeamsIcon,
 } from "@/src/ui/icons";
+import type { NavBadgeKind } from "./NavBadge";
 
 export type DashboardArea = "account" | "admin";
 
@@ -18,6 +19,8 @@ export interface DashboardLink {
   count?: number;
   // Accent badge = needs attention; plain number = just a total.
   alert?: boolean;
+  // A live number the badge fetches itself (see NavBadge).
+  badge?: NavBadgeKind;
 }
 
 export interface DashboardSection {
@@ -49,7 +52,7 @@ export const NAV_SECTIONS: Record<DashboardArea, DashboardSection> = {
       { href: "/admin/users", label: "Пользователи", icon: <MembersIcon /> },
       { href: "/admin/teams", label: "Команды", icon: <TeamsIcon /> },
       { href: "/admin/projects", label: "Проекты", icon: <ProjectsIcon /> },
-      { href: "/admin/requests", label: "Заявки", icon: <RequestsIcon /> },
+      { href: "/admin/requests", label: "Заявки", icon: <RequestsIcon />, badge: "new-requests" },
     ],
   },
 };

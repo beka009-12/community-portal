@@ -1,0 +1,44 @@
+import { z } from "zod";
+import { MePosition } from "@/src/api/generated/models";
+import { IMAGE_ACCEPT, MAX_FILE_BYTES, nullableUrl, optionalEmail, optionalText, parseForm, requiredText } from "./form";
+
+const POSITIONS = Object.values(MePosition) as [MePosition, ...MePosition[]];
+
+// PATCH me/. username, role and status aren't fields here: the API ignores them anyway.
+const profileSchema = z.object({
+  first_name: requiredText(1, 150, "Имя"),
+  last_name: requiredText(1, 150, "Фамилия"),
+  position: z.enum(POSITIONS, "Выберите направление"),
+  email: optionalEmail(),
+  skills: optionalText(500),
+  bio: optionalText(2000),
+  github: nullableUrl(),
+  linkedin: nullableUrl(),
+  portfolio: nullableUrl(),
+});
+
+// The API checks the rest (common passwords, similarity to the login).
+const passwordChangeSchema = z
+  .object({
+    old_password: z.string().min(1, "Введите текущий пароль"),
+    new_password: z.string().min(8, "Минимум 8 символов").max(128, "Не больше 128 символов"),
+    new_password_repeat: z.string(),
+  })
+  .refine((data) => data.new_password === data.new_password_repeat, {
+    path: ["new_password_repeat"],
+    message: "Пароли не совпадают",
+  })
+  .transform(({ old_password, new_password }) => ({ old_password, new_password }));
+
+export type ProfileValues = z.infer<typeof profileSchema>;
+export const PROFILE_FIELDS = Object.keys(profileSchema.shape) as (keyof ProfileValues)[];
+
+export const parseProfile = (formData: FormData) => parseForm(profileSchema, formData);
+export const parsePasswordChange = (formData: FormData) => parseForm(passwordChangeSchema, formData);
+
+// null: the file can go to the API.
+export function avatarError(file: File): string | null {
+  if (!IMAGE_ACCEPT.split(",").includes(file.type)) return "Нужна картинка в JPG, PNG или WebP";
+  if (file.size > MAX_FILE_BYTES) return "Файл больше 5 МБ";
+  return null;
+}

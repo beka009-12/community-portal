@@ -1,0 +1,78 @@
+"use client";
+
+import { type FC, type ReactNode, useEffect, useId, useRef } from "react";
+import { CloseIcon } from "./icons";
+import scss from "./Dialog.module.scss";
+
+interface IDialogProps {
+  open: boolean;
+  title: string;
+  onClose: () => void;
+  // Off for dialogs whose inputs aren't drafts, like a search box.
+  confirmDiscard?: boolean;
+  children: ReactNode;
+}
+
+const DISCARD_QUESTION = "Закрыть без сохранения? Введённое пропадёт.";
+
+// Native <dialog> + showModal(): focus trap, Esc and the top layer for free.
+// `open` is the source of truth; the children mount only while it's open,
+// so every opening starts with a clean form.
+const Dialog: FC<IDialogProps> = ({ open, title, onClose, confirmDiscard = true, children }) => {
+  const ref = useRef<HTMLDialogElement>(null);
+  // Something was typed since opening: a stray Esc or backdrop click
+  // asks before throwing it away. A save closes through `open` instead.
+  const touched = useRef(false);
+  const titleId = useId();
+
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+    if (open && !dialog.open) {
+      touched.current = false;
+      dialog.showModal();
+    }
+    if (!open && dialog.open) dialog.close();
+  }, [open]);
+
+  const requestClose = () => {
+    if (confirmDiscard && touched.current && !window.confirm(DISCARD_QUESTION)) return;
+    onClose();
+  };
+
+  return (
+    <dialog
+      ref={ref}
+      className={scss.Dialog}
+      aria-labelledby={titleId}
+      onInput={() => {
+        touched.current = true;
+      }}
+      onCancel={(event) => {
+        // Esc: decide here instead of letting the browser close it.
+        event.preventDefault();
+        requestClose();
+      }}
+      // Keeps `open` in sync if the browser closes it anyway.
+      onClose={onClose}
+      onClick={(event) => {
+        // A click on the backdrop lands on the <dialog> itself.
+        if (event.target === ref.current) requestClose();
+      }}
+    >
+      <div className={scss.inner}>
+        <header className={scss.head}>
+          <h2 id={titleId} className={scss.title}>
+            {title}
+          </h2>
+          <button type="button" className={scss.close} onClick={requestClose} aria-label="Закрыть">
+            <CloseIcon />
+          </button>
+        </header>
+        {open && children}
+      </div>
+    </dialog>
+  );
+};
+
+export default Dialog;

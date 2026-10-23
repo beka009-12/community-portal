@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import ComingSoon from "@/src/components/dashboard/ComingSoon";
 import PageHeader from "@/src/components/dashboard/PageHeader";
+import MyTeams from "@/src/components/teams-sections/MyTeams";
 
 export const metadata: Metadata = {
   title: "Мои команды — Motion Community",
@@ -9,8 +9,8 @@ export const metadata: Metadata = {
 const page = () => {
   return (
     <>
-      <PageHeader title="Мои команды" description="Команды, в которых вы состоите, и их состав." />
-      <ComingSoon>Здесь появится список ваших команд. Тимлид сможет добавлять участников.</ComingSoon>
+      <PageHeader title="Мои команды" description="Команды, в которых вы состоите, и ваша роль в каждой." />
+      <MyTeams />
     </>
   );
 };

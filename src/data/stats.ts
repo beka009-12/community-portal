@@ -1,11 +1,8 @@
 // Shape of GET /api/{lang}/stats/ (API.md). Mock numbers until the new API
 // ships; then the welcome page reads the real endpoint instead.
-export interface Stats {
-  members_count: number;
-  teams_count: number;
-  projects_count: number;
-  companies_count: number;
-}
+import type { Stats } from "@/src/api/stats";
+
+export type { Stats };
 
 export const MOCK_STATS: Stats = {
   members_count: 48,

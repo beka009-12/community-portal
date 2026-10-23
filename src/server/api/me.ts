@@ -1,0 +1,30 @@
+import "server-only";
+import { cache } from "react";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+import { LOGIN_PATH } from "@/src/server/auth/routes";
+import { readTokens } from "@/src/server/auth/session";
+import { ApiError, apiJson } from "./client";
+
+// The part of GET me/ the cabinet frame shows.
+const meSummarySchema = z.object({
+  username: z.string(),
+  first_name: z.string(),
+  last_name: z.string(),
+});
+
+export type MeSummary = z.infer<typeof meSummarySchema>;
+
+// null: the API couldn't answer, so the frame renders without the name.
+export const getMe = cache(async (): Promise<MeSummary | null> => {
+  const { access } = await readTokens();
+  try {
+    return await apiJson("/me/", meSummarySchema, { token: access });
+  } catch (error) {
+    // proxy.ts has just refreshed the token, so 401 means it was revoked:
+    // /login verifies it, clears the cookies and shows the form.
+    if (error instanceof ApiError && error.status === 401) redirect(LOGIN_PATH);
+    console.error("GET me/ failed", error);
+    return null;
+  }
+});

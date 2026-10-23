@@ -37,6 +37,9 @@ async function forward(request: Request, ctx: RouteContext<"/bff/[...path]">): P
   if (!LANGUAGES.has(language) || path.length === 0 || path.some((part) => part === "." || part === "..")) {
     return detail(404, "Не найдено");
   }
+  // auth/* answers with tokens in the body: through here they'd reach page
+  // JavaScript. Login, refresh and logout live in Server Actions and proxy.ts.
+  if (path[0] === "auth") return detail(404, "Не найдено");
   if (request.method !== "GET" && !isSameOrigin(request)) return detail(403, "Запрос с чужого сайта");
 
   const headers = new Headers();

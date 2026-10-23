@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import ComingSoon from "@/src/components/dashboard/ComingSoon";
+import AdminOverview from "@/src/components/admin/overview/AdminOverview";
 import PageHeader from "@/src/components/dashboard/PageHeader";
 
 export const metadata: Metadata = {
@@ -10,7 +10,7 @@ const page = () => {
   return (
     <>
       <PageHeader title="Обзор" description="Сводка по сообществу: участники, команды, проекты и новые заявки." />
-      <ComingSoon>Здесь появятся цифры по сообществу и последние заявки клиентов.</ComingSoon>
+      <AdminOverview />
     </>
   );
 };

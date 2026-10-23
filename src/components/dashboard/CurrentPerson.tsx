@@ -1,8 +1,9 @@
 import type { FC } from "react";
 import Link from "next/link";
 import { logout } from "@/src/actions/auth";
-import { MOCK_ME } from "@/src/data/me";
 import { USER_ROLE_LABELS } from "@/src/lib/api-enums";
+import { displayName, initials } from "@/src/lib/people";
+import { getMe } from "@/src/server/api/me";
 import { requireRole } from "@/src/server/auth/dal";
 import { AdminIcon, LogoutIcon, ProfileIcon } from "@/src/ui/icons";
 import type { DashboardArea } from "./nav-sections";
@@ -12,15 +13,12 @@ interface ICurrentPersonProps {
   area: DashboardArea;
 }
 
-const initials = (firstName: string, lastName: string, fallback: string): string =>
-  (`${firstName.charAt(0)}${lastName.charAt(0)}` || fallback.charAt(0)).toUpperCase();
-
 // Bottom of the sidebar: the way between the two areas, then who is signed
 // in and the logout. Reads the session, so it renders inside <Suspense>.
 const CurrentPerson = async ({ area }: ICurrentPersonProps) => {
   const session = await requireRole();
-  const me = MOCK_ME;
-  const name = `${me.first_name} ${me.last_name}`.trim() || me.username;
+  const me = await getMe();
+  const name = me ? displayName(me) : "Профиль";
 
   const switchTo =
     area === "admin"
@@ -39,7 +37,7 @@ const CurrentPerson = async ({ area }: ICurrentPersonProps) => {
       )}
       <div className={scss.account}>
         <span className={scss.avatar} aria-hidden="true">
-          {initials(me.first_name, me.last_name, me.username)}
+          {me ? initials(me) : "?"}
         </span>
         <span className={scss.accountName}>
           {name}

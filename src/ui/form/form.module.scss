@@ -1,0 +1,396 @@
+@use "../../styles/portal" as *;
+
+// Shared by the cabinet and admin forms.
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 16px;
+
+  @media (max-width: $phone) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+
+  label {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  // 16px keeps iOS from zooming into the field.
+  input,
+  textarea,
+  select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
+
+    &:hover {
+      border-color: var(--muted);
+    }
+
+    &:focus-visible {
+      outline: none;
+      border-color: var(--accent-text);
+      box-shadow: 0 0 0 4px var(--focus-ring);
+    }
+
+    &[aria-invalid="true"] {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    &::placeholder {
+      color: var(--muted);
+    }
+  }
+
+  textarea {
+    min-height: 128px;
+    line-height: 1.5;
+    resize: vertical;
+  }
+
+  // The OS button ignores the theme: restyle it as one of ours.
+  input[type="file"] {
+    padding: 7px 8px;
+    font-size: 14px;
+    color: var(--muted);
+    cursor: pointer;
+
+    &::file-selector-button {
+      margin-right: 12px;
+      padding: 8px 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--text);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  }
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+// Native select with our own chevron: the OS arrow ignores the theme.
+.select {
+  position: relative;
+
+  select {
+    padding-right: 44px;
+    appearance: none;
+    cursor: pointer;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 18px;
+    width: 8px;
+    height: 8px;
+    border-right: 1.8px solid var(--muted);
+    border-bottom: 1.8px solid var(--muted);
+    pointer-events: none;
+    transform: translateY(-70%) rotate(45deg);
+  }
+}
+
+.required {
+  color: var(--danger);
+}
+
+.hint {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.error {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--danger);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  grid-column: 1 / -1;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+
+  h3 {
+    font-size: 15px;
+    font-weight: 600;
+  }
+}
+
+.notice {
+  grid-column: 1 / -1;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.alert {
+  padding: 12px 14px;
+  border: 1px solid var(--danger-line);
+  border-radius: 12px;
+  background: var(--danger-bg);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--danger);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px 16px;
+  grid-column: 1 / -1;
+
+  .alert {
+    flex: 1 1 100%;
+  }
+}
+
+.actionsStart {
+  justify-content: flex-start;
+}
+
+// Empty-state and "add one more" row: one dashed line instead of a box.
+.addRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    background-color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    border-color: var(--accent-text);
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+
+  &:disabled {
+    cursor: progress;
+    opacity: 0.7;
+  }
+}
+
+.saved {
+  font-size: 14px;
+  color: var(--success);
+}
+
+.button {
+  @extend %button;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-body);
+  font-size: 15px;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--accent-hover);
+  }
+
+  // Busy: the same button, dimmed. Nothing to do yet: plainly inactive,
+  // not a faded blue that reads as broken.
+  &:disabled {
+    opacity: 0.7;
+    cursor: progress;
+  }
+
+  &:disabled:not([aria-busy="true"]) {
+    border-color: var(--line);
+    background: var(--surface-2);
+    color: var(--muted);
+    opacity: 1;
+    cursor: not-allowed;
+  }
+}
+
+.buttonGhost {
+  border-color: var(--line-strong);
+  background: transparent;
+  color: var(--text);
+
+  &:hover:not(:disabled) {
+    border-color: var(--muted);
+    background: var(--hover);
+  }
+}
+
+.buttonDanger {
+  border-color: var(--danger-line);
+  background: var(--danger-bg);
+  color: var(--danger);
+
+  &:hover:not(:disabled) {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+  }
+}
+
+// Text on --bg stays readable in both themes: dark red on light, light red on dark.
+.buttonDangerSolid {
+  background: var(--danger);
+  color: var(--bg);
+
+  &:hover:not(:disabled) {
+    background: var(--danger);
+    opacity: 0.9;
+  }
+}
+
+// Row actions inside lists: «Изменить», «Удалить».
+.smallButton {
+  @extend %button;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    border-color: var(--muted);
+    background: var(--hover);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: progress;
+  }
+
+  // Compact for a mouse; a finger needs 44px.
+  @media (pointer: coarse) {
+    min-height: 44px;
+  }
+}
+
+.smallDanger {
+  color: var(--danger);
+
+  &:hover:not(:disabled) {
+    border-color: var(--danger-line);
+    background: var(--danger-bg);
+  }
+}
+
+.smallDangerSolid {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: var(--bg);
+
+  &:hover:not(:disabled) {
+    border-color: var(--danger);
+    background: var(--danger);
+    opacity: 0.9;
+  }
+}
+
+.confirm {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  font-size: 15px;
+  cursor: pointer;
+
+  input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+}
+
+.retry {
+  margin-left: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  span {
+    display: block;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--line);
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
