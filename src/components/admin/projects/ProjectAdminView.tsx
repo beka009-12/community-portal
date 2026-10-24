@@ -77,7 +77,7 @@ const ProjectAdminView: FC<IProjectAdminViewProps> = ({ id }) => {
     await Promise.all([
       queryClient.invalidateQueries({ queryKey: getProjectsListQueryKey() }),
       queryClient.invalidateQueries({ queryKey: getMeReadQueryKey() }),
-      ...(teamId === undefined ? [] : [queryClient.invalidateQueries({ queryKey: getTeamsReadQueryKey(teamId) })]),
+      ...(teamId === undefined ? [] : [queryClient.invalidateQueries({ queryKey: getTeamsReadQueryKey(String(teamId)) })]),
     ]);
     router.replace("/admin/projects");
   };

@@ -7,6 +7,7 @@
 import type { MemberShort } from './memberShort';
 import type { MyTaskPriority } from './myTaskPriority';
 import type { MyTaskStatus } from './myTaskStatus';
+import type { MyTaskType } from './myTaskType';
 import type { ProjectShort } from './projectShort';
 
 export interface MyTask {
@@ -18,6 +19,14 @@ export interface MyTask {
   title: string;
   status?: MyTaskStatus;
   priority?: MyTaskPriority;
+  type?: MyTaskType;
+  /**
+     * @maxItems 10
+     * @items.minLength 1
+     * @items.maxLength 50
+     * @items.pattern ^[^,]+$
+     */
+  labels?: string[];
   assignee?: MemberShort;
   /** @nullable */
   due_date?: string | null;

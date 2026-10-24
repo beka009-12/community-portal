@@ -5,9 +5,12 @@
  * OpenAPI spec version: v1
  */
 import type { MemberShort } from './memberShort';
+import type { TaskAttachment } from './taskAttachment';
 import type { TaskComment } from './taskComment';
 import type { TaskDetailPriority } from './taskDetailPriority';
 import type { TaskDetailStatus } from './taskDetailStatus';
+import type { TaskDetailType } from './taskDetailType';
+import type { TaskHistory } from './taskHistory';
 
 export interface TaskDetail {
   readonly id?: number;
@@ -19,6 +22,14 @@ export interface TaskDetail {
   description?: string;
   status?: TaskDetailStatus;
   priority?: TaskDetailPriority;
+  type?: TaskDetailType;
+  /**
+     * @maxItems 10
+     * @items.minLength 1
+     * @items.maxLength 50
+     * @items.pattern ^[^,]+$
+     */
+  labels?: string[];
   assignee?: MemberShort;
   /** @nullable */
   assignee_id?: number | null;
@@ -33,4 +44,6 @@ export interface TaskDetail {
   readonly created_at?: string;
   readonly updated_at?: string;
   readonly comments?: readonly TaskComment[];
+  readonly attachments?: readonly TaskAttachment[];
+  readonly history?: readonly TaskHistory[];
 }

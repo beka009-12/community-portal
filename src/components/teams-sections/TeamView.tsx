@@ -25,7 +25,7 @@ interface ITeamViewProps {
 }
 
 const TeamView: FC<ITeamViewProps> = ({ id }) => {
-  const team = useTeamsRead(id);
+  const team = useTeamsRead(String(id));
   const me = useMeRead();
   const choices = useChoices();
   const queryClient = useQueryClient();
@@ -52,7 +52,7 @@ const TeamView: FC<ITeamViewProps> = ({ id }) => {
   // Removing myself would change my teams in GET me/ too.
   const refresh = () =>
     Promise.all([
-      queryClient.invalidateQueries({ queryKey: getTeamsReadQueryKey(id) }),
+      queryClient.invalidateQueries({ queryKey: getTeamsReadQueryKey(String(id)) }),
       queryClient.invalidateQueries({ queryKey: getMeReadQueryKey() }),
     ]);
 

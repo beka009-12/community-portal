@@ -15,6 +15,8 @@ export interface Choices {
   project_statuses: Choice[];
   task_statuses: Choice[];
   task_priorities: Choice[];
+  task_types: Choice[];
+  notification_types: Choice[];
   client_request_statuses: Choice[];
   working_formats: Choice[];
   language_levels: Choice[];

@@ -30,7 +30,7 @@ const TeamForm: FC<ITeamFormProps> = ({ team, onDone }) => {
       savedId.current = saved.id;
     },
     onDone: () => onDone(savedId.current),
-    invalidate: team ? [getTeamsReadQueryKey(team.id), getTeamsListQueryKey()] : [getTeamsListQueryKey()],
+    invalidate: team ? [getTeamsReadQueryKey(String(team.id)), getTeamsListQueryKey()] : [getTeamsListQueryKey()],
   });
   const image = mediaUrl(team?.image);
 

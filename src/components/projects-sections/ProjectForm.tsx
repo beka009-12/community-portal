@@ -99,7 +99,7 @@ const ProjectForm: FC<IProjectFormProps> = ({ project, withTeam = false, onDone 
       }
       // Team pages list their projects: the old team's and the new one's.
       const teamIds = [project?.team?.id, data.team_id].filter((teamId): teamId is number => typeof teamId === "number");
-      await Promise.all(teamIds.map((teamId) => queryClient.invalidateQueries({ queryKey: getTeamsReadQueryKey(teamId) })));
+      await Promise.all(teamIds.map((teamId) => queryClient.invalidateQueries({ queryKey: getTeamsReadQueryKey(String(teamId)) })));
     },
     onDone: () => onDone(savedId.current),
     // GET me/ lists my projects with their name, status and cover.

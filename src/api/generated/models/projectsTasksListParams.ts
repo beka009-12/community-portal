@@ -6,6 +6,11 @@
  */
 
 export type ProjectsTasksListParams = {
+status?: string;
+priority?: string;
+type?: string;
+assignee?: string;
+label?: string;
 /**
  * A search term.
  */

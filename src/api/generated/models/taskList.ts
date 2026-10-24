@@ -7,6 +7,7 @@
 import type { MemberShort } from './memberShort';
 import type { TaskListPriority } from './taskListPriority';
 import type { TaskListStatus } from './taskListStatus';
+import type { TaskListType } from './taskListType';
 
 export interface TaskList {
   readonly id?: number;
@@ -17,6 +18,14 @@ export interface TaskList {
   title: string;
   status?: TaskListStatus;
   priority?: TaskListPriority;
+  type?: TaskListType;
+  /**
+     * @maxItems 10
+     * @items.minLength 1
+     * @items.maxLength 50
+     * @items.pattern ^[^,]+$
+     */
+  labels?: string[];
   assignee?: MemberShort;
   /** @nullable */
   due_date?: string | null;

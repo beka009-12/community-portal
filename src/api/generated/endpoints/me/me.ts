@@ -29,6 +29,9 @@ import type {
   Education,
   Language,
   Me,
+  MeNotificationsList200,
+  MeNotificationsListParams,
+  Notification,
   WorkExperience
 } from '../../models';
 
@@ -902,6 +905,232 @@ export const useMeLanguagesDelete = <TError = unknown,
         TContext
       > => {
       return useMutation(getMeLanguagesDeleteMutationOptions(options), queryClient);
+    }
+    /**
+ * @summary List notifications
+ */
+export const meNotificationsList = (
+    params?: MeNotificationsListParams,
+ signal?: AbortSignal
+) => {
+
+
+      return customInstance<MeNotificationsList200>(
+      {url: `/me/notifications/`, method: 'GET',
+        params, signal
+    },
+      );
+    }
+
+
+
+
+export const getMeNotificationsListQueryKey = (params?: MeNotificationsListParams,) => {
+    return [
+    `/me/notifications/`, ...(params ? [params] : [])
+    ] as const;
+    }
+
+
+export const getMeNotificationsListQueryOptions = <TData = Awaited<ReturnType<typeof meNotificationsList>>, TError = unknown>(params?: MeNotificationsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meNotificationsList>>, TError, TData>>, }
+) => {
+
+const {query: queryOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getMeNotificationsListQueryKey(params);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof meNotificationsList>>> = ({ signal }) => meNotificationsList(params, signal);
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof meNotificationsList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type MeNotificationsListQueryResult = NonNullable<Awaited<ReturnType<typeof meNotificationsList>>>
+export type MeNotificationsListQueryError = unknown
+
+
+export function useMeNotificationsList<TData = Awaited<ReturnType<typeof meNotificationsList>>, TError = unknown>(
+ params: undefined |  MeNotificationsListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof meNotificationsList>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof meNotificationsList>>,
+          TError,
+          Awaited<ReturnType<typeof meNotificationsList>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useMeNotificationsList<TData = Awaited<ReturnType<typeof meNotificationsList>>, TError = unknown>(
+ params?: MeNotificationsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meNotificationsList>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof meNotificationsList>>,
+          TError,
+          Awaited<ReturnType<typeof meNotificationsList>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useMeNotificationsList<TData = Awaited<ReturnType<typeof meNotificationsList>>, TError = unknown>(
+ params?: MeNotificationsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meNotificationsList>>, TError, TData>>, }
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary List notifications
+ */
+
+export function useMeNotificationsList<TData = Awaited<ReturnType<typeof meNotificationsList>>, TError = unknown>(
+ params?: MeNotificationsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meNotificationsList>>, TError, TData>>, }
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getMeNotificationsListQueryOptions(params,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+/**
+ * @summary Mark all notifications read
+ */
+export const meNotificationsReadAllCreate = (
+
+ signal?: AbortSignal
+) => {
+
+
+      return customInstance<void>(
+      {url: `/me/notifications/read-all/`, method: 'POST', signal
+    },
+      );
+    }
+
+
+
+
+export const getMeNotificationsReadAllCreateMutationKey = () => ['meNotificationsReadAllCreate'] as const;
+
+export const getMeNotificationsReadAllCreateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meNotificationsReadAllCreate>>, TError,void, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof meNotificationsReadAllCreate>>, TError,void, TContext> => {
+
+const mutationKey = getMeNotificationsReadAllCreateMutationKey();
+const {mutation: mutationOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof meNotificationsReadAllCreate>>, void> = () => {
+
+
+          return  meNotificationsReadAllCreate()
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type MeNotificationsReadAllCreateMutationResult = NonNullable<Awaited<ReturnType<typeof meNotificationsReadAllCreate>>>
+
+    export type MeNotificationsReadAllCreateMutationError = unknown
+
+
+    /**
+ * @summary Mark all notifications read
+ */
+export const useMeNotificationsReadAllCreate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meNotificationsReadAllCreate>>, TError,void, TContext>, }
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof meNotificationsReadAllCreate>>,
+        TError,
+        void,
+        TContext
+      > => {
+      return useMutation(getMeNotificationsReadAllCreateMutationOptions(options), queryClient);
+    }
+    /**
+ * @summary Update notification
+ */
+export const meNotificationsPartialUpdate = (
+    id: string,
+    notification: NonReadonly<Notification>,
+ signal?: AbortSignal
+) => {
+
+
+      return customInstance<Notification>(
+      {url: `/me/notifications/${id}/`, method: 'PATCH',
+      headers: {'Content-Type': 'application/json', },
+      data: notification, signal
+    },
+      );
+    }
+
+
+
+
+export const getMeNotificationsPartialUpdateMutationKey = () => ['meNotificationsPartialUpdate'] as const;
+
+export const getMeNotificationsPartialUpdateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meNotificationsPartialUpdate>>, TError,MeNotificationsPartialUpdateMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof meNotificationsPartialUpdate>>, TError,MeNotificationsPartialUpdateMutationVariables, TContext> => {
+
+const mutationKey = getMeNotificationsPartialUpdateMutationKey();
+const {mutation: mutationOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof meNotificationsPartialUpdate>>, MeNotificationsPartialUpdateMutationVariables> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  meNotificationsPartialUpdate(id,data,)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type MeNotificationsPartialUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof meNotificationsPartialUpdate>>>
+    export type MeNotificationsPartialUpdateMutationBody = NonReadonly<Notification>
+    export type MeNotificationsPartialUpdateMutationError = unknown
+    export type MeNotificationsPartialUpdateMutationVariables = {id: string;data: NonReadonly<Notification>}
+
+    /**
+ * @summary Update notification
+ */
+export const useMeNotificationsPartialUpdate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meNotificationsPartialUpdate>>, TError,MeNotificationsPartialUpdateMutationVariables, TContext>, }
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof meNotificationsPartialUpdate>>,
+        TError,
+        MeNotificationsPartialUpdateMutationVariables,
+        TContext
+      > => {
+      return useMutation(getMeNotificationsPartialUpdateMutationOptions(options), queryClient);
     }
     /**
  * @summary Change password

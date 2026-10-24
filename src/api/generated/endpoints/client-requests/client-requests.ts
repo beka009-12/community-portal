@@ -397,3 +397,68 @@ export const useClientRequestsPartialUpdate = <TError = unknown,
       > => {
       return useMutation(getClientRequestsPartialUpdateMutationOptions(options), queryClient);
     }
+    /**
+ * @summary Create project from request
+ */
+export const clientRequestsProjectCreate = (
+    id: string,
+ signal?: AbortSignal
+) => {
+
+
+      return customInstance<void>(
+      {url: `/client-requests/${id}/project/`, method: 'POST', signal
+    },
+      );
+    }
+
+
+
+
+export const getClientRequestsProjectCreateMutationKey = () => ['clientRequestsProjectCreate'] as const;
+
+export const getClientRequestsProjectCreateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof clientRequestsProjectCreate>>, TError,ClientRequestsProjectCreateMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof clientRequestsProjectCreate>>, TError,ClientRequestsProjectCreateMutationVariables, TContext> => {
+
+const mutationKey = getClientRequestsProjectCreateMutationKey();
+const {mutation: mutationOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof clientRequestsProjectCreate>>, ClientRequestsProjectCreateMutationVariables> = (props) => {
+          const {id} = props ?? {};
+
+          return  clientRequestsProjectCreate(id,)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ClientRequestsProjectCreateMutationResult = NonNullable<Awaited<ReturnType<typeof clientRequestsProjectCreate>>>
+
+    export type ClientRequestsProjectCreateMutationError = unknown
+    export type ClientRequestsProjectCreateMutationVariables = {id: string}
+
+    /**
+ * @summary Create project from request
+ */
+export const useClientRequestsProjectCreate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof clientRequestsProjectCreate>>, TError,ClientRequestsProjectCreateMutationVariables, TContext>, }
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof clientRequestsProjectCreate>>,
+        TError,
+        ClientRequestsProjectCreateMutationVariables,
+        TContext
+      > => {
+      return useMutation(getClientRequestsProjectCreateMutationOptions(options), queryClient);
+    }

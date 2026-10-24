@@ -26,8 +26,10 @@ import type {
 import type {
   MeTasksList200,
   MeTasksListParams,
+  ProjectsTasksAttachmentsCreateBody,
   ProjectsTasksList200,
   ProjectsTasksListParams,
+  TaskAttachment,
   TaskComment,
   TaskDetail
 } from '../../models';
@@ -341,6 +343,98 @@ export const useProjectsTasksCreate = <TError = unknown,
       return useMutation(getProjectsTasksCreateMutationOptions(options), queryClient);
     }
     /**
+ * @summary List labels
+ */
+export const projectsTasksLabelsList = (
+    projectId: string,
+ signal?: AbortSignal
+) => {
+
+
+      return customInstance<void>(
+      {url: `/projects/${projectId}/tasks/labels/`, method: 'GET', signal
+    },
+      );
+    }
+
+
+
+
+export const getProjectsTasksLabelsListQueryKey = (projectId: string,) => {
+    return [
+    `/projects/${projectId}/tasks/labels/`
+    ] as const;
+    }
+
+
+export const getProjectsTasksLabelsListQueryOptions = <TData = Awaited<ReturnType<typeof projectsTasksLabelsList>>, TError = unknown>(projectId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof projectsTasksLabelsList>>, TError, TData>>, }
+) => {
+
+const {query: queryOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getProjectsTasksLabelsListQueryKey(projectId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof projectsTasksLabelsList>>> = ({ signal }) => projectsTasksLabelsList(projectId, signal);
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: projectId !== null && projectId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof projectsTasksLabelsList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type ProjectsTasksLabelsListQueryResult = NonNullable<Awaited<ReturnType<typeof projectsTasksLabelsList>>>
+export type ProjectsTasksLabelsListQueryError = unknown
+
+
+export function useProjectsTasksLabelsList<TData = Awaited<ReturnType<typeof projectsTasksLabelsList>>, TError = unknown>(
+ projectId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof projectsTasksLabelsList>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof projectsTasksLabelsList>>,
+          TError,
+          Awaited<ReturnType<typeof projectsTasksLabelsList>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useProjectsTasksLabelsList<TData = Awaited<ReturnType<typeof projectsTasksLabelsList>>, TError = unknown>(
+ projectId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof projectsTasksLabelsList>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof projectsTasksLabelsList>>,
+          TError,
+          Awaited<ReturnType<typeof projectsTasksLabelsList>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useProjectsTasksLabelsList<TData = Awaited<ReturnType<typeof projectsTasksLabelsList>>, TError = unknown>(
+ projectId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof projectsTasksLabelsList>>, TError, TData>>, }
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary List labels
+ */
+
+export function useProjectsTasksLabelsList<TData = Awaited<ReturnType<typeof projectsTasksLabelsList>>, TError = unknown>(
+ projectId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof projectsTasksLabelsList>>, TError, TData>>, }
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getProjectsTasksLabelsListQueryOptions(projectId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+/**
  * @summary Get task
  */
 export const projectsTasksRead = (
@@ -573,6 +667,146 @@ export const useProjectsTasksDelete = <TError = unknown,
         TContext
       > => {
       return useMutation(getProjectsTasksDeleteMutationOptions(options), queryClient);
+    }
+    /**
+ * @summary Add attachment
+ */
+export const projectsTasksAttachmentsCreate = (
+    projectId: string,
+    taskId: string,
+    projectsTasksAttachmentsCreateBody?: ProjectsTasksAttachmentsCreateBody,
+ signal?: AbortSignal
+) => {
+
+      const formData = new FormData();
+if(projectsTasksAttachmentsCreateBody?.file !== undefined) {
+ formData.append(`file`, projectsTasksAttachmentsCreateBody.file);
+ }
+
+      return customInstance<TaskAttachment>(
+      {url: `/projects/${projectId}/tasks/${taskId}/attachments/`, method: 'POST',
+      headers: {'Content-Type': 'multipart/form-data', },
+       data: formData, signal
+    },
+      );
+    }
+
+
+
+
+export const getProjectsTasksAttachmentsCreateMutationKey = () => ['projectsTasksAttachmentsCreate'] as const;
+
+export const getProjectsTasksAttachmentsCreateMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof projectsTasksAttachmentsCreate>>, TError,ProjectsTasksAttachmentsCreateMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof projectsTasksAttachmentsCreate>>, TError,ProjectsTasksAttachmentsCreateMutationVariables, TContext> => {
+
+const mutationKey = getProjectsTasksAttachmentsCreateMutationKey();
+const {mutation: mutationOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof projectsTasksAttachmentsCreate>>, ProjectsTasksAttachmentsCreateMutationVariables> = (props) => {
+          const {projectId,taskId,data} = props ?? {};
+
+          return  projectsTasksAttachmentsCreate(projectId,taskId,data,)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ProjectsTasksAttachmentsCreateMutationResult = NonNullable<Awaited<ReturnType<typeof projectsTasksAttachmentsCreate>>>
+    export type ProjectsTasksAttachmentsCreateMutationBody = ProjectsTasksAttachmentsCreateBody | undefined
+    export type ProjectsTasksAttachmentsCreateMutationError = unknown
+    export type ProjectsTasksAttachmentsCreateMutationVariables = {projectId: string;taskId: string;data?: ProjectsTasksAttachmentsCreateBody}
+
+    /**
+ * @summary Add attachment
+ */
+export const useProjectsTasksAttachmentsCreate = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof projectsTasksAttachmentsCreate>>, TError,ProjectsTasksAttachmentsCreateMutationVariables, TContext>, }
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof projectsTasksAttachmentsCreate>>,
+        TError,
+        ProjectsTasksAttachmentsCreateMutationVariables,
+        TContext
+      > => {
+      return useMutation(getProjectsTasksAttachmentsCreateMutationOptions(options), queryClient);
+    }
+    /**
+ * @summary Delete attachment
+ */
+export const projectsTasksAttachmentsDelete = (
+    projectId: string,
+    taskId: string,
+    id: string,
+ signal?: AbortSignal
+) => {
+
+
+      return customInstance<void>(
+      {url: `/projects/${projectId}/tasks/${taskId}/attachments/${id}/`, method: 'DELETE', signal
+    },
+      );
+    }
+
+
+
+
+export const getProjectsTasksAttachmentsDeleteMutationKey = () => ['projectsTasksAttachmentsDelete'] as const;
+
+export const getProjectsTasksAttachmentsDeleteMutationOptions = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof projectsTasksAttachmentsDelete>>, TError,ProjectsTasksAttachmentsDeleteMutationVariables, TContext>, }
+): UseMutationOptions<Awaited<ReturnType<typeof projectsTasksAttachmentsDelete>>, TError,ProjectsTasksAttachmentsDeleteMutationVariables, TContext> => {
+
+const mutationKey = getProjectsTasksAttachmentsDeleteMutationKey();
+const {mutation: mutationOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof projectsTasksAttachmentsDelete>>, ProjectsTasksAttachmentsDeleteMutationVariables> = (props) => {
+          const {projectId,taskId,id} = props ?? {};
+
+          return  projectsTasksAttachmentsDelete(projectId,taskId,id,)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ProjectsTasksAttachmentsDeleteMutationResult = NonNullable<Awaited<ReturnType<typeof projectsTasksAttachmentsDelete>>>
+
+    export type ProjectsTasksAttachmentsDeleteMutationError = unknown
+    export type ProjectsTasksAttachmentsDeleteMutationVariables = {projectId: string;taskId: string;id: string}
+
+    /**
+ * @summary Delete attachment
+ */
+export const useProjectsTasksAttachmentsDelete = <TError = unknown,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof projectsTasksAttachmentsDelete>>, TError,ProjectsTasksAttachmentsDeleteMutationVariables, TContext>, }
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof projectsTasksAttachmentsDelete>>,
+        TError,
+        ProjectsTasksAttachmentsDeleteMutationVariables,
+        TContext
+      > => {
+      return useMutation(getProjectsTasksAttachmentsDeleteMutationOptions(options), queryClient);
     }
     /**
  * @summary Add comment

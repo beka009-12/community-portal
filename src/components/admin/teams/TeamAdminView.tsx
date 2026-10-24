@@ -39,7 +39,7 @@ interface ITeamAdminViewProps {
 }
 
 const TeamAdminView: FC<ITeamAdminViewProps> = ({ id }) => {
-  const team = useTeamsRead(id);
+  const team = useTeamsRead(String(id));
   const me = useMeRead();
   const choices = useChoices();
   const router = useRouter();
@@ -72,14 +72,14 @@ const TeamAdminView: FC<ITeamAdminViewProps> = ({ id }) => {
   // The list shows the member count; GET me/ the admin's own teams.
   const refresh = () =>
     Promise.all([
-      queryClient.invalidateQueries({ queryKey: getTeamsReadQueryKey(id) }),
+      queryClient.invalidateQueries({ queryKey: getTeamsReadQueryKey(String(id)) }),
       queryClient.invalidateQueries({ queryKey: getTeamsListQueryKey() }),
       queryClient.invalidateQueries({ queryKey: getMeReadQueryKey() }),
     ]);
 
   const removeTeam = async () => {
     try {
-      await deleteTeam.mutateAsync({ id });
+      await deleteTeam.mutateAsync({ id: String(id) });
     } catch (error) {
       throw toError(error);
     }

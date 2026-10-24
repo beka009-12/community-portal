@@ -244,7 +244,7 @@ export const useTeamsCreate = <TError = unknown,
  * @summary Get team
  */
 export const teamsRead = (
-    id: number,
+    id: string,
  signal?: AbortSignal
 ) => {
 
@@ -258,14 +258,14 @@ export const teamsRead = (
 
 
 
-export const getTeamsReadQueryKey = (id: number,) => {
+export const getTeamsReadQueryKey = (id: string,) => {
     return [
     `/teams/${id}/`
     ] as const;
     }
 
 
-export const getTeamsReadQueryOptions = <TData = Awaited<ReturnType<typeof teamsRead>>, TError = unknown>(id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof teamsRead>>, TError, TData>>, }
+export const getTeamsReadQueryOptions = <TData = Awaited<ReturnType<typeof teamsRead>>, TError = unknown>(id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof teamsRead>>, TError, TData>>, }
 ) => {
 
 const {query: queryOptions} = options ?? {};
@@ -288,7 +288,7 @@ export type TeamsReadQueryError = unknown
 
 
 export function useTeamsRead<TData = Awaited<ReturnType<typeof teamsRead>>, TError = unknown>(
- id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof teamsRead>>, TError, TData>> & Pick<
+ id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof teamsRead>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
           Awaited<ReturnType<typeof teamsRead>>,
           TError,
@@ -298,7 +298,7 @@ export function useTeamsRead<TData = Awaited<ReturnType<typeof teamsRead>>, TErr
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useTeamsRead<TData = Awaited<ReturnType<typeof teamsRead>>, TError = unknown>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof teamsRead>>, TError, TData>> & Pick<
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof teamsRead>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
           Awaited<ReturnType<typeof teamsRead>>,
           TError,
@@ -308,7 +308,7 @@ export function useTeamsRead<TData = Awaited<ReturnType<typeof teamsRead>>, TErr
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 export function useTeamsRead<TData = Awaited<ReturnType<typeof teamsRead>>, TError = unknown>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof teamsRead>>, TError, TData>>, }
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof teamsRead>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /**
@@ -316,7 +316,7 @@ export function useTeamsRead<TData = Awaited<ReturnType<typeof teamsRead>>, TErr
  */
 
 export function useTeamsRead<TData = Awaited<ReturnType<typeof teamsRead>>, TError = unknown>(
- id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof teamsRead>>, TError, TData>>, }
+ id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof teamsRead>>, TError, TData>>, }
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
@@ -336,7 +336,7 @@ export function useTeamsRead<TData = Awaited<ReturnType<typeof teamsRead>>, TErr
  * @summary Update team
  */
 export const teamsPartialUpdate = (
-    id: number,
+    id: string,
     teamDetail: NonReadonly<TeamDetail>,
  signal?: AbortSignal
 ) => {
@@ -385,7 +385,7 @@ const {mutation: mutationOptions} = options ?
     export type TeamsPartialUpdateMutationResult = NonNullable<Awaited<ReturnType<typeof teamsPartialUpdate>>>
     export type TeamsPartialUpdateMutationBody = NonReadonly<TeamDetail>
     export type TeamsPartialUpdateMutationError = unknown
-    export type TeamsPartialUpdateMutationVariables = {id: number;data: NonReadonly<TeamDetail>}
+    export type TeamsPartialUpdateMutationVariables = {id: string;data: NonReadonly<TeamDetail>}
 
     /**
  * @summary Update team
@@ -404,7 +404,7 @@ export const useTeamsPartialUpdate = <TError = unknown,
  * @summary Delete team
  */
 export const teamsDelete = (
-    id: number,
+    id: string,
  signal?: AbortSignal
 ) => {
 
@@ -450,7 +450,7 @@ const {mutation: mutationOptions} = options ?
     export type TeamsDeleteMutationResult = NonNullable<Awaited<ReturnType<typeof teamsDelete>>>
 
     export type TeamsDeleteMutationError = unknown
-    export type TeamsDeleteMutationVariables = {id: number}
+    export type TeamsDeleteMutationVariables = {id: string}
 
     /**
  * @summary Delete team

@@ -132,6 +132,98 @@ export function useChoicesList<TData = Awaited<ReturnType<typeof choicesList>>, 
 
 
 /**
+ * @summary Health check
+ */
+export const healthList = (
+
+ signal?: AbortSignal
+) => {
+
+
+      return customInstance<void>(
+      {url: `/health/`, method: 'GET', signal
+    },
+      );
+    }
+
+
+
+
+export const getHealthListQueryKey = () => {
+    return [
+    `/health/`
+    ] as const;
+    }
+
+
+export const getHealthListQueryOptions = <TData = Awaited<ReturnType<typeof healthList>>, TError = unknown>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof healthList>>, TError, TData>>, }
+) => {
+
+const {query: queryOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getHealthListQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof healthList>>> = ({ signal }) => healthList(signal);
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof healthList>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type HealthListQueryResult = NonNullable<Awaited<ReturnType<typeof healthList>>>
+export type HealthListQueryError = unknown
+
+
+export function useHealthList<TData = Awaited<ReturnType<typeof healthList>>, TError = unknown>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof healthList>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof healthList>>,
+          TError,
+          Awaited<ReturnType<typeof healthList>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useHealthList<TData = Awaited<ReturnType<typeof healthList>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof healthList>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof healthList>>,
+          TError,
+          Awaited<ReturnType<typeof healthList>>
+        > , 'initialData'
+      >, }
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+export function useHealthList<TData = Awaited<ReturnType<typeof healthList>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof healthList>>, TError, TData>>, }
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * @summary Health check
+ */
+
+export function useHealthList<TData = Awaited<ReturnType<typeof healthList>>, TError = unknown>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof healthList>>, TError, TData>>, }
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getHealthListQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+/**
  * @summary Stats
  */
 export const statsList = (

@@ -5,6 +5,7 @@
  * OpenAPI spec version: v1
  */
 import type { ClientRequestDetailStatus } from './clientRequestDetailStatus';
+import type { ProjectShort } from './projectShort';
 
 export interface ClientRequestDetail {
   readonly id?: number;
@@ -47,5 +48,6 @@ export interface ClientRequestDetail {
      */
   budget?: number | null;
   status?: ClientRequestDetailStatus;
+  project?: ProjectShort;
   readonly created_at?: string;
 }
