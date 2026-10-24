@@ -14,6 +14,7 @@ import Section from "@/src/components/dashboard/Section";
 import LinkList from "@/src/components/membership/LinkList";
 import members from "@/src/components/membership/Membership.module.scss";
 import { formatDay } from "@/src/lib/resume-format";
+import { useHydrated } from "@/src/lib/use-hydrated";
 import form from "@/src/ui/form/form.module.scss";
 import scss from "./Overview.module.scss";
 
@@ -53,6 +54,9 @@ const AdminOverview: FC = () => {
   const noProfile = useUsersList({ status: UserListStatus.Inactive });
   const blocked = useUsersList({ is_active: "false" });
   const fresh = useNewRequests();
+  // Shared with the menu badge: shown as the server rendered it until hydrated (see useHydrated).
+  const hydrated = useHydrated();
+  const freshData = hydrated ? fresh.data : undefined;
   const reviewing = useClientRequestsList({ status: ClientRequestListStatus.Reviewing });
   const byStatus = useQueries({
     queries: PROJECT_STATUSES.map((status) => getProjectsListQueryOptions({ status })),
@@ -65,7 +69,7 @@ const AdminOverview: FC = () => {
     {
       title: "Новые заявки",
       caption: "Ждут, пока их возьмут в работу",
-      count: fresh.data?.count,
+      count: freshData?.count,
       href: "/admin/requests?status=New",
     },
     {
@@ -141,11 +145,11 @@ const AdminOverview: FC = () => {
 
       <Section title="Свежие заявки" description="Новые, ещё не взятые в работу.">
         <div className={form.stack}>
-          {fresh.isPending ? (
+          {!hydrated || fresh.isPending ? (
             <p className={form.hint}>Загружаем…</p>
           ) : (
             <LinkList
-              items={(fresh.data?.results ?? []).slice(0, LATEST_REQUESTS).map((request) => ({
+              items={(freshData?.results ?? []).slice(0, LATEST_REQUESTS).map((request) => ({
                 key: request.id ?? request.title,
                 href: `/admin/requests/${request.id}`,
                 title: request.title,
@@ -154,7 +158,7 @@ const AdminOverview: FC = () => {
               empty="Новых заявок нет."
             />
           )}
-          {(fresh.data?.count ?? 0) > LATEST_REQUESTS && (
+          {(freshData?.count ?? 0) > LATEST_REQUESTS && (
             <Link href="/admin/requests?status=New" className={scss.more}>
               Все новые заявки
             </Link>
