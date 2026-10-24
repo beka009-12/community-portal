@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import {
+  BellIcon,
   MembersIcon,
   OverviewIcon,
   ProfileIcon,
@@ -39,6 +40,7 @@ export const NAV_SECTIONS: Record<DashboardArea, DashboardSection> = {
     navLabel: "Разделы кабинета",
     links: [
       { href: "/account", label: "Профиль", icon: <ProfileIcon /> },
+      { href: "/account/notifications", label: "Уведомления", icon: <BellIcon />, badge: "unread-notifications" },
       { href: "/account/resume", label: "Резюме", icon: <ResumeIcon /> },
       { href: "/account/tasks", label: "Мои задачи", icon: <TasksIcon /> },
       { href: "/account/projects", label: "Мои проекты", icon: <ProjectsIcon /> },

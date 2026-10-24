@@ -76,6 +76,13 @@ export const GripIcon: FC = () => (
   </Icon>
 );
 
+export const BellIcon: FC = () => (
+  <Icon>
+    <path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9z" />
+    <path d="M10 19a2 2 0 0 0 4 0" />
+  </Icon>
+);
+
 export const TasksIcon: FC = () => (
   <Icon>
     <path d="m4 6 1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6h9M11 12h9M11 18h9" />
