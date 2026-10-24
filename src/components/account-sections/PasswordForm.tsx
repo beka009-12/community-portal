@@ -1,6 +1,7 @@
 "use client";
 
 import { type FC, type FormEvent, useState } from "react";
+import { endSessionAfterPasswordChange } from "@/src/actions/auth";
 import { toFormFailure, type FormFailure } from "@/src/api/errors";
 import { useMePasswordCreate, useMeRead } from "@/src/api/generated/endpoints/me/me";
 import { parsePasswordChange } from "@/src/lib/validation/account";
@@ -20,7 +21,6 @@ const PasswordForm: FC = () => {
   const [open, setOpen] = useState(false);
   const [visible, setVisible] = useState(false);
   const [failure, setFailure] = useState<FormFailure>(NO_ERRORS);
-  const [done, setDone] = useState(false);
   const errors = change.isPending ? {} : failure.fieldErrors;
 
   const control = (name: PasswordField) => ({
@@ -48,31 +48,19 @@ const PasswordForm: FC = () => {
     setFailure(NO_ERRORS);
     try {
       await change.mutateAsync({ data: parsed.data });
-      setDone(true);
-      close();
     } catch (error) {
       setFailure(toFormFailure(error, FIELDS));
+      return;
     }
+    await endSessionAfterPasswordChange();
   };
 
   if (!open) {
     return (
       <div className={scss.confirm}>
-        <button
-          type="button"
-          className={`${scss.button} ${scss.buttonGhost}`}
-          onClick={() => {
-            setDone(false);
-            setOpen(true);
-          }}
-        >
+        <button type="button" className={`${scss.button} ${scss.buttonGhost}`} onClick={() => setOpen(true)}>
           Сменить пароль
         </button>
-        {done && (
-          <span role="status" className={scss.saved}>
-            Пароль изменён
-          </span>
-        )}
       </div>
     );
   }

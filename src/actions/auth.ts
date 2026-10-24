@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { loginWithPassword, logoutFromApi } from "@/src/server/api/auth";
 import { ApiError } from "@/src/server/api/client";
-import { homeFor } from "@/src/server/auth/routes";
+import { LOGIN_PATH, homeFor } from "@/src/server/auth/routes";
 import { endSession, readTokens, startSession } from "@/src/server/auth/session";
 
 export interface LoginFieldErrors {
@@ -78,4 +78,11 @@ export async function logout(): Promise<void> {
   }
   await endSession();
   redirect("/");
+}
+
+// A new password revokes every refresh token (API.md), so this session can't
+// renew itself: send the member to sign in with the new password right away.
+export async function endSessionAfterPasswordChange(): Promise<void> {
+  await endSession();
+  redirect(`${LOGIN_PATH}?relogin=password`);
 }

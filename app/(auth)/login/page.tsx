@@ -5,7 +5,9 @@ export const metadata: Metadata = {
   title: "Вход — Motion Community",
 };
 
-const page = () => {
-  return <Login />;
+type Props = PageProps<"/login">;
+
+const page = ({ searchParams }: Props) => {
+  return <Login searchParams={searchParams} />;
 };
 export default page;

@@ -13,7 +13,7 @@ const Account: FC = () => {
     <div className={scss.Account}>
       <ProfileHero />
       <ProfileForm />
-      <Section title="Пароль" description="Для смены нужен текущий пароль.">
+      <Section title="Пароль" description="Для смены нужен текущий пароль. После смены войдите заново.">
         <PasswordForm />
       </Section>
       <Section title="Удаление аккаунта" description="Профиль пропадёт с витрины, из команд и проектов. Восстановить его нельзя.">

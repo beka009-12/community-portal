@@ -1,4 +1,4 @@
-import type { FC } from "react";
+import { type FC, Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import LoginForm from "./login-sections/LoginForm";
@@ -25,8 +25,25 @@ const ArrowLeft: FC = () => (
   </svg>
 );
 
+const LEAD = "Введите логин и пароль, которые выдал администратор.";
+
+interface ILoginProps {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}
+
+// ?relogin=password: the session was ended after a password change (src/actions/auth.ts).
+async function Lead({ searchParams }: ILoginProps) {
+  const { relogin } = await searchParams;
+  if (relogin !== "password") return <p className={scss.lead}>{LEAD}</p>;
+  return (
+    <p role="status" className={scss.lead}>
+      Пароль изменён. Войдите с новым паролем.
+    </p>
+  );
+}
+
 // Guests only: proxy.ts sends a signed-in member to their area instead.
-const Login: FC = () => {
+const Login: FC<ILoginProps> = ({ searchParams }) => {
   return (
     <div className={scss.Login}>
       <aside className={scss.panel}>
@@ -96,7 +113,9 @@ const Login: FC = () => {
             <h1 id="login-title" className={scss.title}>
               Вход в портал
             </h1>
-            <p className={scss.lead}>Введите логин и пароль, которые выдал администратор.</p>
+            <Suspense fallback={<p className={scss.lead}>{LEAD}</p>}>
+              <Lead searchParams={searchParams} />
+            </Suspense>
             <LoginForm />
           </section>
 
