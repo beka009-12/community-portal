@@ -237,6 +237,7 @@
   color: var(--on-accent);
   font-family: var(--font-body);
   font-size: 15px;
+  text-decoration: none;
   cursor: pointer;
 
   &:hover:not(:disabled) {

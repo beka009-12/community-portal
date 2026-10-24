@@ -1,0 +1,69 @@
+import { type Choice, choiceLabel } from "@/src/api/choices";
+import type { MemberShort } from "@/src/api/generated/models";
+import type { MembershipRole } from "./membership";
+import { formatDay } from "./resume-format";
+
+export interface ITaskAccess {
+  meId: number | undefined;
+  accountRole: string | undefined;
+  // My role in the task's project; undefined when I'm not in it.
+  projectRole: MembershipRole | undefined;
+}
+
+interface ITaskPeople {
+  assignee?: MemberShort | null;
+  // Only the card has it, the board's list doesn't.
+  author?: MemberShort | null;
+}
+
+// API.md: the admin, the project lead, the assignee or the author change a
+// task; only the admin and the lead delete it.
+export const canEditTask = (task: ITaskPeople, { meId, accountRole, projectRole }: ITaskAccess): boolean =>
+  accountRole === "Admin" ||
+  projectRole === "Team_Lead" ||
+  (meId !== undefined && (task.assignee?.id === meId || task.author?.id === meId));
+
+export const canDeleteTask = ({ accountRole, projectRole }: ITaskAccess): boolean =>
+  accountRole === "Admin" || projectRole === "Team_Lead";
+
+export const boardHref = (projectId: number): string => `/account/projects/${projectId}/tasks`;
+
+export const taskHref = (projectId: number | undefined, taskId: number | undefined): string =>
+  `/account/projects/${projectId}/tasks/${taskId}`;
+
+// Local "YYYY-MM-DD": due dates are calendar days, compared as strings.
+const today = (): string => {
+  const now = new Date();
+  const pad = (value: number) => String(value).padStart(2, "0");
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+};
+
+export const isOverdue = (due: string | null | undefined, status: string | undefined): boolean =>
+  typeof due === "string" && status !== "Done" && due < today();
+
+export const formatDue = (due: string | null | undefined, status: string | undefined): string => {
+  if (!due) return "";
+  return isOverdue(due, status) ? `Срок ${formatDay(due)} — просрочена` : `Срок ${formatDay(due)}`;
+};
+
+export const formatLabels = (labels: readonly string[] | undefined): string =>
+  (labels ?? []).map((label) => `#${label}`).join(" ");
+
+// Filter options from a generated enum, labelled once choices/ arrives.
+export const enumOptions = (values: Record<string, string>, choices: Choice[] | undefined): Choice[] =>
+  Object.values(values).map((value) => ({ value, label: choiceLabel(choices, value) }));
+
+const DATE_TIME = new Intl.DateTimeFormat("ru-RU", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+});
+
+// Comments and history carry a moment, not a calendar day.
+export const formatDateTime = (iso: string | undefined): string => {
+  if (!iso) return "";
+  const date = new Date(iso);
+  return Number.isNaN(date.getTime()) ? iso : DATE_TIME.format(date);
+};

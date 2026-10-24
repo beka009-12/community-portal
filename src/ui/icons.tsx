@@ -70,6 +70,18 @@ export const ProjectsIcon: FC = () => (
   </Icon>
 );
 
+export const GripIcon: FC = () => (
+  <Icon size={16}>
+    <path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01" strokeWidth={3} />
+  </Icon>
+);
+
+export const TasksIcon: FC = () => (
+  <Icon>
+    <path d="m4 6 1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6h9M11 12h9M11 18h9" />
+  </Icon>
+);
+
 export const RequestsIcon: FC = () => (
   <Icon>
     <path d="M4 5h16v10H9l-5 4z" />

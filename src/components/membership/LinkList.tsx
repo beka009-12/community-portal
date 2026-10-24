@@ -8,6 +8,8 @@ export interface ILinkItem {
   href: string;
   title: string;
   image?: string | null;
+  // The letter without an image; the title's first one by default.
+  fallback?: string;
   meta: string[];
   tag?: string;
   // The tag needs attention, e.g. a new request.
@@ -28,7 +30,7 @@ const LinkList: FC<ILinkListProps> = ({ items, empty }) =>
       {items.map((item) => (
         <li key={item.key}>
           <Link href={item.href} className={`${scss.row} ${scss.rowLink}`}>
-            <Avatar image={item.image} fallback={item.title.charAt(0).toUpperCase()} square />
+            <Avatar image={item.image} fallback={(item.fallback ?? item.title).charAt(0).toUpperCase()} square />
             <span className={scss.text}>
               <span className={scss.name}>{item.title}</span>
               {item.meta.filter(Boolean).map((line) => (

@@ -10,6 +10,8 @@ const FAILED = "Не удалось сохранить. Попробуйте п�
 
 export const isNotFound = (error: unknown): boolean => isAxiosError(error) && error.response?.status === 404;
 
+export const isForbidden = (error: unknown): boolean => isAxiosError(error) && error.response?.status === 403;
+
 const textOf = (value: unknown): string | undefined => {
   if (typeof value === "string") return value;
   if (!Array.isArray(value)) return undefined;

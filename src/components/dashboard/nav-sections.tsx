@@ -6,6 +6,7 @@ import {
   ProjectsIcon,
   RequestsIcon,
   ResumeIcon,
+  TasksIcon,
   TeamsIcon,
 } from "@/src/ui/icons";
 import type { NavBadgeKind } from "./NavBadge";
@@ -39,6 +40,7 @@ export const NAV_SECTIONS: Record<DashboardArea, DashboardSection> = {
     links: [
       { href: "/account", label: "Профиль", icon: <ProfileIcon /> },
       { href: "/account/resume", label: "Резюме", icon: <ResumeIcon /> },
+      { href: "/account/tasks", label: "Мои задачи", icon: <TasksIcon /> },
       { href: "/account/projects", label: "Мои проекты", icon: <ProjectsIcon /> },
       { href: "/account/teams", label: "Мои команды", icon: <TeamsIcon /> },
     ],

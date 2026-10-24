@@ -6,10 +6,15 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
-  // Uploaded files (avatars, résumés) come from the API host: see src/lib/media.ts.
+  // Uploaded files (avatars, résumés, task files) come from the API host: see src/lib/media.ts.
   async rewrites() {
     const api = process.env.API_URL?.replace(/\/+$/, "");
-    return api ? [{ source: "/media/:path*", destination: `${api}/media/:path*` }] : [];
+    if (!api) return [];
+    return [
+      { source: "/media/:path*", destination: `${api}/media/:path*` },
+      // Django wants the trailing slash that Next strips from our URLs.
+      { source: "/api/:lang(ru|en)/task-files/:signature", destination: `${api}/api/:lang/task-files/:signature/` },
+    ];
   },
 };
 

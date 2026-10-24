@@ -1,0 +1,220 @@
+@use "../../styles/portal" as *;
+
+// Four columns side by side. On a narrow screen the board scrolls sideways
+// rather than squeezing the cards.
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(240px, 1fr));
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--surface-2);
+}
+
+.columnOver {
+  outline: 2px dashed var(--accent);
+  outline-offset: -2px;
+}
+
+.columnHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 4px 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.columnCount {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+// Room on the right for the grip.
+.cardDraggable {
+  padding-right: 40px;
+  cursor: grab;
+  touch-action: manipulation;
+}
+
+// Where the card was taken from, while its copy follows the pointer.
+.cardPlaceholder {
+  opacity: 0.4;
+}
+
+.cardLifted {
+  box-shadow: var(--shadow);
+  cursor: grabbing;
+}
+
+.grip {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: grab;
+
+  &:hover {
+    background: var(--hover);
+    color: var(--text);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--focus-ring);
+  }
+}
+
+.cardTitle {
+  margin-bottom: 2px;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+
+  &:hover {
+    color: var(--accent-text);
+  }
+}
+
+.cardMeta {
+  font-size: 13px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.overdue {
+  color: var(--danger);
+}
+
+// The form kit's select, made compact for a card.
+.card .cardStatus {
+  margin-top: 6px;
+
+  select {
+    min-height: 36px;
+    padding: 6px 36px 6px 10px;
+    border-radius: 10px;
+    font-size: 14px;
+
+    @media (pointer: coarse) {
+      min-height: 44px;
+    }
+  }
+}
+
+.empty {
+  padding: 12px;
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Task page */
+
+.files,
+.comments {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.thumb {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface-2);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.fileText {
+  display: flex;
+  flex: 1 1 200px;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+
+  // The résumé row's name grows sideways; in this column it would grow down.
+  > * {
+    flex: none;
+  }
+}
+
+.comment,
+.historyEntry {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.commentAuthor {
+  color: var(--text);
+}
+
+.commentText {
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

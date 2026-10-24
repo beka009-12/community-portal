@@ -20,6 +20,7 @@ import Dialog from "@/src/ui/Dialog";
 import { FormSkeleton, LoadError } from "@/src/ui/form/LoadState";
 import form from "@/src/ui/form/form.module.scss";
 import { PencilIcon } from "@/src/ui/icons";
+import BoardLink from "@/src/components/tasks-sections/BoardLink";
 import ProjectFacts from "./ProjectFacts";
 import ProjectForm from "./ProjectForm";
 
@@ -53,7 +54,8 @@ const ProjectView: FC<IProjectViewProps> = ({ id }) => {
   const data = project.data;
   const members = data.members ?? [];
   // The project lead edits the card and the roster (API.md); the admin too.
-  const lead = canManageMembers(roleIn(members, me.data?.id), me.data?.role);
+  const role = roleIn(members, me.data?.id);
+  const lead = canManageMembers(role, me.data?.role);
   const refresh = () =>
     Promise.all([
       queryClient.invalidateQueries({ queryKey: getProjectsReadQueryKey(id) }),
@@ -80,6 +82,13 @@ const ProjectView: FC<IProjectViewProps> = ({ id }) => {
           )}
         </div>
       </Section>
+      {(role || me.data?.role === "Admin") && (
+        <Section title="Задачи" description="Доска проекта: задачи по статусам, исполнители и сроки.">
+          <div>
+            <BoardLink projectId={id} />
+          </div>
+        </Section>
+      )}
       <Section
         title="Состав"
         description={lead ? "Вы можете добавлять и убирать участников. Тимлидов назначает администратор." : undefined}

@@ -18,6 +18,7 @@ import { getTeamsReadQueryKey } from "@/src/api/generated/endpoints/teams/teams"
 import BackLink from "@/src/components/dashboard/BackLink";
 import PageHeader from "@/src/components/dashboard/PageHeader";
 import Section from "@/src/components/dashboard/Section";
+import BoardLink from "@/src/components/tasks-sections/BoardLink";
 import MemberRoster from "@/src/components/membership/MemberRoster";
 import Missing from "@/src/components/membership/Missing";
 import ProjectFacts from "@/src/components/projects-sections/ProjectFacts";
@@ -98,6 +99,11 @@ const ProjectAdminView: FC<IProjectAdminViewProps> = ({ id }) => {
               <ProjectForm project={{ ...data, id }} withTeam onDone={() => setEditing(false)} />
             </Dialog>
           </div>
+        </div>
+      </Section>
+      <Section title="Задачи" description="Доска проекта. Вы видите и меняете все задачи.">
+        <div>
+          <BoardLink projectId={id} />
         </div>
       </Section>
       <Section title="Состав" description="Тимлидов назначаете вы. Тимлид сам добавляет и убирает обычных участников.">
