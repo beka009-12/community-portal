@@ -12,6 +12,7 @@ import facts from "@/src/components/projects-sections/ProjectView.module.scss";
 import { formatDay } from "@/src/lib/resume-format";
 import { FormSkeleton, LoadError } from "@/src/ui/form/LoadState";
 import form from "@/src/ui/form/form.module.scss";
+import RequestProject from "./RequestProject";
 import RequestStatus from "./RequestStatus";
 
 // The contact form takes the budget in som, whole numbers.
@@ -48,6 +49,9 @@ const RequestView: FC<IRequestViewProps> = ({ id }) => {
       <PageHeader title={data.title} description={data.created_at ? `Заявка от ${formatDay(data.created_at)}` : undefined} />
       <Section title="Статус" description="Принятые заявки попадают в счётчик компаний на сайте.">
         <RequestStatus id={id} status={data.status ?? ClientRequestDetailStatus.New} />
+      </Section>
+      <Section title="Проект" description="Название, описание и категория берутся из заявки, заявка станет принятой.">
+        <RequestProject id={id} status={data.status ?? ClientRequestDetailStatus.New} project={data.project} />
       </Section>
       <Section title="Клиент">
         <dl className={facts.facts}>
