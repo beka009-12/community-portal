@@ -31,6 +31,7 @@ import {
   type ITaskAccess,
 } from "@/src/lib/tasks";
 import ConfirmButton from "@/src/ui/ConfirmButton";
+import DangerZone from "@/src/ui/DangerZone";
 import Dialog from "@/src/ui/Dialog";
 import { FormSkeleton, LoadError } from "@/src/ui/form/LoadState";
 import form from "@/src/ui/form/form.module.scss";
@@ -111,58 +112,58 @@ const TaskView: FC<ITaskViewProps> = ({ projectId, taskId }) => {
       <Section
         title="О задаче"
         description={canEdit ? undefined : "Менять задачу могут автор, исполнитель, тимлид и администратор."}
+        action={
+          canEdit && (
+            <button type="button" className={`${form.smallButton} ${form.smallText}`} onClick={() => setEditing(true)}>
+              <PencilIcon />
+              Изменить
+            </button>
+          )
+        }
       >
-        <div className={form.stack}>
-          <dl className={facts.facts}>
+        <dl className={facts.facts}>
+          <div>
+            <dt>Статус</dt>
+            <dd>{choiceLabel(choices.data?.task_statuses, data.status) || "—"}</dd>
+          </div>
+          <div>
+            <dt>Тип</dt>
+            <dd>{choiceLabel(choices.data?.task_types, data.type) || "—"}</dd>
+          </div>
+          <div>
+            <dt>Приоритет</dt>
+            <dd>{choiceLabel(choices.data?.task_priorities, data.priority) || "—"}</dd>
+          </div>
+          <div>
+            <dt>Исполнитель</dt>
+            <dd>{data.assignee ? displayName(data.assignee) || "Без имени" : "Не назначен"}</dd>
+          </div>
+          <div>
+            <dt>Автор</dt>
+            <dd>{data.author ? displayName(data.author) || "Без имени" : "Удалённый аккаунт"}</dd>
+          </div>
+          <div>
+            <dt>Срок</dt>
+            <dd className={overdue ? scss.overdue : undefined}>
+              {data.due_date ? `${formatDay(data.due_date)}${overdue ? " — просрочена" : ""}` : "Без срока"}
+            </dd>
+          </div>
+          {labels && (
             <div>
-              <dt>Статус</dt>
-              <dd>{choiceLabel(choices.data?.task_statuses, data.status) || "—"}</dd>
-            </div>
-            <div>
-              <dt>Тип</dt>
-              <dd>{choiceLabel(choices.data?.task_types, data.type) || "—"}</dd>
-            </div>
-            <div>
-              <dt>Приоритет</dt>
-              <dd>{choiceLabel(choices.data?.task_priorities, data.priority) || "—"}</dd>
-            </div>
-            <div>
-              <dt>Исполнитель</dt>
-              <dd>{data.assignee ? displayName(data.assignee) || "Без имени" : "Не назначен"}</dd>
-            </div>
-            <div>
-              <dt>Автор</dt>
-              <dd>{data.author ? displayName(data.author) || "Без имени" : "Удалённый аккаунт"}</dd>
-            </div>
-            <div>
-              <dt>Срок</dt>
-              <dd className={overdue ? scss.overdue : undefined}>
-                {data.due_date ? `${formatDay(data.due_date)}${overdue ? " — просрочена" : ""}` : "Без срока"}
-              </dd>
-            </div>
-            {labels && (
-              <div>
-                <dt>Метки</dt>
-                <dd>{labels}</dd>
-              </div>
-            )}
-          </dl>
-          {data.description && <p className={facts.description}>{data.description}</p>}
-          {(canEdit || canDeleteTask(access)) && (
-            <div className={form.confirm}>
-              {canEdit && (
-                <button type="button" className={`${form.button} ${form.buttonGhost}`} onClick={() => setEditing(true)}>
-                  <PencilIcon />
-                  Изменить
-                </button>
-              )}
-              {canDeleteTask(access) && <ConfirmButton label="Удалить задачу" confirmLabel="Да, удалить" onConfirm={handleDelete} />}
+              <dt>Метки</dt>
+              <dd>{labels}</dd>
             </div>
           )}
-          <Dialog open={editing} title="Задача" onClose={() => setEditing(false)}>
-            <TaskForm projectId={projectId} members={members} task={{ ...data, id: taskId }} onDone={() => setEditing(false)} />
-          </Dialog>
-        </div>
+        </dl>
+        {data.description && <p className={facts.description}>{data.description}</p>}
+        <Dialog open={editing} title="Задача" onClose={() => setEditing(false)}>
+          <TaskForm projectId={projectId} members={members} task={{ ...data, id: taskId }} onDone={() => setEditing(false)} />
+          {canDeleteTask(access) && (
+            <DangerZone text="Задача пропадёт с доски вместе с комментариями и вложениями.">
+              <ConfirmButton label="Удалить задачу" confirmLabel="Да, удалить" onConfirm={handleDelete} />
+            </DangerZone>
+          )}
+        </Dialog>
       </Section>
       <Section title="Вложения" description="Картинки, PDF, Word, Excel, TXT и ZIP до 5 МБ. Удаляют автор файла, тимлид и администратор.">
         <TaskAttachments

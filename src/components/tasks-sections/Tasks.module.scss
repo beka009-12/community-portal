@@ -5,40 +5,48 @@
 .board {
   display: grid;
   grid-template-columns: repeat(4, minmax(240px, 1fr));
-  gap: 16px;
+  gap: 12px;
   overflow-x: auto;
   padding-bottom: 8px;
 }
 
+// A grey track a shade darker than the page; the cards on it are white.
 .column {
+  --fill: var(--surface);
+  --fill-alt: var(--surface-2);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
-  padding: 12px;
-  border-radius: 16px;
-  background: var(--surface-2);
+  padding: 12px 10px 10px;
+  border-radius: 20px;
+  background: var(--surface-3);
 }
 
 .columnOver {
-  outline: 2px dashed var(--accent);
-  outline-offset: -2px;
+  box-shadow: inset 0 0 0 2px var(--accent);
 }
 
 .columnHead {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 4px 4px 0;
+  padding: 2px 6px 4px;
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 650;
 }
 
 .columnCount {
+  min-width: 24px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--surface);
   font-size: 13px;
-  font-weight: 400;
-  color: var(--muted);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--text-2);
 }
 
 .cards {
@@ -54,11 +62,15 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  gap: 6px;
+  padding: 14px;
+  border-radius: var(--radius-item);
   background: var(--surface);
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: inset 0 0 0 1.5px var(--accent);
+  }
 }
 
 // Room on the right for the grip.
@@ -74,13 +86,14 @@
 }
 
 .cardLifted {
-  box-shadow: var(--shadow);
+  box-shadow: 0 20px 40px -16px var(--shadow);
   cursor: grabbing;
 }
 
+// The keyboard handle: quiet until the card is hovered or it has focus.
 .grip {
   position: absolute;
-  top: 8px;
+  top: 10px;
   right: 8px;
   display: grid;
   place-items: center;
@@ -90,10 +103,17 @@
   border-radius: 8px;
   background: transparent;
   color: var(--muted);
+  opacity: 0.5;
   cursor: grab;
+  transition: opacity 0.15s ease;
+
+  .card:hover &,
+  &:focus-visible {
+    opacity: 1;
+  }
 
   &:hover {
-    background: var(--hover);
+    background: var(--surface-2);
     color: var(--text);
   }
 
@@ -104,14 +124,18 @@
 }
 
 .cardTitle {
-  margin-bottom: 2px;
+  font-size: 15px;
   font-weight: 600;
+  line-height: 1.35;
   color: var(--text);
   text-decoration: none;
   overflow-wrap: anywhere;
 
   &:hover {
-    color: var(--accent-text);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
   }
 }
 
@@ -121,24 +145,40 @@
   overflow-wrap: anywhere;
 }
 
-.overdue {
-  color: var(--danger);
+.cardFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 10px;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--text-2);
 }
 
-// The form kit's select, made compact for a card.
-.card .cardStatus {
-  margin-top: 6px;
+.assignee {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
 
-  select {
-    min-height: 36px;
-    padding: 6px 36px 6px 10px;
-    border-radius: 10px;
-    font-size: 14px;
+.initials {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent-tint);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--on-tint);
+}
 
-    @media (pointer: coarse) {
-      min-height: 44px;
-    }
-  }
+.overdue {
+  font-weight: 600;
+  color: var(--danger);
 }
 
 .empty {
@@ -151,10 +191,19 @@
 .labels {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 4px;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.label {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--fill-alt);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-2);
 }
 
 /* Task page */
@@ -175,7 +224,7 @@
   height: 44px;
   overflow: hidden;
   border-radius: 12px;
-  background: var(--surface-2);
+  background: var(--fill-alt);
 
   img {
     display: block;
@@ -204,12 +253,23 @@
   flex-direction: column;
   gap: 6px;
   padding: 12px 14px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--surface);
+  border-radius: var(--radius-control);
+  background: var(--fill);
+}
+
+// Author and date on the left, the author's own actions on the right.
+.commentHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  min-height: 36px;
+  margin: -4px -6px 0 0;
 }
 
 .commentAuthor {
+  font-weight: 600;
   color: var(--text);
 }
 

@@ -1,5 +1,6 @@
 import type { FC } from "react";
 import Link from "next/link";
+import { ChevronRightIcon } from "@/src/ui/icons";
 import Avatar from "./Avatar";
 import scss from "./Membership.module.scss";
 
@@ -40,6 +41,9 @@ const LinkList: FC<ILinkListProps> = ({ items, empty }) =>
               ))}
             </span>
             {item.tag && <span className={`${scss.tag} ${item.accent ? scss.tagLead : ""}`}>{item.tag}</span>}
+            <span className={scss.chevron}>
+              <ChevronRightIcon />
+            </span>
           </Link>
         </li>
       ))}

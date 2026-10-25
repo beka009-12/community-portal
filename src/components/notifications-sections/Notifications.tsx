@@ -22,6 +22,7 @@ import { useHydrated } from "@/src/lib/use-hydrated";
 import { enumOptions, formatDateTime, taskHref } from "@/src/lib/tasks";
 import { FormSkeleton } from "@/src/ui/form/LoadState";
 import form from "@/src/ui/form/form.module.scss";
+import { ChevronRightIcon } from "@/src/ui/icons";
 import scss from "./Notifications.module.scss";
 
 const FILTERS = ["unread", "type"] as const;
@@ -59,22 +60,49 @@ const NotificationRow: FC<INotificationRowProps> = ({ notification }) => {
   );
   const rowClass = `${membership.row} ${unread ? scss.unread : ""}`;
 
+  // Opening it is how a notification gets read: no separate button. One
+  // without a task is read by «Прочитать все».
   return (
-    <li className={scss.item}>
-      {/* Opening the task reads the notification; the request outlives the page change. */}
+    <li>
+      {/* The request outlives the page change. */}
       {task?.id !== undefined && task.project?.id !== undefined ? (
         <Link href={taskHref(task.project.id, task.id)} className={`${rowClass} ${membership.rowLink}`} onClick={read}>
           {content}
+          <span className={membership.chevron}>
+            <ChevronRightIcon />
+          </span>
         </Link>
       ) : (
         <div className={rowClass}>{content}</div>
       )}
-      {unread && (
-        <button type="button" className={form.smallButton} disabled={markRead.isPending} aria-busy={markRead.isPending} onClick={read}>
-          Прочитано
-        </button>
-      )}
     </li>
+  );
+};
+
+// The page's one action, in its header. Shares the unread count with the
+// menu badge: see useHydrated.
+export const ReadAllButton: FC = () => {
+  const unreadCount = useUnreadNotifications().data?.count ?? 0;
+  const hydrated = useHydrated();
+  const readAll = useMarkAllNotificationsRead();
+
+  return (
+    <>
+      <button
+        type="button"
+        className={form.button}
+        disabled={!hydrated || unreadCount === 0 || readAll.isPending}
+        aria-busy={readAll.isPending}
+        onClick={() => readAll.mutate()}
+      >
+        {readAll.isPending ? "Отмечаем…" : "Прочитать все"}
+      </button>
+      {readAll.isError && (
+        <p role="alert" className={form.error}>
+          Не удалось отметить. Попробуйте ещё раз.
+        </p>
+      )}
+    </>
   );
 };
 
@@ -82,10 +110,6 @@ const NotificationRow: FC<INotificationRowProps> = ({ notification }) => {
 const Notifications: FC = () => {
   const { values, page, set, setPage } = useListParams(FILTERS);
   const choices = useChoices();
-  // Shared with the menu badge: see useHydrated.
-  const unreadCount = useUnreadNotifications().data?.count ?? 0;
-  const hydrated = useHydrated();
-  const readAll = useMarkAllNotificationsRead();
   const notifications = useNotifications({
     is_read: values.unread ? false : undefined,
     type: values.type || undefined,
@@ -145,21 +169,7 @@ const Notifications: FC = () => {
           options={enumOptions(NotificationType, choices.data?.notification_types)}
           onChange={(type) => set({ type })}
         />
-        <button
-          type="button"
-          className={`${form.button} ${form.buttonGhost}`}
-          disabled={!hydrated || unreadCount === 0 || readAll.isPending}
-          aria-busy={readAll.isPending}
-          onClick={() => readAll.mutate()}
-        >
-          {readAll.isPending ? "Отмечаем…" : "Прочитать все"}
-        </button>
       </div>
-      {readAll.isError && (
-        <p role="alert" className={form.alert}>
-          Не удалось отметить уведомления. Попробуйте ещё раз.
-        </p>
-      )}
       {list()}
     </>
   );

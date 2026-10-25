@@ -1,17 +1,5 @@
-// A row of the shared list, plus "Прочитано" beside an unread one.
-.item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-
-  > :first-child {
-    flex: 1;
-    min-width: 0;
-  }
-}
-
+// An unread row is tinted; opening it marks it read.
 .unread {
-  border-color: var(--accent);
   background: var(--accent-soft);
 }
 

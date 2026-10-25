@@ -84,7 +84,16 @@ const TaskBoard: FC<ITaskBoardProps> = ({ projectId }) => {
   return (
     <>
       {back}
-      <PageHeader title={project.data.name} description="Доска задач: перетащите карточку или смените статус. Двигают задачу её исполнитель, тимлид и администратор, автор — со страницы задачи." />
+      <PageHeader
+        title={project.data.name}
+        description="Доска задач: перетащите карточку в другую колонку, чтобы сменить статус. Двигают задачу её исполнитель, тимлид и администратор, автор — со страницы задачи."
+        action={
+          <button type="button" className={form.button} onClick={() => setCreating(true)}>
+            <PlusIcon />
+            Новая задача
+          </button>
+        }
+      />
       <div className={admin.toolbar}>
         <SearchField
           id="board-search"
@@ -119,10 +128,6 @@ const TaskBoard: FC<ITaskBoardProps> = ({ projectId }) => {
           )}
           onChange={(assignee) => set({ assignee })}
         />
-        <button type="button" className={form.button} onClick={() => setCreating(true)}>
-          <PlusIcon />
-          Новая задача
-        </button>
       </div>
       <BoardColumns projectId={projectId} filters={filters} access={access} />
       <Dialog open={creating} title="Новая задача" onClose={() => setCreating(false)}>

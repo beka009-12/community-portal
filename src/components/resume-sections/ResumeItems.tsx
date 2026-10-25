@@ -41,19 +41,22 @@ export const Timeline: FC<ITimelineProps> = ({ events, addLabel, onAdd }) => (
     {events.length > 0 && (
       <ol className={scss.timeline}>
         {events.map((event) => (
-          <li key={event.key} className={`${scss.event} ${event.current ? scss.current : ""}`}>
-            <p className={scss.period}>{event.period}</p>
-            <div className={scss.eventBody}>
-              <h3 className={scss.eventTitle}>{event.title}</h3>
-              <p className={scss.eventPlace}>
-                {event.place}
-                {event.tag && <span className={scss.tag}>{event.tag}</span>}
-              </p>
-              {event.text && <p className={scss.eventText}>{event.text}</p>}
-            </div>
-            <button type="button" className={scss.edit} onClick={event.onEdit} aria-label={`Изменить: ${event.title}`}>
-              <PencilIcon />
-              <span>Изменить</span>
+          <li key={event.key} className={event.current ? scss.current : undefined}>
+            {/* The whole entry opens it, like the chips and tiles below: no
+                separate edit button per row. */}
+            <button type="button" className={scss.event} onClick={event.onEdit} aria-label={`Изменить: ${event.title}`}>
+              <span className={scss.period}>{event.period}</span>
+              <span className={scss.eventBody}>
+                <span className={scss.eventTitle}>{event.title}</span>
+                <span className={scss.eventPlace}>
+                  {event.place}
+                  {event.tag && <span className={scss.tag}>{event.tag}</span>}
+                </span>
+                {event.text && <span className={scss.eventText}>{event.text}</span>}
+              </span>
+              <span className={scss.edit} aria-hidden="true">
+                <PencilIcon />
+              </span>
             </button>
           </li>
         ))}

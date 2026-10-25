@@ -3,7 +3,7 @@
 .stack {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 12px;
 }
 
 /* Timeline */
@@ -11,22 +11,31 @@
 .timeline {
   display: flex;
   flex-direction: column;
+  gap: 4px;
   list-style: none;
 }
 
-// Desktop: dates | dot + body | edit. Phone: dates above the body, the dot
-// and line move to the row's left edge.
+// Desktop: dates | dot + body | pencil. Phone: dates above the body, the dot
+// and line move to the row's left edge. Each entry is one button.
 .event {
   --dot-top: 6px;
   position: relative;
   display: grid;
-  grid-template-columns: 132px minmax(0, 1fr) auto;
+  grid-template-columns: 124px minmax(0, 1fr) auto;
   grid-template-areas: "period body edit";
   column-gap: 20px;
-  padding-bottom: 28px;
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: var(--radius-item);
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
 
-  &:last-child {
-    padding-bottom: 0;
+  &:hover {
+    background: var(--accent-soft);
   }
 
   @media (max-width: $phone) {
@@ -35,7 +44,7 @@
       "period edit"
       "body body";
     row-gap: 2px;
-    padding-left: 24px;
+    padding-left: 36px;
   }
 }
 
@@ -67,8 +76,8 @@
   }
 }
 
-// The dot and the line to the next event. On a phone they hang off the
-// <li> (the closest positioned box once the body is static).
+// The dot and the line to the next entry: 14px padding below this entry,
+// 4px gap, 14px above the next one and its dot's offset.
 .eventBody::before,
 .eventBody::after {
   content: "";
@@ -80,33 +89,37 @@
   top: var(--dot-top);
   width: 12px;
   height: 12px;
-  border: 2px solid var(--line-strong);
   border-radius: 50%;
-  background: var(--bg);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 2px var(--line-strong);
 }
 
 .eventBody::before {
   top: calc(var(--dot-top) + 14px);
-  bottom: -26px;
+  bottom: calc(-32px - var(--dot-top));
   left: 5px;
   width: 2px;
   border-radius: 1px;
   background: var(--line);
 }
 
-.event:last-child .eventBody::before {
+.timeline li:last-child .eventBody::before {
   display: none;
 }
 
 .current .eventBody::after {
-  border-color: var(--accent);
   background: var(--accent);
   box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
 @media (max-width: $phone) {
+  .eventBody::before,
+  .eventBody::after {
+    margin-left: 12px;
+  }
+
   .eventBody::before {
-    bottom: 0;
+    bottom: calc(-18px - var(--dot-top));
   }
 }
 
@@ -130,9 +143,9 @@
 .tag {
   padding: 2px 10px;
   border-radius: 999px;
-  background: var(--surface-2);
+  background: var(--fill);
   font-size: 13px;
-  color: var(--muted);
+  color: var(--text-2);
 }
 
 .eventText {
@@ -145,63 +158,56 @@
   color: var(--text-2);
 }
 
+// A hint that the entry opens, not a button of its own.
 .edit {
-  @extend %button;
   grid-area: edit;
   align-self: start;
-  gap: 6px;
-  min-height: 36px;
-  padding: 0 12px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
   border-radius: 10px;
-  background: transparent;
   color: var(--muted);
-  font-family: var(--font-body);
-  font-size: 14px;
-  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease;
 
-  &:hover {
-    background: var(--hover);
-    color: var(--text);
+  .event:hover &,
+  .event:focus-visible & {
+    opacity: 1;
   }
 
-  // Icon only on a phone; the aria-label keeps the name.
-  @media (max-width: $phone) {
-    width: 36px;
-    padding: 0;
-
-    span {
-      display: none;
-    }
-  }
-
-  @media (pointer: coarse) {
-    min-width: 44px;
-    min-height: 44px;
+  @media (hover: none) {
+    opacity: 1;
   }
 }
 
-// Starts where the entries' text starts: 132px dates + 20px gap + 26px
-// dot column, minus its own padding.
+// Starts where the entries' text starts: 16px padding + 124px dates + 20px
+// gap + 26px dot column, minus its own padding.
 .addMore {
   @extend %button;
   align-self: flex-start;
   gap: 8px;
   min-height: 40px;
-  margin-left: 166px;
+  margin-left: 174px;
   padding: 0 12px;
   border-radius: 10px;
   background: transparent;
-  color: var(--accent-text);
+  color: var(--text-2);
   font-family: var(--font-body);
   font-size: 15px;
   cursor: pointer;
 
+  svg {
+    color: var(--accent-text);
+  }
+
   &:hover {
     background: var(--accent-soft);
+    color: var(--text);
   }
 
   @media (max-width: $phone) {
-    margin-left: 12px;
+    margin-left: 24px;
   }
 
   @media (pointer: coarse) {
@@ -214,7 +220,7 @@
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
   list-style: none;
 }
 
@@ -225,20 +231,18 @@
   gap: 2px;
   min-height: 56px;
   padding: 9px 16px;
-  border: 1px solid var(--line-strong);
   border-radius: 14px;
-  background: var(--surface);
+  background: var(--fill);
   color: var(--text);
   font-family: var(--font-body);
   text-align: left;
   cursor: pointer;
   transition:
-    border-color 0.2s ease,
     background-color 0.2s ease,
     transform 0.15s ease;
 
   &:hover {
-    border-color: var(--muted);
+    background: var(--accent-soft);
   }
 
   &:active {
@@ -258,25 +262,26 @@
   color: var(--muted);
 
   b {
-    font-weight: 650;
-    color: var(--accent-text);
+    font-weight: 700;
+    color: var(--text);
   }
 }
 
+// Same well as the chips; the plus and the quieter text tell it apart.
 .chipAdd {
   flex-direction: row;
   align-items: center;
   gap: 8px;
-  border-style: dashed;
-  background: transparent;
-  color: var(--muted);
+  color: var(--text-2);
   font-size: 15px;
   font-weight: 500;
 
-  &:hover {
-    border-color: var(--accent-text);
-    background: var(--accent-soft);
+  svg {
     color: var(--accent-text);
+  }
+
+  &:hover {
+    color: var(--text);
   }
 }
 
@@ -285,14 +290,14 @@
 .tiles {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+  list-style: none;
 
   // Two columns even on a phone.
   @media (max-width: $phone) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
-  gap: 14px;
-  list-style: none;
 }
 
 .tile {
@@ -302,19 +307,18 @@
   height: 100%;
   overflow: hidden;
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--surface);
+  border-radius: var(--radius-item);
+  background: var(--fill);
   color: var(--text);
   font-family: var(--font-body);
   text-align: left;
   cursor: pointer;
   transition:
-    border-color 0.2s ease,
+    background-color 0.2s ease,
     transform 0.15s ease;
 
   &:hover {
-    border-color: var(--muted);
+    background: var(--accent-soft);
   }
 
   &:active {
@@ -325,7 +329,7 @@
 .tileImage {
   display: block;
   aspect-ratio: 4 / 3;
-  background: var(--surface-2);
+  background: var(--surface-3);
 
   img {
     display: block;
@@ -360,17 +364,17 @@
   gap: 8px;
   min-height: 160px;
   padding: 16px;
-  text-align: center;
-  border: 1.5px dashed var(--line-strong);
-  background: transparent;
-  color: var(--muted);
+  color: var(--text-2);
   font-size: 15px;
   font-weight: 500;
+  text-align: center;
+
+  svg {
+    color: var(--accent-text);
+  }
 
   &:hover {
-    border-color: var(--accent-text);
-    background: var(--accent-soft);
-    color: var(--accent-text);
+    color: var(--text);
   }
 }
 
@@ -381,10 +385,11 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 16px;
-  padding: 14px 16px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface);
+  padding: 12px 14px;
+  border-radius: var(--radius-item);
+  background: var(--surface-2);
+  // Buttons on the grey row go white.
+  --fill: var(--surface);
 }
 
 .fileIcon {
@@ -405,8 +410,10 @@
   overflow-wrap: anywhere;
 
   &:hover {
-    color: var(--accent-text);
     text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
   }
 }
 
@@ -429,12 +436,14 @@
   }
 }
 
+// A link around the picture: block, or an inline <a> ignores the size and
+// the picture fills whatever it sits in.
 .currentImage {
+  display: block;
   flex: none;
   width: 64px;
   height: 48px;
   overflow: hidden;
-  border: 1px solid var(--line);
   border-radius: 8px;
 
   img {
@@ -443,10 +452,4 @@
     height: 100%;
     object-fit: cover;
   }
-}
-
-.dialogDelete {
-  display: flex;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
 }

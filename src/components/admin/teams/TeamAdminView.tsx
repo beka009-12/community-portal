@@ -1,54 +1,31 @@
 "use client";
 
-import { type FC, useState } from "react";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { useQueryClient } from "@tanstack/react-query";
+import type { FC } from "react";
+import Link from "next/link";
 import { choiceLabel, useChoices } from "@/src/api/choices";
-import { isNotFound, toError } from "@/src/api/errors";
-import { getMeReadQueryKey, useMeRead } from "@/src/api/generated/endpoints/me/me";
-import { getProjectsListQueryKey } from "@/src/api/generated/endpoints/projects/projects";
-import {
-  getTeamsListQueryKey,
-  getTeamsReadQueryKey,
-  useTeamsDelete,
-  useTeamsMembersCreate,
-  useTeamsMembersDelete,
-  useTeamsMembersPartialUpdate,
-  useTeamsRead,
-} from "@/src/api/generated/endpoints/teams/teams";
+import { isNotFound } from "@/src/api/errors";
+import { useMeRead } from "@/src/api/generated/endpoints/me/me";
+import { useTeamsRead } from "@/src/api/generated/endpoints/teams/teams";
 import BackLink from "@/src/components/dashboard/BackLink";
 import PageHeader from "@/src/components/dashboard/PageHeader";
 import Section from "@/src/components/dashboard/Section";
 import LinkList from "@/src/components/membership/LinkList";
-import MemberRoster from "@/src/components/membership/MemberRoster";
+import { MemberRows } from "@/src/components/membership/MemberRoster";
 import Missing from "@/src/components/membership/Missing";
-import facts from "@/src/components/projects-sections/ProjectView.module.scss";
-import items from "@/src/components/resume-sections/ResumeItems.module.scss";
-import { mediaUrl } from "@/src/lib/media";
-import { formatDay } from "@/src/lib/resume-format";
-import ConfirmButton from "@/src/ui/ConfirmButton";
-import Dialog from "@/src/ui/Dialog";
 import { FormSkeleton, LoadError } from "@/src/ui/form/LoadState";
 import form from "@/src/ui/form/form.module.scss";
-import { PencilIcon } from "@/src/ui/icons";
-import TeamForm from "./TeamForm";
+import { SettingsIcon } from "@/src/ui/icons";
 
 interface ITeamAdminViewProps {
   id: number;
 }
 
+// The team as it is: who's in it and what it works on. Changing any of it
+// (the card, the logo, the roster and roles, deleting) is in its settings.
 const TeamAdminView: FC<ITeamAdminViewProps> = ({ id }) => {
   const team = useTeamsRead(String(id));
   const me = useMeRead();
   const choices = useChoices();
-  const router = useRouter();
-  const queryClient = useQueryClient();
-  const add = useTeamsMembersCreate();
-  const remove = useTeamsMembersDelete();
-  const setRole = useTeamsMembersPartialUpdate();
-  const deleteTeam = useTeamsDelete();
-  const [editing, setEditing] = useState(false);
 
   const back = <BackLink href="/admin/teams">Команды</BackLink>;
   if (team.isPending) return (<>{back}<FormSkeleton rows={4} /></>);
@@ -65,105 +42,23 @@ const TeamAdminView: FC<ITeamAdminViewProps> = ({ id }) => {
     );
   }
 
-  const data = team.data;
-  const { members = [], projects = [] } = data;
-  const image = mediaUrl(data.image);
-  const teamId = String(id);
-  // The list shows the member count; GET me/ the admin's own teams.
-  const refresh = () =>
-    Promise.all([
-      queryClient.invalidateQueries({ queryKey: getTeamsReadQueryKey(String(id)) }),
-      queryClient.invalidateQueries({ queryKey: getTeamsListQueryKey() }),
-      queryClient.invalidateQueries({ queryKey: getMeReadQueryKey() }),
-    ]);
-
-  const removeTeam = async () => {
-    try {
-      await deleteTeam.mutateAsync({ id: String(id) });
-    } catch (error) {
-      throw toError(error);
-    }
-    // Its projects stay, now without a team.
-    await Promise.all([
-      queryClient.invalidateQueries({ queryKey: getTeamsListQueryKey() }),
-      queryClient.invalidateQueries({ queryKey: getProjectsListQueryKey() }),
-      queryClient.invalidateQueries({ queryKey: getMeReadQueryKey() }),
-    ]);
-    router.replace("/admin/teams");
-  };
+  const { name, description, members = [], projects = [] } = team.data;
 
   return (
     <>
       {back}
-      <PageHeader title={data.name} />
-      <Section title="О команде">
-        <div className={form.stack}>
-          <dl className={facts.facts}>
-            <div>
-              <dt>Картинка</dt>
-              <dd>
-                {image ? (
-                  <a href={image} target="_blank" rel="noreferrer" className={items.currentImage} aria-label="Открыть картинку">
-                    <Image src={image} alt="" width={64} height={48} unoptimized />
-                  </a>
-                ) : (
-                  "Нет"
-                )}
-              </dd>
-            </div>
-            <div>
-              <dt>Участников</dt>
-              <dd>{members.length}</dd>
-            </div>
-            <div>
-              <dt>Проектов</dt>
-              <dd>{projects.length}</dd>
-            </div>
-            {data.created_at && (
-              <div>
-                <dt>Создана</dt>
-                <dd>{formatDay(data.created_at)}</dd>
-              </div>
-            )}
-          </dl>
-          {data.description ? (
-            <p className={facts.description}>{data.description}</p>
-          ) : (
-            <p className={form.hint}>Описания пока нет.</p>
-          )}
-          <div>
-            <button type="button" className={`${form.button} ${form.buttonGhost}`} onClick={() => setEditing(true)}>
-              <PencilIcon />
-              Изменить
-            </button>
-            <Dialog open={editing} title="Команда" onClose={() => setEditing(false)}>
-              <TeamForm team={{ ...data, id }} onDone={() => setEditing(false)} />
-            </Dialog>
-          </div>
-        </div>
-      </Section>
-      <Section title="Состав" description="Тимлидов назначаете вы. Тимлид сам добавляет и убирает обычных участников.">
-        <MemberRoster
-          members={members}
-          meId={me.data?.id}
-          // The admin layout lets only the admin in.
-          accountRole="Admin"
-          canManage
-          addTitle="Добавить в команду"
-          empty="В команде пока никого нет."
-          onAdd={async (userId) => {
-            await add.mutateAsync({ teamId, data: { user_id: userId, role: "Member" } });
-            await refresh();
-          }}
-          onRemove={async (userId) => {
-            await remove.mutateAsync({ teamId, userId: String(userId) });
-            await refresh();
-          }}
-          onRoleChange={async (userId, role) => {
-            await setRole.mutateAsync({ teamId, userId: String(userId), data: { role } });
-            await refresh();
-          }}
-        />
+      <PageHeader
+        title={name}
+        description={description || undefined}
+        action={
+          <Link href={`/admin/teams/${id}/settings`} className={form.button}>
+            <SettingsIcon />
+            Настройки команды
+          </Link>
+        }
+      />
+      <Section title="Состав" description="Состав и роли меняются в настройках команды.">
+        <MemberRows members={members} meId={me.data?.id} empty="В команде пока никого нет." />
       </Section>
       <Section title="Проекты" description="Команда назначается проекту в его карточке.">
         <LinkList
@@ -176,9 +71,6 @@ const TeamAdminView: FC<ITeamAdminViewProps> = ({ id }) => {
           }))}
           empty="У команды пока нет проектов."
         />
-      </Section>
-      <Section title="Удаление" description="Команда пропадёт вместе с составом. Её проекты останутся, просто без команды.">
-        <ConfirmButton label="Удалить команду" confirmLabel="Да, удалить" onConfirm={removeTeam} />
       </Section>
     </>
   );

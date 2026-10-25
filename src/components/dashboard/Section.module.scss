@@ -1,34 +1,99 @@
-.Section {
-  display: grid;
-  gap: 16px 48px;
-  padding: 32px 0;
-  border-top: 1px solid var(--line);
+@use "../../styles/portal" as *;
 
-  @media (min-width: 1100px) {
-    grid-template-columns: 220px minmax(0, 1fr);
+.Section {
+  @extend %card;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 16px;
+  padding: 24px;
+
+  @media (max-width: $phone) {
+    padding: 20px 16px;
+    border-radius: 20px;
   }
 }
 
+// The action stays beside the title even on a phone; the description
+// wraps under the title instead.
 .head {
   display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.headText {
+  display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
+  min-width: 0;
 }
 
 .title {
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 650;
   line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
 .description {
-  max-width: 40ch;
+  max-width: 64ch;
   font-size: 14px;
   line-height: 1.5;
   color: var(--muted);
 }
 
+.action {
+  display: flex;
+  flex: none;
+  gap: 8px;
+}
+
 .body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
   min-width: 0;
-  max-width: 680px;
+}
+
+/* SettingRow: settings in a card, each in its own well */
+
+.body:has(> .setting) {
+  gap: 8px;
+}
+
+.setting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 16px 18px;
+  border-radius: var(--radius-item);
+  background: var(--surface-2);
+  // The well is grey: buttons in it go white.
+  --fill: var(--surface);
+}
+
+.settingText {
+  display: flex;
+  flex: 1 1 280px;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.settingTitle {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.settingControl {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 100%;
 }

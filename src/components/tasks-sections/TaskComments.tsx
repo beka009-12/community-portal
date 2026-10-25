@@ -91,11 +91,36 @@ const Comment: FC<ICommentProps> = ({ projectId, taskId, comment, access, onChan
 
   return (
     <li className={scss.comment}>
-      <p className={scss.cardMeta}>
-        <b className={scss.commentAuthor}>{comment.author ? displayName(comment.author) || "Без имени" : "Удалённый аккаунт"}</b>
-        {" · "}
-        {formatDateTime(comment.created_at)}
-      </p>
+      <div className={scss.commentHead}>
+        <p className={scss.cardMeta}>
+          <b className={scss.commentAuthor}>{comment.author ? displayName(comment.author) || "Без имени" : "Удалённый аккаунт"}</b>
+          {" · "}
+          {formatDateTime(comment.created_at)}
+        </p>
+        {!editing && (mine || canRemove) && (
+          <div className={form.confirm}>
+            {mine && (
+              <button type="button" className={`${form.smallButton} ${form.smallText}`} onClick={() => setEditing(true)}>
+                Изменить
+              </button>
+            )}
+            {canRemove && (
+              <ConfirmButton
+                label="Удалить"
+                confirmLabel="Да, удалить"
+                onConfirm={async () => {
+                  try {
+                    await remove.mutateAsync(ids);
+                  } catch (failure) {
+                    throw toError(failure);
+                  }
+                  await onChange();
+                }}
+              />
+            )}
+          </div>
+        )}
+      </div>
       {editing ? (
         <CommentForm
           label="Комментарий"
@@ -110,29 +135,6 @@ const Comment: FC<ICommentProps> = ({ projectId, taskId, comment, access, onChan
         />
       ) : (
         <p className={scss.commentText}>{comment.text}</p>
-      )}
-      {!editing && (mine || canRemove) && (
-        <div className={form.confirm}>
-          {mine && (
-            <button type="button" className={form.smallButton} onClick={() => setEditing(true)}>
-              Изменить
-            </button>
-          )}
-          {canRemove && (
-            <ConfirmButton
-              label="Удалить"
-              confirmLabel="Да, удалить"
-              onConfirm={async () => {
-                try {
-                  await remove.mutateAsync(ids);
-                } catch (failure) {
-                  throw toError(failure);
-                }
-                await onChange();
-              }}
-            />
-          )}
-        </div>
       )}
     </li>
   );

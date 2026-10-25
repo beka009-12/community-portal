@@ -24,6 +24,7 @@ import Missing from "@/src/components/membership/Missing";
 import ProjectFacts from "@/src/components/projects-sections/ProjectFacts";
 import ProjectForm from "@/src/components/projects-sections/ProjectForm";
 import ConfirmButton from "@/src/ui/ConfirmButton";
+import DangerZone from "@/src/ui/DangerZone";
 import Dialog from "@/src/ui/Dialog";
 import { FormSkeleton, LoadError } from "@/src/ui/form/LoadState";
 import form from "@/src/ui/form/form.module.scss";
@@ -86,25 +87,24 @@ const ProjectAdminView: FC<IProjectAdminViewProps> = ({ id }) => {
   return (
     <>
       {back}
-      <PageHeader title={data.name} />
-      <Section title="О проекте" description="Тимлиды проекта тоже могут обновлять карточку, кроме команды.">
-        <div className={form.stack}>
-          <ProjectFacts project={data} teamHref={(team) => `/admin/teams/${team}`} />
-          <div>
-            <button type="button" className={`${form.button} ${form.buttonGhost}`} onClick={() => setEditing(true)}>
-              <PencilIcon />
-              Изменить
-            </button>
-            <Dialog open={editing} title="Проект" onClose={() => setEditing(false)}>
-              <ProjectForm project={{ ...data, id }} withTeam onDone={() => setEditing(false)} />
-            </Dialog>
-          </div>
-        </div>
-      </Section>
-      <Section title="Задачи" description="Доска проекта. Вы видите и меняете все задачи.">
-        <div>
-          <BoardLink projectId={id} />
-        </div>
+      <PageHeader title={data.name} action={<BoardLink projectId={id} />} />
+      <Section
+        title="О проекте"
+        description="Тимлиды проекта тоже могут обновлять карточку, кроме команды."
+        action={
+          <button type="button" className={`${form.smallButton} ${form.smallText}`} onClick={() => setEditing(true)}>
+            <PencilIcon />
+            Изменить
+          </button>
+        }
+      >
+        <ProjectFacts project={data} teamHref={(team) => `/admin/teams/${team}`} />
+        <Dialog open={editing} title="Проект" onClose={() => setEditing(false)}>
+          <ProjectForm project={{ ...data, id }} withTeam onDone={() => setEditing(false)} />
+          <DangerZone text="Проект пропадёт с витрины и из команды вместе с составом. Восстановить нельзя.">
+            <ConfirmButton label="Удалить проект" confirmLabel="Да, удалить" onConfirm={removeProject} />
+          </DangerZone>
+        </Dialog>
       </Section>
       <Section title="Состав" description="Тимлидов назначаете вы. Тимлид сам добавляет и убирает обычных участников.">
         <MemberRoster
@@ -128,9 +128,6 @@ const ProjectAdminView: FC<IProjectAdminViewProps> = ({ id }) => {
             await refresh();
           }}
         />
-      </Section>
-      <Section title="Удаление" description="Проект пропадёт с витрины и из команды вместе с составом. Восстановить нельзя.">
-        <ConfirmButton label="Удалить проект" confirmLabel="Да, удалить" onConfirm={removeProject} />
       </Section>
     </>
   );

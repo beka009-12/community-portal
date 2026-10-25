@@ -5,6 +5,7 @@ import { endSessionAfterPasswordChange } from "@/src/actions/auth";
 import { toFormFailure, type FormFailure } from "@/src/api/errors";
 import { useMePasswordCreate, useMeRead } from "@/src/api/generated/endpoints/me/me";
 import { parsePasswordChange } from "@/src/lib/validation/account";
+import Dialog from "@/src/ui/Dialog";
 import Field from "@/src/ui/form/Field";
 import FormActions from "@/src/ui/form/FormActions";
 import scss from "@/src/ui/form/form.module.scss";
@@ -55,37 +56,34 @@ const PasswordForm: FC = () => {
     await endSessionAfterPasswordChange();
   };
 
-  if (!open) {
-    return (
-      <div className={scss.confirm}>
-        <button type="button" className={`${scss.button} ${scss.buttonGhost}`} onClick={() => setOpen(true)}>
-          Сменить пароль
-        </button>
-      </div>
-    );
-  }
-
   return (
-    <form className={scss.stack} onSubmit={handleSubmit} noValidate>
-      {/* Tells password managers whose password this is; never sent to the API. */}
-      <input type="text" name="username" autoComplete="username" defaultValue={me.data?.username} hidden readOnly />
-      <Field label="Текущий пароль" htmlFor="password-old_password" required error={errors.old_password}>
-        <input {...control("old_password")} autoComplete="current-password" autoFocus />
-      </Field>
-      <div className={scss.grid}>
-        <Field label="Новый пароль" htmlFor="password-new_password" required error={errors.new_password} hint="Не короче 8 символов">
-          <input {...control("new_password")} autoComplete="new-password" />
-        </Field>
-        <Field label="Ещё раз" htmlFor="password-new_password_repeat" required error={errors.new_password_repeat}>
-          <input {...control("new_password_repeat")} autoComplete="new-password" />
-        </Field>
-      </div>
-      <label className={scss.check}>
-        <input type="checkbox" checked={visible} onChange={(event) => setVisible(event.target.checked)} />
-        Показать пароли
-      </label>
-      <FormActions submitLabel="Сменить пароль" pending={change.isPending} error={failure.message} onCancel={close} align="start" />
-    </form>
+    <>
+      <button type="button" className={`${scss.button} ${scss.buttonGhost}`} onClick={() => setOpen(true)}>
+        Сменить пароль
+      </button>
+      <Dialog open={open} title="Смена пароля" onClose={close}>
+        <form className={scss.stack} onSubmit={handleSubmit} noValidate>
+          {/* Tells password managers whose password this is; never sent to the API. */}
+          <input type="text" name="username" autoComplete="username" defaultValue={me.data?.username} hidden readOnly />
+          <Field label="Текущий пароль" htmlFor="password-old_password" required error={errors.old_password}>
+            <input {...control("old_password")} autoComplete="current-password" autoFocus />
+          </Field>
+          <div className={scss.grid}>
+            <Field label="Новый пароль" htmlFor="password-new_password" required error={errors.new_password} hint="Не короче 8 символов">
+              <input {...control("new_password")} autoComplete="new-password" />
+            </Field>
+            <Field label="Ещё раз" htmlFor="password-new_password_repeat" required error={errors.new_password_repeat}>
+              <input {...control("new_password_repeat")} autoComplete="new-password" />
+            </Field>
+          </div>
+          <label className={scss.check}>
+            <input type="checkbox" checked={visible} onChange={(event) => setVisible(event.target.checked)} />
+            Показать пароли
+          </label>
+          <FormActions submitLabel="Сменить пароль" pending={change.isPending} error={failure.message} />
+        </form>
+      </Dialog>
+    </>
   );
 };
 

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Unbounded } from "next/font/google";
+import { JetBrains_Mono, Onest, Unbounded } from "next/font/google";
 import { THEME_SCRIPT } from "@/src/lib/theme";
 import { Provider } from "@/src/provider/Provider";
 import "./globals.scss";
@@ -10,8 +10,9 @@ const displayFont = Unbounded({
   weight: ["600", "700", "800"],
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+// Same pair as the public site (community-client).
+const bodyFont = Onest({
+  variable: "--font-onest",
   subsets: ["latin", "cyrillic"],
 });
 
@@ -33,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // React hydrates, so the attribute differs from the server HTML by design.
     <html
       lang="ru"
-      className={`${displayFont.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${displayFont.variable} ${bodyFont.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>

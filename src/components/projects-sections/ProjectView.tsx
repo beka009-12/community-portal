@@ -65,30 +65,30 @@ const ProjectView: FC<IProjectViewProps> = ({ id }) => {
   return (
     <>
       {back}
-      <PageHeader title={data.name} />
-      <Section title="О проекте" description={lead ? "Вы тимлид проекта: карточку обновляете вы." : undefined}>
-        <div className={form.stack}>
-          <ProjectFacts project={data} teamHref={(teamId) => `/account/teams/${teamId}`} />
-          {lead && data.id !== undefined && (
-            <div>
-              <button type="button" className={`${form.button} ${form.buttonGhost}`} onClick={() => setEditing(true)}>
-                <PencilIcon />
-                Изменить карточку
-              </button>
-              <Dialog open={editing} title="Карточка проекта" onClose={() => setEditing(false)}>
-                <ProjectForm project={{ ...data, id: data.id }} onDone={() => setEditing(false)} />
-              </Dialog>
-            </div>
-          )}
-        </div>
+      <PageHeader
+        title={data.name}
+        action={(role || me.data?.role === "Admin") && <BoardLink projectId={id} />}
+      />
+      <Section
+        title="О проекте"
+        description={lead ? "Вы тимлид проекта: карточку обновляете вы." : undefined}
+        action={
+          lead &&
+          data.id !== undefined && (
+            <button type="button" className={`${form.smallButton} ${form.smallText}`} onClick={() => setEditing(true)}>
+              <PencilIcon />
+              Изменить
+            </button>
+          )
+        }
+      >
+        <ProjectFacts project={data} teamHref={(teamId) => `/account/teams/${teamId}`} />
+        {data.id !== undefined && (
+          <Dialog open={editing} title="Карточка проекта" onClose={() => setEditing(false)}>
+            <ProjectForm project={{ ...data, id: data.id }} onDone={() => setEditing(false)} />
+          </Dialog>
+        )}
       </Section>
-      {(role || me.data?.role === "Admin") && (
-        <Section title="Задачи" description="Доска проекта: задачи по статусам, исполнители и сроки.">
-          <div>
-            <BoardLink projectId={id} />
-          </div>
-        </Section>
-      )}
       <Section
         title="Состав"
         description={lead ? "Вы можете добавлять и убирать участников. Тимлидов назначает администратор." : undefined}

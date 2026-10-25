@@ -1,28 +1,30 @@
 @use "../../styles/portal" as *;
 
 // The one loud block of the cabinet: the member's card as the showcase
-// will show it, on the brand blue.
+// will show it, on the brand blue. Ink on the blue, not white: white
+// would read at 2.1:1.
 .ProfileHero {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 24px 32px;
   min-height: 200px;
-  padding: 36px;
-  border-radius: 28px;
+  margin-bottom: 16px;
+  padding: 32px;
+  border-radius: var(--radius-card);
   background: var(--accent);
   color: var(--on-accent);
 
   @media (min-width: 1100px) {
-    grid-template-columns: auto minmax(0, 1fr) minmax(220px, 280px);
-    padding: 40px 44px;
+    grid-template-columns: auto minmax(0, 1fr) minmax(220px, 300px);
+    padding: 36px 40px;
   }
 
   @media (max-width: $phone) {
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
     padding: 24px 20px;
-    border-radius: 24px;
+    border-radius: 20px;
   }
 }
 
@@ -34,13 +36,13 @@
   height: 120px;
   padding: 0;
   border-radius: 50%;
-  background: var(--on-accent);
-  color: var(--accent);
+  background: var(--surface);
+  color: var(--text);
   font-family: var(--font-display);
   font-size: 38px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.16);
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.35);
   transition: box-shadow 0.2s ease;
 
   img {
@@ -51,7 +53,7 @@
   }
 
   &:hover:not(:disabled) {
-    box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.32);
+    box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.6);
   }
 
   &:focus-visible {
@@ -83,10 +85,10 @@
   place-items: center;
   width: 34px;
   height: 34px;
-  border: 3px solid var(--accent);
   border-radius: 50%;
   background: var(--on-accent);
-  color: var(--accent);
+  color: var(--surface);
+  box-shadow: 0 0 0 3px var(--accent);
 }
 
 .identity {
@@ -99,7 +101,7 @@
 
 .name {
   @extend %display;
-  font-size: clamp(26px, 3.2vw, 40px);
+  font-size: clamp(26px, 3vw, 38px);
   line-height: 1.05;
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
@@ -107,6 +109,7 @@
 
 .position {
   font-size: 17px;
+  font-weight: 500;
   color: var(--on-accent-2);
 }
 
@@ -118,10 +121,9 @@
   margin-top: 6px;
   padding: 6px 12px 6px 10px;
   border-radius: 999px;
-  // A darker tint, not a lighter one: white text keeps 6.8:1+ in both themes
-  // (a 14% white wash dropped to 4.1:1 on the dark theme's blue).
-  background: rgba(0, 0, 0, 0.16);
+  background: rgba(255, 255, 255, 0.45);
   font-size: 14px;
+  font-weight: 500;
   line-height: 1.4;
 }
 
@@ -134,15 +136,15 @@
 
   .status[data-live="true"] & {
     background: var(--on-accent);
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
   }
 }
 
 .error {
   padding: 6px 10px;
   border-radius: 8px;
-  background: rgba(0, 0, 0, 0.24);
+  background: var(--surface);
   font-size: 13px;
+  color: var(--danger);
 }
 
 .gaps {
@@ -154,7 +156,7 @@
   grid-column: 1 / -1;
   padding: 18px;
   border-radius: 18px;
-  background: rgba(0, 0, 0, 0.16);
+  background: rgba(255, 255, 255, 0.45);
 
   @media (min-width: 1100px) {
     grid-column: auto;
@@ -162,45 +164,27 @@
 }
 
 .gapsTitle {
-  font-size: 13px;
-  color: var(--on-accent-2);
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .gapList {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   list-style: none;
 }
 
 .gap {
-  @extend %button;
-  gap: 6px;
-  min-height: 36px;
-  padding: 0 12px 0 10px;
+  padding: 4px 12px;
   border-radius: 999px;
-  background: var(--on-accent);
-  color: var(--accent);
-  font-family: var(--font-body);
+  background: var(--surface);
   font-size: 14px;
-  cursor: pointer;
-
-  &:hover {
-    background: var(--on-accent-2);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--on-accent);
-    outline-offset: 2px;
-  }
-
-  @media (pointer: coarse) {
-    min-height: 44px;
-  }
+  color: var(--text);
 }
 
 .placeholder {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.45);
   box-shadow: none;
   cursor: default;
 }
@@ -210,7 +194,7 @@
   width: min(320px, 80%);
   height: 28px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.45);
 }
 
 .lineShort {

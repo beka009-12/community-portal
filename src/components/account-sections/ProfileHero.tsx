@@ -2,7 +2,6 @@
 
 import { type ChangeEvent, type FC, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { choiceLabel, useChoices } from "@/src/api/choices";
 import { toFormFailure } from "@/src/api/errors";
@@ -14,22 +13,19 @@ import { displayName, initials } from "@/src/lib/people";
 import { avatarError } from "@/src/lib/validation/account";
 import { IMAGE_ACCEPT } from "@/src/lib/validation/form";
 import { LoadError } from "@/src/ui/form/LoadState";
-import { PencilIcon, PlusIcon } from "@/src/ui/icons";
+import { PencilIcon } from "@/src/ui/icons";
 import scss from "./ProfileHero.module.scss";
 
-type Gap =
-  | { label: string; kind: "avatar" }
-  | { label: string; kind: "field"; id: string }
-  | { label: string; kind: "page"; href: string };
-
 // What the public card still lacks, in the order a visitor notices it.
-function gapsOf(me: Me): Gap[] {
-  const gaps: Gap[] = [];
-  if (!me.avatar) gaps.push({ label: "Фото", kind: "avatar" });
-  if (!me.first_name || !me.last_name) gaps.push({ label: "Имя", kind: "field", id: "profile-first_name" });
-  if (!me.skills) gaps.push({ label: "Навыки", kind: "field", id: "profile-skills" });
-  if (!me.bio) gaps.push({ label: "О себе", kind: "field", id: "profile-bio" });
-  if (!me.work?.length) gaps.push({ label: "Опыт работы", kind: "page", href: "/account/resume" });
+// Only a list: the photo is changed by the avatar, the rest in the cards
+// below and on the résumé page, so no second set of buttons here.
+function gapsOf(me: Me): string[] {
+  const gaps: string[] = [];
+  if (!me.avatar) gaps.push("фото");
+  if (!me.first_name || !me.last_name) gaps.push("имя");
+  if (!me.skills) gaps.push("навыки");
+  if (!me.bio) gaps.push("о себе");
+  if (!me.work?.length) gaps.push("опыт работы в резюме");
   return gaps;
 }
 
@@ -39,14 +35,6 @@ function visibilityOf(me: Me): { live: boolean; text: string } {
   if (me.status === "Active") return { live: true, text: "Виден на витрине" };
   return { live: false, text: "Не виден на витрине: заполните имя, «о себе» или навыки" };
 }
-
-const focusField = (id: string) => {
-  const field = document.getElementById(id);
-  if (!field) return;
-  const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  field.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "center" });
-  field.focus({ preventScroll: true });
-};
 
 interface ICardProps {
   me: Me;
@@ -117,22 +105,8 @@ const Card: FC<ICardProps> = ({ me }) => {
           <p className={scss.gapsTitle}>Чего не хватает карточке</p>
           <ul className={scss.gapList}>
             {gaps.map((gap) => (
-              <li key={gap.label}>
-                {gap.kind === "page" ? (
-                  <Link href={gap.href} className={scss.gap}>
-                    <PlusIcon />
-                    {gap.label}
-                  </Link>
-                ) : (
-                  <button
-                    type="button"
-                    className={scss.gap}
-                    onClick={() => (gap.kind === "avatar" ? pickAvatar() : focusField(gap.id))}
-                  >
-                    <PlusIcon />
-                    {gap.label}
-                  </button>
-                )}
+              <li key={gap} className={scss.gap}>
+                {gap}
               </li>
             ))}
           </ul>

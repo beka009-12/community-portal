@@ -18,9 +18,13 @@ interface ITeamFormProps {
   // No team: a new one.
   team?: TeamDetail & { id: number };
   onDone: (id: number | undefined) => void;
+  // On a page rather than in a dialog: what to say after a save, cleared by
+  // the next edit.
+  done?: string;
+  onEdit?: () => void;
 }
 
-const TeamForm: FC<ITeamFormProps> = ({ team, onDone }) => {
+const TeamForm: FC<ITeamFormProps> = ({ team, onDone, done, onEdit }) => {
   const savedId = useRef<number | undefined>(undefined);
   const { ref, handleSubmit, pending, errors, message, id, control } = useDialogForm({
     fields: TEAM_FIELDS,
@@ -35,7 +39,7 @@ const TeamForm: FC<ITeamFormProps> = ({ team, onDone }) => {
   const image = mediaUrl(team?.image);
 
   return (
-    <form ref={ref} className={form.grid} onSubmit={handleSubmit} noValidate>
+    <form ref={ref} className={form.grid} onSubmit={handleSubmit} onInput={onEdit} noValidate>
       <Field label="Название" htmlFor={id("name")} required error={errors.name} full>
         <input {...control("name")} defaultValue={team?.name} autoFocus={!team} />
       </Field>
@@ -43,22 +47,22 @@ const TeamForm: FC<ITeamFormProps> = ({ team, onDone }) => {
         <textarea {...control("description")} rows={5} defaultValue={team?.description} />
       </Field>
       <Field
-        label="Картинка"
+        label="Логотип"
         htmlFor={id("image")}
         error={errors.image}
-        hint={image ? "JPG, PNG или WebP, до 5 МБ. Пусто — оставить прежнюю." : "JPG, PNG или WebP, до 5 МБ"}
+        hint={image ? "JPG, PNG или WebP, до 5 МБ. Пусто — оставить прежний." : "JPG, PNG или WebP, до 5 МБ"}
         full
       >
         <div className={items.fileField}>
           {image && (
-            <a href={image} target="_blank" rel="noreferrer" className={items.currentImage} aria-label="Открыть текущую картинку">
+            <a href={image} target="_blank" rel="noreferrer" className={items.currentImage} aria-label="Открыть текущий логотип">
               <Image src={image} alt="" width={64} height={48} unoptimized />
             </a>
           )}
           <input {...control("image")} type="file" accept={IMAGE_ACCEPT} />
         </div>
       </Field>
-      <FormActions submitLabel={team ? "Сохранить" : "Создать команду"} pending={pending} error={message} />
+      <FormActions submitLabel={team ? "Сохранить" : "Создать команду"} pending={pending} error={message} done={done} />
     </form>
   );
 };

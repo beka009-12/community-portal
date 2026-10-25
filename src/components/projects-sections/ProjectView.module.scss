@@ -2,9 +2,8 @@
   display: block;
   overflow: hidden;
   aspect-ratio: 16 / 9;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--surface-2);
+  border-radius: var(--radius-item);
+  background: var(--fill);
 
   img {
     display: block;
@@ -14,16 +13,20 @@
   }
 }
 
+// Each fact in its own well: label above, value below.
 .facts {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 16px 24px;
+  grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
+  gap: 8px;
 
   div {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 2px;
     min-width: 0;
+    padding: 12px 14px;
+    border-radius: var(--radius-control);
+    background: var(--fill);
   }
 
   dt {
@@ -39,7 +42,13 @@
   a {
     color: var(--accent-text);
     text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
     text-underline-offset: 3px;
+
+    &:hover {
+      color: var(--text);
+    }
   }
 }
 

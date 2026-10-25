@@ -1,79 +1,106 @@
 // Colour tokens. Components use these names, never raw hex, so a theme is
 // just another set of values. Light is the default; html[data-theme] is set
 // by THEME_SCRIPT (src/lib/theme.ts) before the first paint.
+//
+// Two colours carry the design: white for surfaces and #54BBFF for the
+// accent. White cards sit on a greyish page with no borders, so the tone
+// change alone draws their edges.
 
 @mixin dark-tokens {
-  --bg: #0e0f12;
-  --surface: #17181c;
-  --surface-2: #202127;
-  --text: #f2f2f4;
-  --text-2: #c4c6cc;
-  --muted: #9a9da6;
-  --line: #2a2c33;
-  --line-strong: #3a3d45;
+  --bg: #0d1116;
+  --surface: #161b22;
+  --surface-2: #1f262f;
+  --surface-3: #283039;
+  --text: #eef2f6;
+  --text-2: #c3cad3;
+  --muted: #95a0ad;
+  --line: #2a323c;
+  --line-strong: #3a434e;
 
   --accent: #54bbff;
-  --accent-hover: #59aeee;
-  --accent-text: #8a9bff;
-  --accent-soft: #1e2452;
-  --on-accent: #ffffff;
-  --on-accent-2: #eef0ff;
+  --accent-hover: #7ccbff;
+  --accent-text: #7ccbff;
+  --accent-soft: #15324a;
+  --accent-tint: #1f4a6d;
+  --on-tint: #d6edff;
+  --on-accent: #0b1520;
+  --on-accent-2: #163049;
 
-  --inverse: #e9e9ec;
-  --on-inverse: #111214;
-  --on-inverse-2: #3a3d44;
-  --on-inverse-muted: #5b5e66;
+  --inverse: #eef2f6;
+  --on-inverse: #0f1720;
+  --on-inverse-2: #3b4552;
+  --on-inverse-muted: #5f6977;
 
   --success: #6fd391;
   --success-bg: #163423;
-  --danger: #ff8a8a;
-  --danger-bg: #2a1517;
+  --danger: #ff8a80;
+  --danger-bg: #2c1716;
   --danger-line: #5c2a2e;
 
-  --hover: rgba(255, 255, 255, 0.08);
-  --focus-ring: rgba(138, 155, 255, 0.3);
+  --hover: rgba(255, 255, 255, 0.06);
+  --focus-ring: rgba(84, 187, 255, 0.35);
   --shadow: rgba(0, 0, 0, 0.6);
 
   color-scheme: dark;
 }
 
 :root {
-  --bg: #f6f5f1;
+  --bg: #eef1f5;
   --surface: #ffffff;
-  --surface-2: #f1f0eb;
-  --text: #111214;
-  --text-2: #3a3d44;
-  --muted: #5b5e66;
-  --line: #e2e0d9;
-  --line-strong: #d6d3ca;
+  // Wells inside a white card: fields, rows, chips.
+  --surface-2: #f2f4f7;
+  --surface-3: #e7ebf0;
+  --text: #0f1720;
+  --text-2: #3b4552;
+  --muted: #5f6977;
+  // Only for lines that carry meaning (the résumé timeline, meters): cards
+  // and fields have no borders.
+  --line: #e3e7ed;
+  --line-strong: #cfd5dd;
 
-  // --accent fills buttons (white text on it), --accent-text is accent-coloured
-  // text and icons on a surface. Same in light, apart in dark for contrast.
-  --accent: #2f4bff;
-  --accent-hover: #1a2fc2;
-  --accent-text: #2f4bff;
-  --accent-soft: #e4e8ff;
-  --on-accent: #ffffff;
-  --on-accent-2: #e4e8ff;
+  // #54BBFF is light: white text on it reads at 2.1:1, so it takes ink.
+  // --accent-text is the same blue, deep enough for small text and focus
+  // rings on white (5.6:1).
+  --accent: #54bbff;
+  --accent-hover: #3aaefb;
+  --accent-text: #096cae;
+  --accent-soft: #e4f4ff;
+  // A step stronger than --accent-soft: avatars stay visible on a tinted row.
+  --accent-tint: #c8e9ff;
+  // Text on --accent-soft and --accent-tint.
+  --on-tint: #1d3346;
+  --on-accent: #0f1720;
+  --on-accent-2: #1d3346;
 
   // The contrasting block: dark on the light theme, light on the dark one.
-  --inverse: #111214;
+  --inverse: #0f1720;
   --on-inverse: #ffffff;
-  --on-inverse-2: #c9cbd1;
-  --on-inverse-muted: #a9acb4;
+  --on-inverse-2: #c9cfd7;
+  --on-inverse-muted: #a3acb8;
 
   --success: #1f7a3f;
   --success-bg: #e3f4e8;
-  --danger: #c81e1e;
-  --danger-bg: #fdf0f0;
-  --danger-line: #f3c4c4;
+  --danger: #c8281e;
+  --danger-bg: #fdefee;
+  --danger-line: #f5c6c2;
 
-  --hover: rgba(17, 18, 20, 0.06);
-  --focus-ring: rgba(47, 75, 255, 0.15);
-  --shadow: rgba(17, 18, 20, 0.25);
+  --hover: rgba(15, 23, 32, 0.05);
+  --focus-ring: rgba(84, 187, 255, 0.45);
+  --shadow: rgba(15, 23, 32, 0.22);
+
+  // What a field, row or chip is filled with depends on what it sits on:
+  // white on the grey page, grey inside a white card (%card in
+  // _portal.scss swaps them). --fill-alt is one level further in, e.g. a
+  // tag on a row.
+  --fill: var(--surface);
+  --fill-alt: var(--surface-2);
+
+  --radius-card: 24px;
+  --radius-item: 16px;
+  --radius-control: 12px;
 
   --font-display: var(--font-unbounded), system-ui, sans-serif;
-  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-body: var(--font-onest), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 
   color-scheme: light;
@@ -105,6 +132,7 @@ body {
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 

@@ -8,10 +8,11 @@ interface IBoardLinkProps {
   projectId: number;
 }
 
+// The project page's main action, in its header.
 const BoardLink: FC<IBoardLinkProps> = ({ projectId }) => (
-  <Link href={boardHref(projectId)} className={`${form.button} ${form.buttonGhost}`}>
+  <Link href={boardHref(projectId)} className={form.button}>
     <TasksIcon />
-    Открыть доску
+    Доска задач
   </Link>
 );
 

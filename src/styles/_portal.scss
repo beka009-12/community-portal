@@ -5,11 +5,21 @@
 $phone: 600px;
 $tablet: 900px;
 
+// A white card on the grey page. No border and no shadow: the tone change
+// is the edge. Inside it, fields and rows turn grey (see --fill).
+%card {
+  --fill: var(--surface-2);
+  --fill-alt: var(--surface);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--text);
+}
+
 %button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
   font-weight: 600;
   text-align: center;
   transition:

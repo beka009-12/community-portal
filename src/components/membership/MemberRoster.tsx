@@ -6,9 +6,10 @@ import { toFormFailure } from "@/src/api/errors";
 import { canRemove, type IMembership, type MembershipRole } from "@/src/lib/membership";
 import { displayName, initials } from "@/src/lib/people";
 import ConfirmButton from "@/src/ui/ConfirmButton";
+import DangerZone from "@/src/ui/DangerZone";
 import Dialog from "@/src/ui/Dialog";
 import form from "@/src/ui/form/form.module.scss";
-import { PlusIcon } from "@/src/ui/icons";
+import { ChevronRightIcon, PlusIcon } from "@/src/ui/icons";
 import Avatar from "./Avatar";
 import MemberPicker from "./MemberPicker";
 import scss from "./Membership.module.scss";
@@ -51,7 +52,13 @@ const RoleToggle: FC<IRoleToggleProps> = ({ lead, onToggle }) => {
 
   return (
     <span className={form.confirm}>
-      <button type="button" className={form.smallButton} disabled={pending} aria-busy={pending} onClick={() => void toggle()}>
+      <button
+        type="button"
+        className={`${form.button} ${form.buttonGhost}`}
+        disabled={pending}
+        aria-busy={pending}
+        onClick={() => void toggle()}
+      >
         {pending ? "Сохраняем…" : lead ? "Снять тимлида" : "Сделать тимлидом"}
       </button>
       {error && (
@@ -63,7 +70,69 @@ const RoleToggle: FC<IRoleToggleProps> = ({ lead, onToggle }) => {
   );
 };
 
-// Leads first, then everyone else; the lead sees who they may remove.
+interface IMemberRowsProps {
+  members: readonly IMembership[];
+  meId: number | undefined;
+  empty: string;
+  // Rows that open something: a click hands over that member's id.
+  selectable?: (member: IMembership) => boolean;
+  onSelect?: (userId: number) => void;
+}
+
+// Leads first, then everyone else. Read-only unless a row is selectable.
+export const MemberRows: FC<IMemberRowsProps> = ({ members, meId, empty, selectable, onSelect }) => {
+  const choices = useChoices();
+  const sorted = [...members].sort((a, b) => Number(b.role === "Team_Lead") - Number(a.role === "Team_Lead"));
+
+  if (sorted.length === 0) return <p className={scss.empty}>{empty}</p>;
+  return (
+    <ul className={scss.list}>
+      {sorted.map((member) => {
+        const { user, role } = member;
+        if (!user) return null;
+        const content = (
+          <>
+            <Avatar image={user.avatar} fallback={initials(user)} />
+            <span className={scss.text}>
+              <span className={scss.name}>
+                {displayName(user)}
+                {user.id === meId && <span className={scss.you}> (вы)</span>}
+              </span>
+              <span className={scss.meta}>{choiceLabel(choices.data?.positions, user.position)}</span>
+            </span>
+            <span className={`${scss.tag} ${role === "Team_Lead" ? scss.tagLead : ""}`}>
+              {choiceLabel(choices.data?.member_roles, role)}
+            </span>
+          </>
+        );
+        const userId = user.id;
+        return (
+          <li key={userId}>
+            {userId !== undefined && onSelect && selectable?.(member) ? (
+              <button
+                type="button"
+                className={`${scss.row} ${scss.rowLink}`}
+                aria-haspopup="dialog"
+                onClick={() => onSelect(userId)}
+              >
+                {content}
+                <span className={scss.chevron}>
+                  <ChevronRightIcon />
+                </span>
+              </button>
+            ) : (
+              <div className={scss.row}>{content}</div>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+};
+
+// The roster with its management: a row the viewer may change opens a
+// dialog with what they may do to that member, so the list itself carries
+// no buttons.
 const MemberRoster: FC<IMemberRosterProps> = ({
   members,
   meId,
@@ -77,8 +146,14 @@ const MemberRoster: FC<IMemberRosterProps> = ({
 }) => {
   const choices = useChoices();
   const [adding, setAdding] = useState(false);
-  const sorted = [...members].sort((a, b) => Number(b.role === "Team_Lead") - Number(a.role === "Team_Lead"));
+  const [selectedId, setSelectedId] = useState<number | null>(null);
   const ids = members.flatMap((member) => (member.user?.id === undefined ? [] : [member.user.id]));
+  const removable = (userId: number | undefined, role: MembershipRole | undefined) =>
+    canManage && userId !== undefined && userId !== meId && canRemove({ role }, accountRole);
+  const selected = members.find((member) => member.user?.id === selectedId);
+  const selectedUserId = selected?.user?.id;
+  const selectedLead = selected?.role === "Team_Lead";
+  const close = () => setSelectedId(null);
 
   const remove = async (userId: number) => {
     try {
@@ -86,41 +161,40 @@ const MemberRoster: FC<IMemberRosterProps> = ({
     } catch (failure) {
       throw new Error(toFormFailure(failure, []).message);
     }
+    close();
   };
 
   return (
     <div className={form.stack}>
-      {sorted.length === 0 ? (
-        <p className={scss.empty}>{empty}</p>
-      ) : (
-        <ul className={scss.list}>
-          {sorted.map(({ user, role }) =>
-            user ? (
-              <li key={user.id} className={scss.row}>
-                <Avatar image={user.avatar} fallback={initials(user)} />
-                <span className={scss.text}>
-                  <span className={scss.name}>
-                    {displayName(user)}
-                    {user.id === meId && <span className={scss.you}> (вы)</span>}
-                  </span>
-                  <span className={scss.meta}>{choiceLabel(choices.data?.positions, user.position)}</span>
-                </span>
-                <span className={`${scss.tag} ${role === "Team_Lead" ? scss.tagLead : ""}`}>
-                  {choiceLabel(choices.data?.member_roles, role)}
-                </span>
-                {onRoleChange && user.id !== undefined && (
-                  <RoleToggle
-                    lead={role === "Team_Lead"}
-                    onToggle={() => onRoleChange(user.id as number, role === "Team_Lead" ? "Member" : "Team_Lead")}
-                  />
-                )}
-                {canManage && user.id !== undefined && user.id !== meId && canRemove({ role }, accountRole) && (
-                  <ConfirmButton label="Убрать" confirmLabel="Да, убрать" onConfirm={() => remove(user.id as number)} />
-                )}
-              </li>
-            ) : null,
+      <MemberRows
+        members={members}
+        meId={meId}
+        empty={empty}
+        selectable={(member) => Boolean(onRoleChange) || removable(member.user?.id, member.role)}
+        onSelect={setSelectedId}
+      />
+
+      {selected?.user && selectedUserId !== undefined && (
+        <Dialog open title={displayName(selected.user)} onClose={close} confirmDiscard={false}>
+          <p className={form.hint}>
+            {[choiceLabel(choices.data?.positions, selected.user.position), choiceLabel(choices.data?.member_roles, selected.role)]
+              .filter(Boolean)
+              .join(" · ")}
+          </p>
+          {onRoleChange && (
+            <div>
+              <RoleToggle
+                lead={selectedLead}
+                onToggle={() => onRoleChange(selectedUserId, selectedLead ? "Member" : "Team_Lead")}
+              />
+            </div>
           )}
-        </ul>
+          {removable(selectedUserId, selected.role) && (
+            <DangerZone text="Участник пропадёт из состава. Добавить его можно снова.">
+              <ConfirmButton label="Убрать из состава" confirmLabel="Да, убрать" onConfirm={() => remove(selectedUserId)} />
+            </DangerZone>
+          )}
+        </Dialog>
       )}
 
       {canManage && (

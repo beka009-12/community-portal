@@ -159,16 +159,19 @@ const ProfileFields: FC<IProfileFieldsProps> = ({ me }) => {
         <p role="status" className={saved && !dirty ? form.saved : scss.status}>
           {status}
         </p>
-        <div className={scss.saveActions}>
-          {dirty && !pending && (
-            <button type="button" className={`${form.button} ${form.buttonGhost}`} onClick={handleReset}>
-              Отменить
+        {/* Only while there's something to save: a clean form has no button. */}
+        {(dirty || pending) && (
+          <div className={scss.saveActions}>
+            {!pending && (
+              <button type="button" className={`${form.button} ${form.buttonGhost}`} onClick={handleReset}>
+                Отменить
+              </button>
+            )}
+            <button type="submit" className={form.button} disabled={pending} aria-busy={pending}>
+              Сохранить
             </button>
-          )}
-          <button type="submit" className={form.button} disabled={pending || !dirty} aria-busy={pending}>
-            Сохранить
-          </button>
-        </div>
+          </div>
+        )}
       </div>
     </form>
   );

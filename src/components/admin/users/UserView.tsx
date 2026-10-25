@@ -20,6 +20,7 @@ import form from "@/src/ui/form/form.module.scss";
 import { PencilIcon } from "@/src/ui/icons";
 import UserAccess from "./UserAccess";
 import UserAccountForm from "./UserAccountForm";
+import UserDelete from "./UserDelete";
 
 interface IUserViewProps {
   id: number;
@@ -56,48 +57,53 @@ const UserView: FC<IUserViewProps> = ({ id }) => {
     <>
       {back}
       <PageHeader title={displayName(data)} description={data.is_active === false ? "Аккаунт заблокирован" : undefined} />
-      <Section title="Аккаунт" description="Профиль, резюме и витрину участник заполняет сам в кабинете.">
-        <div className={form.stack}>
-          <dl className={facts.facts}>
+      <Section
+        title="Аккаунт"
+        description="Профиль, резюме и витрину участник заполняет сам в кабинете."
+        action={
+          data.id !== undefined && (
+            <button type="button" className={`${form.smallButton} ${form.smallText}`} onClick={() => setEditing(true)}>
+              <PencilIcon />
+              Изменить
+            </button>
+          )
+        }
+      >
+        <dl className={facts.facts}>
+          <div>
+            <dt>Логин</dt>
+            <dd>{data.username}</dd>
+          </div>
+          <div>
+            <dt>Имя</dt>
+            <dd>{name || "—"}</dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd>{data.email || "—"}</dd>
+          </div>
+          <div>
+            <dt>Роль</dt>
+            <dd>{choiceLabel(choices.data?.roles, data.role) || "—"}</dd>
+          </div>
+          <div>
+            <dt>Профиль</dt>
+            <dd>{data.status === UserDetailStatus.Active ? "Заполнен" : "Не заполнен"}</dd>
+          </div>
+          {data.created_at && (
             <div>
-              <dt>Логин</dt>
-              <dd>{data.username}</dd>
-            </div>
-            <div>
-              <dt>Имя</dt>
-              <dd>{name || "—"}</dd>
-            </div>
-            <div>
-              <dt>Email</dt>
-              <dd>{data.email || "—"}</dd>
-            </div>
-            <div>
-              <dt>Роль</dt>
-              <dd>{choiceLabel(choices.data?.roles, data.role) || "—"}</dd>
-            </div>
-            <div>
-              <dt>Профиль</dt>
-              <dd>{data.status === UserDetailStatus.Active ? "Заполнен" : "Не заполнен"}</dd>
-            </div>
-            {data.created_at && (
-              <div>
-                <dt>Создан</dt>
-                <dd>{formatDay(data.created_at)}</dd>
-              </div>
-            )}
-          </dl>
-          {data.id !== undefined && (
-            <div>
-              <button type="button" className={`${form.button} ${form.buttonGhost}`} onClick={() => setEditing(true)}>
-                <PencilIcon />
-                Изменить
-              </button>
-              <Dialog open={editing} title="Аккаунт" onClose={() => setEditing(false)}>
-                <UserAccountForm user={{ ...data, id: data.id }} self={self} onDone={() => setEditing(false)} />
-              </Dialog>
+              <dt>Создан</dt>
+              <dd>{formatDay(data.created_at)}</dd>
             </div>
           )}
-        </div>
+        </dl>
+        {data.id !== undefined && (
+          <Dialog open={editing} title="Аккаунт" onClose={() => setEditing(false)}>
+            <UserAccountForm user={{ ...data, id: data.id }} self={self} onDone={() => setEditing(false)} />
+            {/* Until GET me/ answers it's unknown whose account this is. */}
+            {me.data && !self && <UserDelete id={data.id} />}
+          </Dialog>
+        )}
       </Section>
       {self ? (
         <Section title="Это вы">

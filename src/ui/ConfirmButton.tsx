@@ -7,13 +7,22 @@ interface IConfirmButtonProps {
   label: string;
   confirmLabel: string;
   pendingLabel?: string;
+  // Red for what can't be undone; neutral for what can (block, a new password).
+  tone?: "danger" | "neutral";
   // Throws a user-facing message on failure.
   onConfirm: () => Promise<void>;
 }
 
 // Two-step inline confirm instead of a modal: the second click is the
 // commitment, and "Отмена" sits right next to it.
-const ConfirmButton: FC<IConfirmButtonProps> = ({ label, confirmLabel, pendingLabel = "Удаляем…", onConfirm }) => {
+const ConfirmButton: FC<IConfirmButtonProps> = ({
+  label,
+  confirmLabel,
+  pendingLabel = "Удаляем…",
+  tone = "danger",
+  onConfirm,
+}) => {
+  const danger = tone === "danger";
   const [asking, setAsking] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -35,7 +44,7 @@ const ConfirmButton: FC<IConfirmButtonProps> = ({ label, confirmLabel, pendingLa
       <span className={scss.confirm}>
         <button
           type="button"
-          className={`${scss.smallButton} ${scss.smallDanger}`}
+          className={`${scss.smallButton} ${danger ? scss.smallDanger : ""}`}
           onClick={() => {
             setError(null);
             setAsking(true);
@@ -56,7 +65,7 @@ const ConfirmButton: FC<IConfirmButtonProps> = ({ label, confirmLabel, pendingLa
     <span className={scss.confirm}>
       <button
         type="button"
-        className={`${scss.smallButton} ${scss.smallDangerSolid}`}
+        className={`${scss.smallButton} ${danger ? scss.smallDangerSolid : scss.smallSolid}`}
         disabled={pending}
         aria-busy={pending}
         onClick={() => void confirm()}

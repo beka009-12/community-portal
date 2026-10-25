@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import TeamCreate from "@/src/components/admin/teams/TeamCreate";
 import TeamsAdmin from "@/src/components/admin/teams/TeamsAdmin";
 import PageHeader from "@/src/components/dashboard/PageHeader";
 import { FormSkeleton } from "@/src/ui/form/LoadState";
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 const page = () => {
   return (
     <>
-      <PageHeader title="Команды" description="Создание команд, состав и тимлиды." />
+      <PageHeader title="Команды" description="Создание команд, состав и тимлиды." action={<TeamCreate />} />
       <Suspense fallback={<FormSkeleton rows={6} />}>
         <TeamsAdmin />
       </Suspense>

@@ -5,18 +5,22 @@ interface ISectionProps {
   title: string;
   description?: string;
   id?: string;
+  // A secondary action for this card only, e.g. «Изменить».
+  action?: ReactNode;
   children: ReactNode;
 }
 
-// A settings row: what it is on the left, the controls on the right; on a
-// phone the title sits above. Sections are divided by a rule, not boxed.
-const Section: FC<ISectionProps> = ({ title, description, id, children }) => (
+// A white card on the grey page: what it is on top, its content below.
+const Section: FC<ISectionProps> = ({ title, description, id, action, children }) => (
   <section className={scss.Section} aria-labelledby={id ? `${id}-title` : undefined}>
     <header className={scss.head}>
-      <h2 id={id ? `${id}-title` : undefined} className={scss.title}>
-        {title}
-      </h2>
-      {description && <p className={scss.description}>{description}</p>}
+      <div className={scss.headText}>
+        <h2 id={id ? `${id}-title` : undefined} className={scss.title}>
+          {title}
+        </h2>
+        {description && <p className={scss.description}>{description}</p>}
+      </div>
+      {action && <div className={scss.action}>{action}</div>}
     </header>
     <div className={scss.body}>{children}</div>
   </section>

@@ -1,13 +1,25 @@
 .BackLink {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  margin-bottom: 8px;
-  font-size: 15px;
-  color: var(--muted);
+  gap: 6px;
+  min-height: 36px;
+  margin-bottom: 12px;
+  padding: 0 14px 0 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-2);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 
   &:hover {
+    background: var(--accent-soft);
     color: var(--text);
+  }
+
+  @media (pointer: coarse) {
+    min-height: 44px;
   }
 }

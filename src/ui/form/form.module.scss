@@ -1,6 +1,8 @@
 @use "../../styles/portal" as *;
 
-// Shared by the cabinet and admin forms.
+// Shared by the cabinet and admin forms. Fields and buttons have no
+// borders: they're filled with --fill, which is white on the grey page and
+// grey inside a white card.
 
 .grid {
   display: grid;
@@ -36,30 +38,30 @@
     width: 100%;
     min-height: 48px;
     padding: 12px 14px;
-    border: 1.5px solid var(--line-strong);
-    border-radius: 12px;
-    background: var(--surface);
+    border-radius: var(--radius-control);
+    background: var(--fill);
     color: var(--text);
     font-family: var(--font-body);
     font-size: 16px;
     transition:
-      border-color 0.2s ease,
       box-shadow 0.2s ease,
       background-color 0.2s ease;
 
     &:hover {
-      border-color: var(--muted);
+      box-shadow: inset 0 0 0 1px var(--line-strong);
     }
 
     &:focus-visible {
       outline: none;
-      border-color: var(--accent-text);
-      box-shadow: 0 0 0 4px var(--focus-ring);
+      background: var(--surface);
+      box-shadow:
+        inset 0 0 0 2px var(--accent-text),
+        0 0 0 4px var(--focus-ring);
     }
 
     &[aria-invalid="true"] {
-      border-color: var(--danger);
       background: var(--danger-bg);
+      box-shadow: inset 0 0 0 1.5px var(--danger);
     }
 
     &::placeholder {
@@ -83,9 +85,9 @@
     &::file-selector-button {
       margin-right: 12px;
       padding: 8px 14px;
-      border: 1px solid var(--line-strong);
-      border-radius: 8px;
-      background: var(--surface-2);
+      border: 0;
+      border-radius: 9px;
+      background: var(--fill-alt);
       color: var(--text);
       font: inherit;
       font-weight: 600;
@@ -138,24 +140,24 @@
   color: var(--danger);
 }
 
+// A group heading inside a long form: space above, no rule.
 .section {
   display: flex;
   flex-direction: column;
   gap: 4px;
   grid-column: 1 / -1;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
+  padding-top: 12px;
 
   h3 {
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 650;
   }
 }
 
 .notice {
   grid-column: 1 / -1;
   padding: 12px 14px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: var(--accent-soft);
   font-size: 14px;
   line-height: 1.5;
@@ -163,8 +165,7 @@
 
 .alert {
   padding: 12px 14px;
-  border: 1px solid var(--danger-line);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: var(--danger-bg);
   font-size: 14px;
   line-height: 1.5;
@@ -188,7 +189,7 @@
   justify-content: flex-start;
 }
 
-// Empty-state and "add one more" row: one dashed line instead of a box.
+// Empty state and "add one more": the last row of a list.
 .addRow {
   display: flex;
   align-items: center;
@@ -196,24 +197,25 @@
   width: 100%;
   min-height: 52px;
   padding: 0 16px;
-  border: 1.5px dashed var(--line-strong);
-  border-radius: 14px;
-  background: transparent;
-  color: var(--muted);
+  border-radius: var(--radius-item);
+  background: var(--fill);
+  color: var(--text-2);
   font-family: var(--font-body);
   font-size: 15px;
   font-weight: 500;
   text-align: left;
   cursor: pointer;
   transition:
-    border-color 0.2s ease,
     color 0.2s ease,
     background-color 0.2s ease;
 
-  &:hover:not(:disabled) {
-    border-color: var(--accent-text);
-    background: var(--accent-soft);
+  svg {
     color: var(--accent-text);
+  }
+
+  &:hover:not(:disabled) {
+    background: var(--accent-soft);
+    color: var(--text);
   }
 
   &:disabled {
@@ -227,17 +229,18 @@
   color: var(--success);
 }
 
+// The screen's main action. Ink on the blue: white would read at 2.1:1.
 .button {
   @extend %button;
-  min-height: 48px;
-  padding: 0 22px;
-  border: 1.5px solid transparent;
-  border-radius: 12px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius-control);
   background: var(--accent);
   color: var(--on-accent);
   font-family: var(--font-body);
   font-size: 15px;
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
 
   &:hover:not(:disabled) {
@@ -252,8 +255,7 @@
   }
 
   &:disabled:not([aria-busy="true"]) {
-    border-color: var(--line);
-    background: var(--surface-2);
+    background: var(--fill);
     color: var(--muted);
     opacity: 1;
     cursor: not-allowed;
@@ -261,31 +263,28 @@
 }
 
 .buttonGhost {
-  border-color: var(--line-strong);
-  background: transparent;
+  background: var(--fill);
   color: var(--text);
 
   &:hover:not(:disabled) {
-    border-color: var(--muted);
-    background: var(--hover);
+    background: var(--accent-soft);
   }
 }
 
+// Destructive, first click: only the text is red. Hovering darkens the
+// button like any other instead of turning it red.
 .buttonDanger {
-  border-color: var(--danger-line);
-  background: var(--danger-bg);
+  background: var(--fill);
   color: var(--danger);
 
   &:hover:not(:disabled) {
-    border-color: var(--danger);
-    background: var(--danger-bg);
+    background: var(--surface-3);
   }
 }
 
-// Text on --bg stays readable in both themes: dark red on light, light red on dark.
 .buttonDangerSolid {
   background: var(--danger);
-  color: var(--bg);
+  color: var(--surface);
 
   &:hover:not(:disabled) {
     background: var(--danger);
@@ -298,17 +297,16 @@
   @extend %button;
   min-height: 36px;
   padding: 0 14px;
-  border: 1px solid var(--line-strong);
   border-radius: 10px;
-  background: transparent;
+  background: var(--fill);
   color: var(--text);
   font-family: var(--font-body);
   font-size: 14px;
+  white-space: nowrap;
   cursor: pointer;
 
   &:hover:not(:disabled) {
-    border-color: var(--muted);
-    background: var(--hover);
+    background: var(--accent-soft);
   }
 
   &:disabled {
@@ -322,25 +320,64 @@
   }
 }
 
+// Quiet: text only until hovered, for actions that sit beside content.
+.smallText {
+  background: transparent;
+  color: var(--text-2);
+
+  &:hover:not(:disabled) {
+    background: var(--accent-soft);
+    color: var(--text);
+  }
+}
+
 .smallDanger {
   color: var(--danger);
 
   &:hover:not(:disabled) {
-    border-color: var(--danger-line);
-    background: var(--danger-bg);
+    background: var(--surface-3);
+  }
+}
+
+// The second, committing click of a neutral confirm.
+.smallSolid {
+  background: var(--accent);
+  color: var(--on-accent);
+
+  &:hover:not(:disabled) {
+    background: var(--accent-hover);
   }
 }
 
 .smallDangerSolid {
-  border-color: var(--danger);
   background: var(--danger);
-  color: var(--bg);
+  color: var(--surface);
 
   &:hover:not(:disabled) {
-    border-color: var(--danger);
     background: var(--danger);
     opacity: 0.9;
   }
+}
+
+.dangerZone {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 16px 18px;
+  border-radius: var(--radius-item);
+  background: var(--surface-2);
+
+  p {
+    flex: 1 1 220px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-2);
+  }
+
+  // A grey well like the other settings; its button goes white.
+  --fill: var(--surface);
 }
 
 .confirm {
@@ -379,13 +416,13 @@
 .skeleton {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 12px;
 
   span {
     display: block;
-    height: 48px;
-    border-radius: 12px;
-    background: var(--line);
+    height: 56px;
+    border-radius: var(--radius-item);
+    background: var(--fill);
     animation: pulse 1.4s ease-in-out infinite;
   }
 }

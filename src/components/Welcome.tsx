@@ -180,15 +180,6 @@ const Welcome: FC = () => {
             <span className={scss.brandName}>Motion Community</span>
             <span className={scss.brandChip}>портал участников</span>
           </Link>
-          <nav className={scss.nav} aria-label="Основное меню">
-            <a href="#client" className={scss.navLink}>
-              Я клиент
-              <ArrowOut />
-            </a>
-            <Link href="/login" className={scss.navLogin}>
-              Войти
-            </Link>
-          </nav>
         </div>
       </header>
 
@@ -207,15 +198,12 @@ const Welcome: FC = () => {
               резюме, собираются в команды и вместе делают проекты. Сайт
               закрытый: вход по логину, который выдаёт администратор.
             </p>
+            {/* The page's one main action; clients get their link in «Кто вы?». */}
             <div className={scss.actions}>
               <Link href="/login" className={scss.primary}>
                 Войти как участник
                 <ArrowRight />
               </Link>
-              <a href="#client" className={scss.secondary}>
-                Подробнее о нас
-                <ArrowOut />
-              </a>
             </div>
           </div>
 
@@ -288,9 +276,6 @@ const Welcome: FC = () => {
                   </li>
                 ))}
               </ul>
-              <Link href="/login" className={scss.cardButton}>
-                Войти в портал
-              </Link>
               <p className={scss.cardNote}>
                 Нет логина? Напишите администратору сообщества — самостоятельная
                 регистрация не предусмотрена.
@@ -362,32 +347,11 @@ const Welcome: FC = () => {
           </ol>
         </section>
 
-        <section className={`${scss.wrap} ${scss.section}`}>
-          <div className={scss.banner}>
-            <div className={scss.bannerText}>
-              <h2 className={scss.bannerTitle}>
-                Нужна команда для вашего проекта?
-              </h2>
-              <p>
-                На клиентском сайте — наши проекты, участники и форма заявки. Мы
-                рассмотрим её и свяжемся с вами.
-              </p>
-            </div>
-            <a href={CLIENT_SITE_URL} className={scss.bannerButton}>
-              Перейти на сайт для клиентов
-              <ArrowOut />
-            </a>
-          </div>
-        </section>
       </main>
 
       <footer className={`${scss.wrap} ${scss.footer}`}>
         <div className={scss.footerRow}>
           <span>© 2026 Motion Community · Motion IT Club, Бишкек</span>
-          <div className={scss.footerLinks}>
-            <a href={CLIENT_SITE_URL}>Сайт для клиентов</a>
-            <Link href="/login">Войти</Link>
-          </div>
           <ThemeSwitcher />
         </div>
       </footer>

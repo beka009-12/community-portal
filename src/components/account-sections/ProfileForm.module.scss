@@ -5,34 +5,40 @@
   flex-direction: column;
 }
 
-// Lines up with the fields column of the sections above it.
+// Under the last card. While there's something to save it floats at the
+// bottom of the screen, the one place the page's main action lives.
 .saveBar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px 16px;
-  max-width: 680px;
-  margin: 8px 0 32px;
-
-  @media (min-width: 1100px) {
-    margin-left: 268px;
-  }
+  padding: 0 4px;
 
   > [role="alert"] {
     flex: 1 1 100%;
   }
+
+  // Empty while there's nothing to report: no gap under the last card.
+  > [role="status"]:not(:empty) {
+    margin-bottom: 16px;
+  }
 }
 
 .saveBarActive {
+  --fill: var(--surface-2);
   position: sticky;
   bottom: max(16px, env(safe-area-inset-bottom));
   z-index: 5;
+  margin-bottom: 16px;
   padding: 12px 12px 12px 20px;
-  border: 1px solid var(--line-strong);
-  border-radius: 18px;
+
+  > [role="status"]:not(:empty) {
+    margin-bottom: 0;
+  }
+  border-radius: 20px;
   background: var(--surface);
-  box-shadow: 0 16px 40px -20px var(--shadow);
+  box-shadow: 0 16px 40px -16px var(--shadow);
   animation: rise 0.2s ease;
 
   @media (max-width: $phone) {
@@ -48,7 +54,7 @@
 
 .saveActions {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   margin-left: auto;
 }
 

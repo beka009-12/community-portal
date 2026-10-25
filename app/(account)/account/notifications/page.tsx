@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import PageHeader from "@/src/components/dashboard/PageHeader";
-import Notifications from "@/src/components/notifications-sections/Notifications";
+import Notifications, { ReadAllButton } from "@/src/components/notifications-sections/Notifications";
 import { FormSkeleton } from "@/src/ui/form/LoadState";
 
 export const metadata: Metadata = {
@@ -16,6 +16,7 @@ const page = () => {
       <PageHeader
         title="Уведомления"
         description="Назначения, комментарии и упоминания в ваших задачах. Список обновляется раз в минуту."
+        action={<ReadAllButton />}
       />
       <Suspense fallback={<FormSkeleton rows={6} />}>
         <Notifications />

@@ -16,6 +16,7 @@ import members from "@/src/components/membership/Membership.module.scss";
 import { formatDay } from "@/src/lib/resume-format";
 import { useHydrated } from "@/src/lib/use-hydrated";
 import form from "@/src/ui/form/form.module.scss";
+import { ChevronRightIcon } from "@/src/ui/icons";
 import scss from "./Overview.module.scss";
 
 const LATEST_REQUESTS = 5;
@@ -137,6 +138,9 @@ const AdminOverview: FC = () => {
                   <span className={members.meta}>{row.caption}</span>
                 </span>
                 <span className={`${members.tag} ${row.count ? members.tagLead : ""}`}>{formatCount(row.count)}</span>
+                <span className={members.chevron}>
+                  <ChevronRightIcon />
+                </span>
               </Link>
             </li>
           ))}
@@ -157,11 +161,6 @@ const AdminOverview: FC = () => {
               }))}
               empty="Новых заявок нет."
             />
-          )}
-          {(freshData?.count ?? 0) > LATEST_REQUESTS && (
-            <Link href="/admin/requests?status=New" className={scss.more}>
-              Все новые заявки
-            </Link>
           )}
         </div>
       </Section>

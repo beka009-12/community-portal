@@ -73,13 +73,13 @@ const ActiveNavList: FC<IActiveNavListProps> = ({ links, homeHref }) => {
 };
 
 interface IDashboardNavProps extends DashboardSection {
-  person: ReactNode;
+  account: ReactNode;
 }
 
-const DashboardNav: FC<IDashboardNavProps> = ({ label, homeHref, navLabel, links, person }) => {
+const DashboardNav: FC<IDashboardNavProps> = ({ label, homeHref, navLabel, links, account }) => {
   const [open, setOpen] = useState(false);
 
-  // Any link in the phone menu, including those inside `person`, closes it.
+  // Any link in the phone menu, including those inside `account`, closes it.
   const closeOnLink = (event: MouseEvent<HTMLDivElement>) => {
     if (event.target instanceof Element && event.target.closest("a")) setOpen(false);
   };
@@ -113,7 +113,7 @@ const DashboardNav: FC<IDashboardNavProps> = ({ label, homeHref, navLabel, links
 
         <div className={scss.bottom}>
           <ThemeSwitcher compact />
-          {person}
+          {account}
         </div>
       </div>
     </aside>

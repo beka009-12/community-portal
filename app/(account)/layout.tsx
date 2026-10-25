@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { type FC, ReactNode, Suspense } from "react";
-import CurrentPerson, { PersonSkeleton } from "@/src/components/dashboard/CurrentPerson";
+import AccountLinks, { AccountLinksSkeleton } from "@/src/components/dashboard/AccountLinks";
 import DashboardShell from "@/src/components/dashboard/DashboardShell";
 import RequireRole from "@/src/components/RequireRole";
 
@@ -17,9 +17,9 @@ const layout: FC<ILayout> = ({ children }) => {
   return (
     <DashboardShell
       area="account"
-      person={
-        <Suspense fallback={<PersonSkeleton />}>
-          <CurrentPerson area="account" />
+      account={
+        <Suspense fallback={<AccountLinksSkeleton />}>
+          <AccountLinks area="account" />
         </Suspense>
       }
     >

@@ -1,5 +1,8 @@
 @use "../../styles/portal" as *;
 
+// Rows are filled with --fill: white straight on the page, grey inside a
+// card. Their tags take --fill-alt, the other one of the two.
+
 .list {
   display: flex;
   flex-direction: column;
@@ -13,27 +16,34 @@
   gap: 14px;
   width: 100%;
   min-height: 64px;
-  padding: 10px 14px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface);
+  padding: 10px 16px 10px 12px;
+  border-radius: var(--radius-item);
+  background: var(--fill);
   color: var(--text);
   font-family: var(--font-body);
+  font-size: 16px;
   text-align: left;
 }
 
 .rowLink {
   cursor: pointer;
-  transition: border-color 0.2s ease;
+  transition: background-color 0.2s ease;
 
   &:hover:not(:disabled) {
-    border-color: var(--muted);
+    background: var(--accent-soft);
   }
 
   &:disabled {
     cursor: progress;
     opacity: 0.7;
   }
+}
+
+// Opens the row's page or dialog: the only cue on a row that has no button.
+.chevron {
+  flex: none;
+  display: inline-flex;
+  color: var(--muted);
 }
 
 .avatar {
@@ -44,8 +54,8 @@
   height: 44px;
   overflow: hidden;
   border-radius: 50%;
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  background: var(--accent-tint);
+  color: var(--on-tint);
   font-family: var(--font-display);
   font-size: 15px;
   font-weight: 700;
@@ -88,27 +98,63 @@
   flex: none;
   padding: 4px 10px;
   border-radius: 999px;
-  background: var(--surface-2);
+  background: var(--fill-alt);
   font-size: 13px;
-  color: var(--muted);
+  font-weight: 500;
+  color: var(--text-2);
 }
 
 .tagLead {
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .empty {
-  padding: 20px;
-  border: 1.5px dashed var(--line-strong);
-  border-radius: 14px;
+  padding: 24px 20px;
+  border-radius: var(--radius-item);
+  background: var(--fill);
   font-size: 14px;
   color: var(--muted);
   text-align: center;
 }
 
+// A phone has no room for the tag beside the text: it goes under it, so the
+// title keeps the full width instead of breaking every few letters.
 @media (max-width: $phone) {
   .row {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "avatar text chevron"
+      "avatar tag chevron";
+    column-gap: 12px;
+    row-gap: 6px;
+    padding: 12px;
+
+    &:not(:has(> .avatar)) {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "text chevron"
+        "tag chevron";
+    }
+  }
+
+  .avatar {
+    grid-area: avatar;
+    align-self: center;
+  }
+
+  .text {
+    grid-area: text;
+  }
+
+  .tag {
+    grid-area: tag;
+    justify-self: start;
+  }
+
+  .chevron {
+    grid-area: chevron;
+    align-self: center;
   }
 }

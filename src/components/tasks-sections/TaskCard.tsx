@@ -1,18 +1,13 @@
 "use client";
 
-import type { FC, SyntheticEvent } from "react";
+import type { FC } from "react";
 import Link from "next/link";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { choiceLabel, useChoices } from "@/src/api/choices";
-import { toFormFailure } from "@/src/api/errors";
-import { getMeTasksListQueryKey } from "@/src/api/generated/endpoints/tasks/tasks";
-import { type TaskList, TaskListStatus } from "@/src/api/generated/models";
-import { endOfColumn, patchTask, tasksKey } from "@/src/api/tasks";
-import { displayName } from "@/src/lib/people";
-import { formatDue, formatLabels, isOverdue, taskHref } from "@/src/lib/tasks";
-import form from "@/src/ui/form/form.module.scss";
+import type { TaskList } from "@/src/api/generated/models";
+import { displayName, initials } from "@/src/lib/people";
+import { formatDue, isOverdue, taskHref } from "@/src/lib/tasks";
 import { GripIcon } from "@/src/ui/icons";
 import scss from "./Tasks.module.scss";
 
@@ -27,6 +22,7 @@ interface ITaskCardBodyProps {
 const TaskCardBody: FC<ITaskCardBodyProps> = ({ task, projectId }) => {
   const choices = useChoices();
   const due = formatDue(task.due_date, task.status);
+  const labels = task.labels ?? [];
   return (
     <>
       {/* draggable={false}: the browser's own link drag would cut the card's drag short. */}
@@ -38,9 +34,26 @@ const TaskCardBody: FC<ITaskCardBodyProps> = ({ task, projectId }) => {
           .filter(Boolean)
           .join(" · ")}
       </p>
-      {task.labels && task.labels.length > 0 && <p className={scss.cardMeta}>{formatLabels(task.labels)}</p>}
-      <p className={scss.cardMeta}>{task.assignee ? displayName(task.assignee) || "Без имени" : "Не назначена"}</p>
-      {due && <p className={`${scss.cardMeta} ${isOverdue(task.due_date, task.status) ? scss.overdue : ""}`}>{due}</p>}
+      {labels.length > 0 && (
+        <ul className={scss.labels} aria-label="Метки">
+          {labels.map((label) => (
+            <li key={label} className={scss.label}>
+              #{label}
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className={scss.cardFoot}>
+        <span className={scss.assignee}>
+          {task.assignee && (
+            <span className={scss.initials} aria-hidden="true">
+              {initials(task.assignee)}
+            </span>
+          )}
+          {task.assignee ? displayName(task.assignee) || "Без имени" : "Не назначена"}
+        </span>
+        {due && <span className={isOverdue(task.due_date, task.status) ? scss.overdue : undefined}>{due}</span>}
+      </div>
     </>
   );
 };
@@ -51,9 +64,6 @@ export const TaskCardPreview: FC<ITaskCardBodyProps> = (props) => (
   </article>
 );
 
-// The select keeps its own clicks and keys: they mustn't start a drag.
-const keepToSelf = (event: SyntheticEvent) => event.stopPropagation();
-
 interface ITaskCardProps {
   projectId: number;
   task: BoardTask;
@@ -63,25 +73,13 @@ interface ITaskCardProps {
 }
 
 // Dragged by the whole card (a mouse, or a long press on a phone); the grip
-// is its keyboard handle. The status select stays as the plain way to move.
+// is its keyboard handle. Dragging is the one way to move a card here; the
+// task page changes the status too.
 const TaskCard: FC<ITaskCardProps> = ({ projectId, task, canMove }) => {
-  const choices = useChoices();
-  const queryClient = useQueryClient();
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({
     id: task.id,
     disabled: !canMove,
   });
-  // A new status from the select puts the card at the end of that column.
-  const move = useMutation({
-    mutationFn: async (status: TaskListStatus) =>
-      patchTask(projectId, task.id, { status, order: await endOfColumn(projectId, status) }),
-    onSuccess: () =>
-      Promise.all([
-        queryClient.invalidateQueries({ queryKey: tasksKey(projectId) }),
-        queryClient.invalidateQueries({ queryKey: getMeTasksListQueryKey() }),
-      ]),
-  });
-  const status = task.status ?? TaskListStatus.To_do;
 
   return (
     <li
@@ -89,7 +87,7 @@ const TaskCard: FC<ITaskCardProps> = ({ projectId, task, canMove }) => {
       style={{ transform: CSS.Translate.toString(transform), transition: transition }}
       className={isDragging ? scss.cardPlaceholder : undefined}
     >
-      <article className={`${scss.card} ${canMove ? scss.cardDraggable : ""}`} aria-busy={move.isPending} {...listeners}>
+      <article className={`${scss.card} ${canMove ? scss.cardDraggable : ""}`} {...listeners}>
         {canMove && (
           <button
             type="button"
@@ -102,32 +100,6 @@ const TaskCard: FC<ITaskCardProps> = ({ projectId, task, canMove }) => {
           </button>
         )}
         <TaskCardBody task={task} projectId={projectId} />
-        {canMove && (
-          <div className={`${form.field} ${scss.cardStatus}`} onMouseDown={keepToSelf} onTouchStart={keepToSelf} onKeyDown={keepToSelf}>
-            <span className={form.select}>
-              <select
-                aria-label={`Статус задачи «${task.title}»`}
-                value={move.isPending && move.variables ? move.variables : status}
-                disabled={move.isPending}
-                onChange={(event) => {
-                  const next = Object.values(TaskListStatus).find((value) => value === event.target.value);
-                  if (next) move.mutate(next);
-                }}
-              >
-                {Object.values(TaskListStatus).map((value) => (
-                  <option key={value} value={value}>
-                    {choiceLabel(choices.data?.task_statuses, value)}
-                  </option>
-                ))}
-              </select>
-            </span>
-          </div>
-        )}
-        {move.isError && (
-          <p role="alert" className={form.error}>
-            {toFormFailure(move.error, []).message}
-          </p>
-        )}
       </article>
     </li>
   );

@@ -7,9 +7,9 @@ import { getMeReadQueryKey, useMeRead } from "@/src/api/generated/endpoints/me/m
 import type { Me } from "@/src/api/generated/models";
 import Section from "@/src/components/dashboard/Section";
 import ConfirmButton from "@/src/ui/ConfirmButton";
+import DangerZone from "@/src/ui/DangerZone";
 import Dialog from "@/src/ui/Dialog";
 import { FormSkeleton, LoadError } from "@/src/ui/form/LoadState";
-import scss from "./ResumeItems.module.scss";
 
 interface IRow {
   id?: number;
@@ -71,9 +71,9 @@ export default function ResumeSection<T extends IRow>({
       <Dialog open={editing !== undefined} title={editing ? dialogTitles.edit : dialogTitles.create} onClose={close}>
         {editing !== undefined && renderForm(editing, close)}
         {editing && (
-          <div className={scss.dialogDelete}>
+          <DangerZone text="Запись пропадёт из резюме и с вашей страницы на витрине.">
             <ConfirmButton label="Удалить из резюме" confirmLabel="Да, удалить" onConfirm={() => handleRemove(editing)} />
-          </div>
+          </DangerZone>
         )}
       </Dialog>
     </Section>

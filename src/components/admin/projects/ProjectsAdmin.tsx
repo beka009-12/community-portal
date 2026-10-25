@@ -1,18 +1,13 @@
 "use client";
 
-import { type FC, useState } from "react";
-import { useRouter } from "next/navigation";
+import type { FC } from "react";
 import { keepPreviousData } from "@tanstack/react-query";
 import { choiceLabel, useChoices } from "@/src/api/choices";
 import { useProjectsList } from "@/src/api/generated/endpoints/projects/projects";
 import { ProjectListStatus } from "@/src/api/generated/models";
 import { useAllTeams } from "@/src/api/teams";
 import LinkList from "@/src/components/membership/LinkList";
-import ProjectForm from "@/src/components/projects-sections/ProjectForm";
-import Dialog from "@/src/ui/Dialog";
 import { FormSkeleton } from "@/src/ui/form/LoadState";
-import form from "@/src/ui/form/form.module.scss";
-import { PlusIcon } from "@/src/ui/icons";
 import FilterSelect from "../FilterSelect";
 import ListError from "../ListError";
 import Pager from "../Pager";
@@ -23,11 +18,9 @@ import scss from "../Admin.module.scss";
 const FILTERS = ["search", "status", "team"] as const;
 
 const ProjectsAdmin: FC = () => {
-  const router = useRouter();
   const { values, page, set, setPage } = useListParams(FILTERS);
   const choices = useChoices();
   const teams = useAllTeams();
-  const [creating, setCreating] = useState(false);
   const projects = useProjectsList(
     {
       search: values.search || undefined,
@@ -95,22 +88,8 @@ const ProjectsAdmin: FC = () => {
           options={(teams.data ?? []).flatMap((team) => (team.id === undefined ? [] : [{ value: String(team.id), label: team.name }]))}
           onChange={(team) => set({ team })}
         />
-        <button type="button" className={form.button} onClick={() => setCreating(true)}>
-          <PlusIcon />
-          Новый проект
-        </button>
       </div>
       {list()}
-      <Dialog open={creating} title="Новый проект" onClose={() => setCreating(false)}>
-        <ProjectForm
-          withTeam
-          onDone={(id) => {
-            setCreating(false);
-            // Straight to the new project: the roster is filled in there.
-            if (id !== undefined) router.push(`/admin/projects/${id}`);
-          }}
-        />
-      </Dialog>
     </>
   );
 };

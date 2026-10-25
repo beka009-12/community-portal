@@ -14,7 +14,6 @@ import Pager from "../Pager";
 import SearchField from "../SearchField";
 import { useListParams } from "../use-list-params";
 import scss from "../Admin.module.scss";
-import UserCreate from "./UserCreate";
 
 const FILTERS = ["search", "role", "access", "profile"] as const;
 
@@ -102,7 +101,6 @@ const UsersAdmin: FC = () => {
           options={PROFILE_OPTIONS}
           onChange={(profile) => set({ profile })}
         />
-        <UserCreate />
       </div>
       {list()}
     </>
