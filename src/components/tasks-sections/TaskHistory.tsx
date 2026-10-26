@@ -36,6 +36,9 @@ const valueOf = (field: string, value: string | undefined, choices: Choices | un
   return value;
 };
 
+// user: null — the backend did it, e.g. unassigned someone removed from the project.
+const whoChanged = ({ user }: TaskHistoryEntry): string => (user ? displayName(user) || "Без имени" : "Система");
+
 interface ITaskHistoryProps {
   history: readonly TaskHistoryEntry[];
 }
@@ -54,7 +57,7 @@ const TaskHistory: FC<ITaskHistoryProps> = ({ history }) => {
             <b>{valueOf(entry.field, entry.new_value, choices.data)}</b>
           </p>
           <p className={scss.cardMeta}>
-            {[entry.user ? displayName(entry.user) : "", formatDateTime(entry.created_at)].filter(Boolean).join(" · ")}
+            {[whoChanged(entry), formatDateTime(entry.created_at)].filter(Boolean).join(" · ")}
           </p>
         </li>
       ))}
