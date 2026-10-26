@@ -31,13 +31,21 @@ interface ILoginProps {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
-// ?relogin=password: the session was ended after a password change (src/actions/auth.ts).
+// Why the member is back here: ?relogin=password after their own password
+// change (src/actions/auth.ts), ?relogin=session when the API refused the
+// token (RELOGIN_SESSION).
+const RELOGIN = new Map([
+  ["password", "Пароль изменён. Войдите с новым паролем."],
+  ["session", "Сессия закончилась. Войдите снова."],
+]);
+
 async function Lead({ searchParams }: ILoginProps) {
   const { relogin } = await searchParams;
-  if (relogin !== "password") return <p className={scss.lead}>{LEAD}</p>;
+  const reason = typeof relogin === "string" ? RELOGIN.get(relogin) : undefined;
+  if (!reason) return <p className={scss.lead}>{LEAD}</p>;
   return (
     <p role="status" className={scss.lead}>
-      Пароль изменён. Войдите с новым паролем.
+      {reason}
     </p>
   );
 }
