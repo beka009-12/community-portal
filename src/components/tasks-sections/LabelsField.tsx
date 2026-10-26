@@ -1,6 +1,7 @@
 "use client";
 
 import { type ChangeEvent, type FC, type KeyboardEvent, useState } from "react";
+import { addLabel, hasLabel } from "@/src/lib/tasks";
 import { MAX_LABEL_LENGTH, MAX_LABELS } from "@/src/lib/validation/task";
 import form from "@/src/ui/form/form.module.scss";
 import { labelStyle } from "./TaskLabels";
@@ -13,18 +14,16 @@ interface ILabelsFieldProps {
   suggestions: readonly string[];
 }
 
-const addTo = (labels: string[], text: string): string[] => {
-  const label = text.trim();
-  return label && !labels.includes(label) ? [...labels, label] : labels;
-};
-
 // Chips plus a text field: Enter or a comma adds what's typed. The form gets
-// them comma-joined in a hidden input, a half-typed one included.
+// them comma-joined in a hidden input, a half-typed one included. A label the
+// project already has keeps its spelling (addLabel), so "Backend" and
+// "backend" don't become two labels.
 const LabelsField: FC<ILabelsFieldProps> = ({ control, defaultValue, suggestions }) => {
   const [labels, setLabels] = useState<string[]>([...defaultValue]);
   const [draft, setDraft] = useState("");
   const listId = `${control.id}-suggestions`;
   const full = labels.length >= MAX_LABELS;
+  const addTo = (current: readonly string[], text: string): string[] => addLabel(current, text, suggestions);
 
   // A comma ends a label, typed or pasted.
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -82,7 +81,7 @@ const LabelsField: FC<ILabelsFieldProps> = ({ control, defaultValue, suggestions
       />
       <datalist id={listId}>
         {suggestions
-          .filter((label) => !labels.includes(label))
+          .filter((label) => !hasLabel(labels, label))
           .map((label) => (
             <option key={label} value={label} />
           ))}

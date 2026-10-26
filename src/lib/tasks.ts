@@ -59,6 +59,18 @@ export const labelHue = (label: string): number => {
   return LABEL_HUES[Math.abs(hash) % LABEL_HUES.length];
 };
 
+const sameLabel = (a: string, b: string): boolean => a.toLocaleLowerCase() === b.toLocaleLowerCase();
+
+// "Backend" typed where the project has "backend" becomes "backend": labels
+// are free text, so one spelling per project keeps the filter whole.
+export const addLabel = (labels: readonly string[], text: string, known: readonly string[]): string[] => {
+  const typed = text.trim();
+  if (!typed || labels.some((label) => sameLabel(label, typed))) return [...labels];
+  return [...labels, known.find((label) => sameLabel(label, typed)) ?? typed];
+};
+
+export const hasLabel = (labels: readonly string[], label: string): boolean => labels.some((item) => sameLabel(item, label));
+
 // Filter options from a generated enum, labelled once choices/ arrives.
 export const enumOptions = (values: Record<string, string>, choices: Choice[] | undefined): Choice[] =>
   Object.values(values).map((value) => ({ value, label: choiceLabel(choices, value) }));
