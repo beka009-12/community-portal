@@ -67,13 +67,13 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
 }
 
 export async function logout(): Promise<void> {
-  const { access, refresh } = await readTokens();
-  if (access && refresh) {
+  const { refresh } = await readTokens();
+  if (refresh) {
     try {
-      await logoutFromApi(access, refresh);
+      await logoutFromApi(refresh);
     } catch (error) {
-      // The session ends here either way.
-      console.error("API logout failed", error);
+      // The session ends here either way; 400 means the token was already revoked.
+      if (!(error instanceof ApiError && error.status === 400)) console.error("API logout failed", error);
     }
   }
   await endSession();

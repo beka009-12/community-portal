@@ -42,7 +42,8 @@ export async function verifyAccess(access: string): Promise<boolean> {
   }
 }
 
-// Blacklists the refresh token on the API side; answers 205.
-export async function logoutFromApi(access: string, refresh: string): Promise<void> {
-  await apiRequest("/auth/logout/", { method: "POST", token: access, body: { refresh } });
+// Blacklists the refresh token on the API side; answers 205. Needs no access
+// token, so an expired one still signs out. 400: already revoked or invalid.
+export async function logoutFromApi(refresh: string): Promise<void> {
+  await apiRequest("/auth/logout/", { method: "POST", body: { refresh } });
 }
