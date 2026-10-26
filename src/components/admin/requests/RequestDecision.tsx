@@ -28,16 +28,21 @@ const TONE_CLASS: Record<Tone, string> = {
 // project per request, none for a rejected one), so there's no separate
 // «Принять»: it would do the same thing minus the project. At most one
 // step is the main one; the other is the way back or out.
+// A request with a project can't be rejected or get a second project (400),
+// so it's done: reopening it would lead nowhere but back to Accepted.
 function stepsFor(status: Status, hasProject: boolean): Step[] {
   const reject: Step = { kind: "status", to: Status.Rejected, label: "Отклонить", tone: "danger" };
   const reopen: Step = { kind: "status", to: Status.Reviewing, label: "Вернуть на рассмотрение", tone: "ghost" };
+  if (hasProject) {
+    return status === Status.Accepted ? [] : [{ kind: "status", to: Status.Accepted, label: "Принять", tone: "main" }];
+  }
   switch (status) {
     case Status.New:
       return [reject, { kind: "status", to: Status.Reviewing, label: "Взять в работу", tone: "main" }];
     case Status.Reviewing:
       return [reject, { kind: "project", label: "Принять и создать проект", tone: "main" }];
     case Status.Accepted:
-      return hasProject ? [reopen] : [reopen, { kind: "project", label: "Создать проект", tone: "main" }];
+      return [reopen, { kind: "project", label: "Создать проект", tone: "main" }];
     case Status.Rejected:
       return [reopen];
     default:
