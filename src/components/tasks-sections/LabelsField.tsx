@@ -3,6 +3,7 @@
 import { type ChangeEvent, type FC, type KeyboardEvent, useState } from "react";
 import { MAX_LABEL_LENGTH, MAX_LABELS } from "@/src/lib/validation/task";
 import form from "@/src/ui/form/form.module.scss";
+import { labelStyle } from "./TaskLabels";
 import scss from "./Tasks.module.scss";
 
 interface ILabelsFieldProps {
@@ -53,11 +54,13 @@ const LabelsField: FC<ILabelsFieldProps> = ({ control, defaultValue, suggestions
             <li key={label}>
               <button
                 type="button"
-                className={form.smallButton}
+                className={scss.label}
+                style={labelStyle(label)}
                 aria-label={`Убрать метку ${label}`}
                 onClick={() => setLabels((current) => current.filter((item) => item !== label))}
               >
-                #{label} ×
+                {label}
+                <span aria-hidden="true">×</span>
               </button>
             </li>
           ))}

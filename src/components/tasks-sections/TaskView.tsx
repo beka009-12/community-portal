@@ -26,7 +26,6 @@ import {
   canDeleteTask,
   canEditTask,
   formatDateTime,
-  formatLabels,
   isOverdue,
   type ITaskAccess,
 } from "@/src/lib/tasks";
@@ -40,6 +39,7 @@ import TaskAttachments, { LINK_TTL_MS } from "./TaskAttachments";
 import TaskComments from "./TaskComments";
 import TaskForm from "./TaskForm";
 import TaskHistory from "./TaskHistory";
+import TaskLabels from "./TaskLabels";
 import scss from "./Tasks.module.scss";
 
 interface ITaskViewProps {
@@ -87,7 +87,7 @@ const TaskView: FC<ITaskViewProps> = ({ projectId, taskId }) => {
   const canEdit = canEditTask(data, access);
   const refresh = async () => (await task.refetch()).data;
   const overdue = isOverdue(data.due_date, data.status);
-  const labels = formatLabels(data.labels);
+  const labels = data.labels ?? [];
 
   const handleDelete = async () => {
     try {
@@ -148,10 +148,12 @@ const TaskView: FC<ITaskViewProps> = ({ projectId, taskId }) => {
               {data.due_date ? `${formatDay(data.due_date)}${overdue ? " — просрочена" : ""}` : "Без срока"}
             </dd>
           </div>
-          {labels && (
+          {labels.length > 0 && (
             <div>
               <dt>Метки</dt>
-              <dd>{labels}</dd>
+              <dd>
+                <TaskLabels labels={labels} href={(label) => `${board}?${new URLSearchParams({ label })}`} />
+              </dd>
             </div>
           )}
         </dl>

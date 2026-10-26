@@ -12,8 +12,9 @@ import SearchField from "@/src/components/admin/SearchField";
 import { useListParams } from "@/src/components/admin/use-list-params";
 import admin from "@/src/components/admin/Admin.module.scss";
 import LinkList from "@/src/components/membership/LinkList";
-import { enumOptions, formatDue, formatLabels, isOverdue, taskHref } from "@/src/lib/tasks";
+import { enumOptions, formatDue, isOverdue, taskHref } from "@/src/lib/tasks";
 import { FormSkeleton } from "@/src/ui/form/LoadState";
+import TaskLabels from "./TaskLabels";
 
 const FILTERS = ["status", "priority", "type", "label"] as const;
 
@@ -51,9 +52,9 @@ const MyTasks: FC = () => {
               [choiceLabel(choices.data?.task_types, task.type), choiceLabel(choices.data?.task_priorities, task.priority)]
                 .filter(Boolean)
                 .join(" · "),
-              formatLabels(task.labels),
               formatDue(task.due_date, task.status),
             ],
+            extra: <TaskLabels labels={task.labels ?? []} />,
             tag: choiceLabel(choices.data?.task_statuses, task.status),
             accent: isOverdue(task.due_date, task.status),
           }))}

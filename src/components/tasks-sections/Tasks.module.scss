@@ -195,15 +195,39 @@
   margin: 0;
   padding: 0;
   list-style: none;
-}
 
-.label {
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: var(--fill-alt);
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--text-2);
+  // Nested so it wins over link styles of where the labels sit (.facts a).
+  .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 1px 8px;
+    border-radius: 999px;
+    background: hsl(var(--label-hue) var(--label-bg));
+    font: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    color: hsl(var(--label-hue) var(--label-ink));
+    text-decoration: none;
+  }
+
+  button.label,
+  a.label {
+    cursor: pointer;
+
+    &:hover {
+      box-shadow: inset 0 0 0 1px currentColor;
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+  }
+
+  .labelActive,
+  .labelActive:hover {
+    box-shadow: inset 0 0 0 1.5px currentColor;
+  }
 }
 
 /* Task page */

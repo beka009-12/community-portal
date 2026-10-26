@@ -1,4 +1,4 @@
-import type { FC } from "react";
+import type { FC, ReactNode } from "react";
 import Link from "next/link";
 import { ChevronRightIcon } from "@/src/ui/icons";
 import Avatar from "./Avatar";
@@ -12,6 +12,8 @@ export interface ILinkItem {
   // The letter without an image; the title's first one by default.
   fallback?: string;
   meta: string[];
+  // Under the meta lines, e.g. a task's labels. Not interactive: the row is a link.
+  extra?: ReactNode;
   tag?: string;
   // The tag needs attention, e.g. a new request.
   accent?: boolean;
@@ -39,6 +41,7 @@ const LinkList: FC<ILinkListProps> = ({ items, empty }) =>
                   {line}
                 </span>
               ))}
+              {item.extra}
             </span>
             {item.tag && <span className={`${scss.tag} ${item.accent ? scss.tagLead : ""}`}>{item.tag}</span>}
             <span className={scss.chevron}>

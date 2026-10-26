@@ -49,6 +49,16 @@ export const formatDue = (due: string | null | undefined, status: string | undef
 export const formatLabels = (labels: readonly string[] | undefined): string =>
   (labels ?? []).map((label) => `#${label}`).join(" ");
 
+// Spread around the wheel so neighbours on a card don't look alike.
+const LABEL_HUES = [0, 25, 45, 90, 140, 170, 195, 215, 250, 275, 300, 330];
+
+// A label's colour comes from its text: the same for everyone, no storage.
+export const labelHue = (label: string): number => {
+  let hash = 0;
+  for (const char of label.toLowerCase()) hash = (hash * 31 + (char.codePointAt(0) ?? 0)) | 0;
+  return LABEL_HUES[Math.abs(hash) % LABEL_HUES.length];
+};
+
 // Filter options from a generated enum, labelled once choices/ arrives.
 export const enumOptions = (values: Record<string, string>, choices: Choice[] | undefined): Choice[] =>
   Object.values(values).map((value) => ({ value, label: choiceLabel(choices, value) }));
