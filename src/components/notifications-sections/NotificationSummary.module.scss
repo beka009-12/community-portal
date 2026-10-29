@@ -1,0 +1,77 @@
+.dot {
+  position: absolute;
+  top: 28px;
+  left: 10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--accent-mark);
+}
+
+// The actor, with what happened as a badge on the corner.
+.avatar {
+  position: relative;
+  flex: none;
+
+  // Room for the badge: the initials stay clear of it. A step stronger than
+  // an unread row's --accent-soft, or the circle melts into it.
+  > span:first-child {
+    width: 48px;
+    height: 48px;
+    background: var(--accent-tint);
+  }
+}
+
+.avatarBig > span:first-child {
+  width: 56px;
+  height: 56px;
+  font-size: 16px;
+}
+
+// The ring cuts the badge out of the avatar in the row's own colour: rows
+// set --note-bg for each state.
+.typeBadge {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--inverse);
+  box-shadow: 0 0 0 3px var(--note-bg, var(--surface));
+  color: var(--on-inverse);
+
+  svg {
+    stroke-width: 2.5;
+  }
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+
+  small {
+    font-size: 12px;
+    color: var(--muted);
+  }
+}
+
+.sentence {
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+
+  b {
+    font-weight: 700;
+  }
+}
+
+.task {
+  font-weight: 700;
+  color: var(--accent-text);
+}

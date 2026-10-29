@@ -1,10 +1,124 @@
-// An unread row is tinted; opening it marks it read.
-.unread {
-  background: var(--accent-soft);
+@use "../../styles/portal" as *;
+
+$wide: 1180px;
+
+// The list and, beside it on a wide screen, the chosen notification.
+.inbox {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+
+  @media (min-width: $wide) {
+    grid-template-columns: minmax(340px, 440px) minmax(0, 1fr);
+  }
 }
 
-.comment {
-  font-size: 14px;
-  color: var(--text-2);
+.list {
+  @extend %card;
+  padding: 8px;
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    list-style: none;
+  }
+}
+
+.pager:not(:empty) {
+  padding: 12px 10px 6px;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 12px 12px 26px;
+  border-radius: var(--radius-item);
+  --note-bg: var(--surface);
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    box-shadow: var(--hover-ring);
+  }
+}
+
+// Unread: tinted, with a dot in the margin (NotificationSummary).
+.unread {
+  --note-bg: var(--accent-soft);
+  background: var(--note-bg);
+}
+
+.selected,
+.selected:hover {
+  box-shadow: inset 0 0 0 2px var(--accent-mark);
+}
+
+/* The chosen one */
+
+.detail {
+  @extend %card;
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+
+  // Inside the phone's dialog it is the dialog's body, not a card.
+  dialog & {
+    position: static;
+    padding: 0;
+    background: none;
+  }
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  > span:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  small {
+    font-size: 13px;
+    color: var(--muted);
+  }
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
   overflow-wrap: anywhere;
+}
+
+.quote {
+  padding: 12px 14px;
+  border-radius: var(--radius-item);
+  background: var(--surface-2);
+  font-size: 15px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.late {
+  color: var(--danger);
+}
+
+.open {
+  align-self: flex-start;
 }

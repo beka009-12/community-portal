@@ -1,86 +1,157 @@
 "use client";
 
-import type { FC } from "react";
+import { type FC, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { choiceLabel, useChoices } from "@/src/api/choices";
-import { NotificationType, type Notification } from "@/src/api/generated/models";
+import { isForbidden, isNotFound } from "@/src/api/errors";
+import { useProjectsTasksRead } from "@/src/api/generated/endpoints/tasks/tasks";
+import { NotificationType } from "@/src/api/generated/models";
 import {
   useMarkAllNotificationsRead,
   useMarkNotificationRead,
   useNotifications,
   useUnreadNotifications,
 } from "@/src/api/notifications";
-import FilterSelect from "@/src/components/admin/FilterSelect";
 import ListError from "@/src/components/admin/ListError";
-import Pager from "@/src/components/admin/Pager";
 import { useListParams } from "@/src/components/admin/use-list-params";
-import admin from "@/src/components/admin/Admin.module.scss";
-import Avatar from "@/src/components/membership/Avatar";
-import membership from "@/src/components/membership/Membership.module.scss";
-import { displayName, initials } from "@/src/lib/people";
+import Facts from "@/src/components/portal/Facts";
+import PortalPager from "@/src/components/portal/PortalPager";
+import { FilterPills, Toolbar } from "@/src/components/portal/Toolbar";
+import kit from "@/src/components/portal/Kit.module.scss";
+import { displayName } from "@/src/lib/people";
+import { formatDay } from "@/src/lib/resume-format";
+import { formatDateTime, isOverdue, taskHref } from "@/src/lib/tasks";
+import { formatAgo } from "@/src/lib/time-ago";
 import { useHydrated } from "@/src/lib/use-hydrated";
-import { enumOptions, formatDateTime, taskHref } from "@/src/lib/tasks";
+import Dialog from "@/src/ui/Dialog";
 import { FormSkeleton } from "@/src/ui/form/LoadState";
 import form from "@/src/ui/form/form.module.scss";
-import { ChevronRightIcon } from "@/src/ui/icons";
+import NotificationSummary, { type NotificationItem, TypedAvatar, useNow, verbOf } from "./NotificationSummary";
+import summary from "./NotificationSummary.module.scss";
 import scss from "./Notifications.module.scss";
 
-const FILTERS = ["unread", "type"] as const;
-const SHOW_OPTIONS = [{ value: "1", label: "Непрочитанные" }];
-const EXCERPT = 140;
+const FILTERS = ["unread", "type", "n"] as const;
+const TYPES = Object.values(NotificationType);
+const WIDE = "(min-width: 1180px)";
 
-const excerpt = (text: string): string => (text.length > EXCERPT ? `${text.slice(0, EXCERPT).trimEnd()}…` : text);
+type Shown = "all" | "unread" | NotificationType;
+type Item = NotificationItem;
 
-interface INotificationRowProps {
-  notification: Notification & { id: number };
+const PILL_LABELS: Record<NotificationType, string> = {
+  Assigned: "Назначения",
+  Comment: "Комментарии",
+  Mention: "Упоминания",
+};
+
+const subscribeWide = (onChange: () => void) => {
+  const query = window.matchMedia(WIDE);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+};
+
+// Two columns on a wide screen; on a narrower one the chosen notification
+// opens over the list.
+const useWide = (): boolean =>
+  useSyncExternalStore(subscribeWide, () => window.matchMedia(WIDE).matches, () => true);
+
+interface IInboxRowProps {
+  item: Item;
+  selected: boolean;
+  now: Date | null;
+  onSelect: (item: Item) => void;
 }
 
-const NotificationRow: FC<INotificationRowProps> = ({ notification }) => {
+const InboxRow: FC<IInboxRowProps> = ({ item, selected, now, onSelect }) => {
   const choices = useChoices();
-  const markRead = useMarkNotificationRead();
-  const { task, actor, comment } = notification;
-  const unread = !notification.is_read;
-  const read = () => {
-    if (unread) markRead.mutate({ id: String(notification.id), data: { is_read: true } });
-  };
-
-  const content = (
-    <>
-      <Avatar image={actor?.avatar} fallback={actor ? initials(actor) : "?"} />
-      <span className={membership.text}>
-        <span className={membership.name}>{choiceLabel(choices.data?.notification_types, notification.type)}</span>
-        {task && <span className={membership.meta}>{[task.title, task.project?.name].filter(Boolean).join(" · ")}</span>}
-        {comment?.text && <span className={scss.comment}>«{excerpt(comment.text)}»</span>}
-        <span className={membership.meta}>
-          {[actor ? displayName(actor) : "", formatDateTime(notification.created_at)].filter(Boolean).join(" · ")}
-        </span>
-      </span>
-      {unread && <span className={`${membership.tag} ${membership.tagLead}`}>Новое</span>}
-    </>
-  );
-  const rowClass = `${membership.row} ${unread ? scss.unread : ""}`;
-
-  // Opening it is how a notification gets read: no separate button. One
-  // without a task is read by «Прочитать все».
   return (
     <li>
-      {/* The request outlives the page change. */}
-      {task?.id !== undefined && task.project?.id !== undefined ? (
-        <Link href={taskHref(task.project.id, task.id)} className={`${rowClass} ${membership.rowLink}`} onClick={read}>
-          {content}
-          <span className={membership.chevron}>
-            <ChevronRightIcon />
-          </span>
-        </Link>
-      ) : (
-        <div className={rowClass}>{content}</div>
-      )}
+      <button
+        type="button"
+        className={`${scss.row} ${item.is_read ? "" : scss.unread} ${selected ? scss.selected : ""}`}
+        aria-current={selected ? "true" : undefined}
+        onClick={() => onSelect(item)}
+      >
+        <NotificationSummary
+          item={item}
+          meta={[choiceLabel(choices.data?.notification_types, item.type), now ? formatAgo(item.created_at, now) : ""]
+            .filter(Boolean)
+            .join(" · ")}
+        />
+      </button>
     </li>
   );
 };
 
+interface IDetailProps {
+  item: Item;
+}
+
+// The chosen notification in full, with the task it's about.
+const Detail: FC<IDetailProps> = ({ item }) => {
+  const choices = useChoices();
+  const projectId = item.task?.project?.id;
+  const taskId = item.task?.id;
+  const known = projectId !== undefined && taskId !== undefined;
+  const task = useProjectsTasksRead(String(projectId ?? ""), String(taskId ?? ""), { query: { enabled: known } });
+  const actor = item.actor ? displayName(item.actor) || "Без имени" : "Кто-то";
+  const gone = !known || isNotFound(task.error) || isForbidden(task.error);
+  const overdue = isOverdue(task.data?.due_date, task.data?.status);
+
+  return (
+    <div className={scss.detail}>
+      <div className={scss.who}>
+        <TypedAvatar item={item} big />
+        <span>
+          <span className={summary.sentence}>
+            <b>{actor}</b> {verbOf(item).full}
+          </span>
+          <small>{formatDateTime(item.created_at)}</small>
+        </span>
+      </div>
+      <h2 className={scss.title}>{item.task?.title ?? "Задача"}</h2>
+      {item.comment?.text && <p className={scss.quote}>«{item.comment.text}»</p>}
+      {gone ? (
+        <p className={kit.plainEmpty}>Задача недоступна: её удалили или вас убрали из проекта.</p>
+      ) : task.isError ? (
+        <p role="alert" className={form.alert}>
+          Не удалось загрузить задачу.
+          <button type="button" className={form.retry} onClick={() => void task.refetch()}>
+            Повторить
+          </button>
+        </p>
+      ) : (
+        <>
+          <Facts
+            facts={[
+              { label: "Проект", value: item.task?.project?.name ?? "…" },
+              { label: "Колонка", value: task.data ? choiceLabel(choices.data?.task_statuses, task.data.status) : "…" },
+              { label: "Приоритет", value: task.data ? choiceLabel(choices.data?.task_priorities, task.data.priority) : "…" },
+              {
+                label: "Срок",
+                value: !task.data ? (
+                  "…"
+                ) : task.data.due_date ? (
+                  <span className={overdue ? scss.late : undefined}>
+                    {formatDay(task.data.due_date)}
+                    {overdue ? ", просрочена" : ""}
+                  </span>
+                ) : (
+                  "Без срока"
+                ),
+              },
+            ]}
+          />
+          <Link href={taskHref(projectId, taskId)} className={`${form.button} ${scss.open}`}>
+            Открыть задачу
+          </Link>
+        </>
+      )}
+    </div>
+  );
+};
+
 // The page's one action, in its header. Shares the unread count with the
-// menu badge: see useHydrated.
+// rail's badge: see useHydrated.
 export const ReadAllButton: FC = () => {
   const unreadCount = useUnreadNotifications().data?.count ?? 0;
   const hydrated = useHydrated();
@@ -106,19 +177,52 @@ export const ReadAllButton: FC = () => {
   );
 };
 
-// Newest first (API.md): assignments, comments and mentions in my tasks.
+// Newest first (API.md). A list of short lines; the chosen one opens beside
+// it with its task (user, 2026-10-27).
 const Notifications: FC = () => {
   const { values, page, set, setPage } = useListParams(FILTERS);
-  const choices = useChoices();
+  const hydrated = useHydrated();
+  const wide = useWide();
+  const now = useNow();
+  const markRead = useMarkNotificationRead();
+  // Kept after a click: under «Непрочитанные» the read one leaves the list.
+  const [picked, setPicked] = useState<Item | null>(null);
+
+  const type = TYPES.find((value) => value === values.type);
   const notifications = useNotifications({
     is_read: values.unread ? false : undefined,
-    type: values.type || undefined,
+    type,
     page: page > 1 ? page : undefined,
   });
-  const filtered = Object.values(values).some(Boolean);
+  const all = useNotifications({});
+  const unreadCount = useUnreadNotifications().data?.count;
+  const assigned = useNotifications({ type: NotificationType.Assigned });
+  const comments = useNotifications({ type: NotificationType.Comment });
+  const mentions = useNotifications({ type: NotificationType.Mention });
+  const typeCounts: Record<NotificationType, number | undefined> = {
+    Assigned: assigned.data?.count,
+    Comment: comments.data?.count,
+    Mention: mentions.data?.count,
+  };
+
+  const shown: Shown = values.unread ? "unread" : (type ?? "all");
+  const items = (notifications.data?.results ?? []).flatMap((item) => (item.id === undefined ? [] : [{ ...item, id: item.id }]));
+  const chosenId = Number(values.n) || undefined;
+  const chosen =
+    items.find((item) => item.id === chosenId) ??
+    (picked && picked.id === chosenId ? picked : null) ??
+    // Nothing picked yet: the first unread one is shown, not marked read.
+    (wide ? (items.find((item) => !item.is_read) ?? items[0] ?? null) : null);
+
+  const select = (item: Item) => {
+    setPicked(item);
+    set({ n: String(item.id) }, page);
+    if (!item.is_read) markRead.mutate({ id: String(item.id), data: { is_read: true } });
+  };
 
   const list = () => {
-    if (notifications.isPending) return <FormSkeleton rows={6} />;
+    // The unread list shares its query with the rail's badge: wait for hydration.
+    if (!hydrated || notifications.isPending) return <FormSkeleton rows={6} />;
     if (notifications.isError) {
       return (
         <ListError
@@ -129,48 +233,58 @@ const Notifications: FC = () => {
         />
       );
     }
-    const rows = notifications.data.results;
+    if (items.length === 0) {
+      return (
+        <p className={`${kit.card} ${kit.plainEmpty}`}>
+          {shown === "all"
+            ? "Уведомлений пока нет. Они приходят, когда вас назначают на задачу, комментируют её или упоминают вас."
+            : "Здесь пусто. Посмотрите все уведомления."}
+        </p>
+      );
+    }
     return (
-      <div aria-busy={notifications.isFetching}>
-        {rows.length === 0 ? (
-          <p className={membership.empty}>
-            {filtered ? "Ничего не нашли. Измените фильтры." : "Уведомлений пока нет. Они приходят, когда вас назначают на задачу, комментируют её или упоминают вас."}
-          </p>
-        ) : (
-          <ul className={membership.list}>
-            {rows.map((notification) =>
-              notification.id === undefined ? null : (
-                <NotificationRow key={notification.id} notification={{ ...notification, id: notification.id }} />
-              ),
-            )}
+      <div className={scss.inbox}>
+        <div className={scss.list} aria-busy={notifications.isFetching}>
+          <ul>
+            {items.map((item) => (
+              <InboxRow key={item.id} item={item} selected={wide && chosen?.id === item.id} now={now} onSelect={select} />
+            ))}
           </ul>
-        )}
-        <Pager page={page} count={notifications.data.count} onPage={setPage} />
+          <div className={scss.pager}>
+            <PortalPager page={page} count={notifications.data.count} onPage={setPage} />
+          </div>
+        </div>
+        {wide && chosen && <Detail key={chosen.id} item={chosen} />}
       </div>
     );
   };
 
   return (
     <>
-      <div className={admin.toolbar}>
-        <FilterSelect
-          id="notifications-show"
-          label="Показать"
-          value={values.unread}
-          allLabel="Все"
-          options={SHOW_OPTIONS}
-          onChange={(unread) => set({ unread })}
+      <Toolbar>
+        <FilterPills<Shown>
+          label="Какие показать"
+          value={shown}
+          options={[
+            { value: "all", label: "Все", count: all.data?.count },
+            { value: "unread", label: "Непрочитанные", count: unreadCount },
+            ...TYPES.map((value) => ({ value, label: PILL_LABELS[value], count: typeCounts[value] })),
+          ]}
+          onChange={(next) =>
+            set({
+              unread: next === "unread" ? "1" : "",
+              type: next === "all" || next === "unread" ? "" : next,
+              n: "",
+            })
+          }
         />
-        <FilterSelect
-          id="notifications-type"
-          label="Тип"
-          value={values.type}
-          allLabel="Все типы"
-          options={enumOptions(NotificationType, choices.data?.notification_types)}
-          onChange={(type) => set({ type })}
-        />
-      </div>
+      </Toolbar>
       {list()}
+      {!wide && chosen && (
+        <Dialog open title="Уведомление" confirmDiscard={false} onClose={() => set({ n: "" }, page)}>
+          <Detail item={chosen} />
+        </Dialog>
+      )}
     </>
   );
 };

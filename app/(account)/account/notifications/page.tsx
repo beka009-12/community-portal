@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import PageHeader from "@/src/components/dashboard/PageHeader";
+import PortalHeader from "@/src/components/portal/PortalHeader";
 import Notifications, { ReadAllButton } from "@/src/components/notifications-sections/Notifications";
 import { FormSkeleton } from "@/src/ui/form/LoadState";
 
@@ -13,9 +13,10 @@ export const metadata: Metadata = {
 const page = () => {
   return (
     <>
-      <PageHeader
+      <PortalHeader
+        area="account"
         title="Уведомления"
-        description="Назначения, комментарии и упоминания в ваших задачах. Список обновляется раз в минуту."
+        description="Назначения, комментарии и упоминания в ваших задачах. Обновляются раз в минуту."
         action={<ReadAllButton />}
       />
       <Suspense fallback={<FormSkeleton rows={6} />}>
