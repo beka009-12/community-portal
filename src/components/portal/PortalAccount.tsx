@@ -8,6 +8,7 @@ import { requireRole } from "@/src/server/auth/dal";
 import form from "@/src/ui/form/form.module.scss";
 import { AdminIcon, LogoutIcon, ProfileIcon } from "@/src/ui/icons";
 import ThemeSwitcher from "@/src/ui/ThemeSwitcher";
+import AreaToast from "./AreaToast";
 import scss from "./PortalShell.module.scss";
 
 interface IPortalAccountProps {
@@ -48,6 +49,8 @@ const PortalAccount = async ({ area }: IPortalAccountProps) => {
           <LogoutIcon />
         </button>
       </form>
+      {/* Only an admin has two areas to move between. */}
+      {session.role === "Admin" && <AreaToast area={area} />}
     </>
   );
 };

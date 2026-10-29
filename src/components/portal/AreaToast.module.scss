@@ -1,0 +1,139 @@
+@use "../../styles/portal" as *;
+
+// Floating, so it gets the shadow the cards don't. The rail's chosen item
+// uses the same dark fill.
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+@keyframes sink {
+  to {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+.region {
+  position: fixed;
+  right: 0;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  left: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  pointer-events: none;
+
+  @media (max-width: $phone) {
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(100%, 420px);
+  padding: 10px;
+  border-radius: 22px;
+  background: var(--inverse);
+  color: var(--on-inverse);
+  box-shadow: 0 16px 40px -16px var(--shadow);
+  pointer-events: auto;
+  animation: fade-in 0.25s ease-out both;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation-name: rise;
+  }
+}
+
+.leaving {
+  animation: fade-out 0.18s ease-in both;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation-name: sink;
+  }
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--on-inverse) 14%, transparent);
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+
+  b {
+    font-size: 15px;
+    font-weight: 650;
+  }
+
+  span {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--on-inverse-2);
+  }
+}
+
+.close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: none;
+  color: var(--on-inverse-2);
+  cursor: pointer;
+
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: var(--hover-ring);
+      color: var(--on-inverse);
+    }
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
