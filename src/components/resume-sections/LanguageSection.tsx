@@ -4,6 +4,7 @@ import type { FC } from "react";
 import { choiceLabel, useChoices } from "@/src/api/choices";
 import { useMeLanguagesDelete } from "@/src/api/generated/endpoints/me/me";
 import type { Language } from "@/src/api/generated/models";
+import LanguageFlag from "./LanguageFlag";
 import LanguageForm from "./LanguageForm";
 import { Chips } from "./ResumeItems";
 import ResumeSection from "./ResumeSection";
@@ -22,6 +23,7 @@ const LanguageSection: FC = () => {
         <Chips
           chips={rows.map((row) => ({
             key: row.id ?? row.name,
+            icon: <LanguageFlag name={row.name} />,
             label: row.name,
             // "Native" has no CEFR code: the label says it all.
             code: row.level && row.level !== "Native" ? row.level : undefined,

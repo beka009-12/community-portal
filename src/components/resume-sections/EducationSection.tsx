@@ -21,14 +21,13 @@ const EducationSection: FC = () => {
         <Timeline
           events={rows.map((row) => ({
             key: row.id ?? row.start_year,
-            period: formatYears(row.start_year, row.end_year, row.studying_now),
-            current: Boolean(row.studying_now) || !row.end_year,
             title: row.specialization,
             place: row.institution,
+            period: formatYears(row.start_year, row.end_year, row.studying_now),
             text: row.description,
             onEdit: () => edit(row),
           }))}
-          addLabel={rows.length > 0 ? "Добавить ещё" : "Добавить образование"}
+          addLabel={rows.length > 0 ? "Добавить ещё место учёбы" : "Добавить образование"}
           onAdd={add}
         />
       )}

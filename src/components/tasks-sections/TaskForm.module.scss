@@ -1,0 +1,306 @@
+@use "../../styles/portal" as *;
+
+// The task form mirrors the task page: what the task is on a sheet, then
+// its properties as rows, like «О задаче».
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.what {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+%focus {
+  box-shadow:
+    inset 0 0 0 2px var(--accent-text),
+    0 0 0 4px var(--focus-ring);
+}
+
+%invalid {
+  background: var(--danger-bg);
+  box-shadow: inset 0 0 0 1.5px var(--danger);
+}
+
+// The name in the display face over the description: one sheet.
+.sheet {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-item);
+  background: var(--fill);
+
+  &:focus-within {
+    @extend %focus;
+  }
+
+  // Only the frame: a red fill would mark the description too.
+  &:has([aria-invalid="true"]) {
+    box-shadow: inset 0 0 0 1.5px var(--danger);
+  }
+}
+
+.title,
+.body {
+  width: 100%;
+  background: transparent;
+  color: var(--text);
+
+  &::placeholder {
+    color: var(--muted);
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.title {
+  padding: 18px 20px 12px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+
+  @media (max-width: $phone) {
+    font-size: 19px;
+  }
+}
+
+.body {
+  min-height: 132px;
+  padding: 12px 20px 18px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.props {
+  display: flex;
+  flex-direction: column;
+}
+
+.prop {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 16px;
+  padding: 12px 0;
+
+  & + & {
+    border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: $phone) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+}
+
+// A row whose value grows down: the name stays by its first line.
+.propTop {
+  align-items: start;
+
+  > .propLabel {
+    padding-top: 12px;
+
+    @media (max-width: $phone) {
+      padding-top: 0;
+    }
+  }
+}
+
+.propLabel {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.propValue {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.propError {
+  grid-column: 2;
+
+  @media (max-width: $phone) {
+    grid-column: 1;
+  }
+}
+
+// Radios drawn as pills: every option in sight, one click to pick.
+.segments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.segment {
+  position: relative;
+
+  input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--text-2);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+
+    @media (pointer: coarse) {
+      min-height: 44px;
+    }
+  }
+
+  &:hover span {
+    box-shadow: var(--hover-ring);
+    color: var(--text);
+  }
+
+  input:checked + span {
+    background: var(--inverse);
+    color: var(--on-inverse);
+  }
+
+  input:focus-visible + span {
+    box-shadow: 0 0 0 3px var(--focus-ring);
+  }
+}
+
+// The assignee and the date, as wide as their content needs.
+.control {
+  max-width: 320px;
+}
+
+.input {
+  width: 100%;
+  max-width: 320px;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: var(--radius-control);
+  background: var(--fill);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+
+  &:focus-visible {
+    outline: none;
+    @extend %focus;
+  }
+
+  &[aria-invalid="true"] {
+    @extend %invalid;
+  }
+}
+
+// Chips and the text field in one box.
+.tokens {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 6px 6px 8px;
+  border-radius: var(--radius-control);
+  background: var(--fill);
+
+  &:focus-within {
+    @extend %focus;
+  }
+
+  &:has([aria-invalid="true"]) {
+    @extend %invalid;
+  }
+
+  .tokenList {
+    gap: 6px;
+  }
+
+  .tokenList .chip {
+    padding: 4px 10px;
+    font-size: 13px;
+  }
+}
+
+.tokenInput {
+  flex: 1 1 140px;
+  min-width: 0;
+  min-height: 32px;
+  padding: 0 6px;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+
+  &::placeholder {
+    color: var(--muted);
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.tokenAdd {
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    box-shadow: var(--hover-ring);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--focus-ring);
+  }
+}
+
+// The project's other labels, one click to add.
+.offered {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+
+  .tokenList {
+    gap: 6px;
+  }
+
+  .tokenList .chip {
+    padding: 3px 10px;
+    font-size: 13px;
+  }
+}
+
+.offeredTitle {
+  font-size: 13px;
+  color: var(--muted);
+}

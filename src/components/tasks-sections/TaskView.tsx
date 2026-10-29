@@ -13,23 +13,16 @@ import {
   useProjectsTasksRead,
 } from "@/src/api/generated/endpoints/tasks/tasks";
 import { tasksKey } from "@/src/api/tasks";
-import BackLink from "@/src/components/dashboard/BackLink";
-import PageHeader from "@/src/components/dashboard/PageHeader";
 import Section from "@/src/components/dashboard/Section";
 import Missing from "@/src/components/membership/Missing";
-import facts from "@/src/components/projects-sections/ProjectView.module.scss";
+import { Columns } from "@/src/components/portal/Columns";
+import Facts from "@/src/components/portal/Facts";
+import PortalHeader from "@/src/components/portal/PortalHeader";
+import kit from "@/src/components/portal/Kit.module.scss";
 import { roleIn } from "@/src/lib/membership";
 import { displayName } from "@/src/lib/people";
 import { formatDay } from "@/src/lib/resume-format";
-import {
-  boardHref,
-  canDeleteTask,
-  canEditTask,
-  formatDateTime,
-  formatLabels,
-  isOverdue,
-  type ITaskAccess,
-} from "@/src/lib/tasks";
+import { boardHref, canDeleteTask, canEditTask, formatDateTime, isOverdue, type ITaskAccess } from "@/src/lib/tasks";
 import ConfirmButton from "@/src/ui/ConfirmButton";
 import DangerZone from "@/src/ui/DangerZone";
 import Dialog from "@/src/ui/Dialog";
@@ -39,7 +32,7 @@ import { PencilIcon } from "@/src/ui/icons";
 import TaskAttachments, { LINK_TTL_MS } from "./TaskAttachments";
 import TaskComments from "./TaskComments";
 import TaskForm from "./TaskForm";
-import TaskHistory from "./TaskHistory";
+import TaskLabels from "./TaskLabels";
 import scss from "./Tasks.module.scss";
 
 interface ITaskViewProps {
@@ -59,13 +52,15 @@ const TaskView: FC<ITaskViewProps> = ({ projectId, taskId }) => {
   const [editing, setEditing] = useState(false);
 
   const board = boardHref(projectId);
-  const back = <BackLink href={board}>Доска задач</BackLink>;
-  if (task.isPending || me.isPending || project.isPending) return (<>{back}<FormSkeleton rows={6} /></>);
+  const back = { href: board, label: project.data?.name ? `Доска · ${project.data.name}` : "Доска задач" };
+  if (task.isPending || me.isPending || project.isPending) {
+    return (<><PortalHeader area="account" title="Задача" back={back} /><FormSkeleton rows={6} /></>);
+  }
   if (task.isError || me.isError || project.isError) {
     const error = task.error ?? project.error;
     return (
       <>
-        {back}
+        <PortalHeader area="account" title="Задача" back={back} />
         {isNotFound(error) ? (
           <Missing text="Такой задачи нет: возможно, её удалили." backHref={board} backLabel="К доске" />
         ) : isForbidden(error) ? (
@@ -87,7 +82,7 @@ const TaskView: FC<ITaskViewProps> = ({ projectId, taskId }) => {
   const canEdit = canEditTask(data, access);
   const refresh = async () => (await task.refetch()).data;
   const overdue = isOverdue(data.due_date, data.status);
-  const labels = formatLabels(data.labels);
+  const labels = data.labels ?? [];
 
   const handleDelete = async () => {
     try {
@@ -102,85 +97,81 @@ const TaskView: FC<ITaskViewProps> = ({ projectId, taskId }) => {
     router.replace(board);
   };
 
+  const aside = (
+    <Section
+      title="О задаче"
+      description={canEdit ? undefined : "Менять задачу могут автор, исполнитель, тимлид и администратор."}
+    >
+      <Facts
+        facts={[
+          { label: "Статус", value: choiceLabel(choices.data?.task_statuses, data.status) || "Не указан" },
+          { label: "Тип", value: choiceLabel(choices.data?.task_types, data.type) || "Не указан" },
+          { label: "Приоритет", value: choiceLabel(choices.data?.task_priorities, data.priority) || "Не указан" },
+          { label: "Исполнитель", value: data.assignee ? displayName(data.assignee) || "Без имени" : "Не назначен" },
+          { label: "Автор", value: data.author ? displayName(data.author) || "Без имени" : "Удалённый аккаунт" },
+          {
+            label: "Срок",
+            value: data.due_date ? (
+              <span className={overdue ? scss.overdue : undefined}>
+                {formatDay(data.due_date)}
+                {overdue ? ", просрочена" : ""}
+              </span>
+            ) : (
+              "Без срока"
+            ),
+          },
+          ...(labels.length > 0
+            ? [{ label: "Метки", value: <TaskLabels labels={labels} href={(label) => `${board}?${new URLSearchParams({ label })}`} /> }]
+            : []),
+        ]}
+      />
+      {canEdit && (
+        <button type="button" className={`${form.button} ${form.buttonGhost} ${kit.wide}`} onClick={() => setEditing(true)}>
+          <PencilIcon />
+          Изменить задачу
+        </button>
+      )}
+      <Dialog open={editing} title="Изменить задачу" size="md" onClose={() => setEditing(false)}>
+        <TaskForm projectId={projectId} members={members} task={{ ...data, id: taskId }} onDone={() => setEditing(false)} />
+        {canDeleteTask(access) && (
+          <DangerZone text="Задача пропадёт с доски вместе с комментариями и вложениями.">
+            <ConfirmButton label="Удалить задачу" confirmLabel="Да, удалить" onConfirm={handleDelete} />
+          </DangerZone>
+        )}
+      </Dialog>
+    </Section>
+  );
+
   return (
     <>
-      {back}
-      <PageHeader
+      <PortalHeader
+        area="account"
         title={data.title}
-        description={[project.data.name, data.created_at ? `создана ${formatDateTime(data.created_at)}` : ""].filter(Boolean).join(" · ")}
+        back={back}
+        description={data.created_at ? `Создана ${formatDateTime(data.created_at)}` : undefined}
       />
-      <Section
-        title="О задаче"
-        description={canEdit ? undefined : "Менять задачу могут автор, исполнитель, тимлид и администратор."}
-        action={
-          canEdit && (
-            <button type="button" className={`${form.smallButton} ${form.smallText}`} onClick={() => setEditing(true)}>
-              <PencilIcon />
-              Изменить
-            </button>
-          )
-        }
-      >
-        <dl className={facts.facts}>
-          <div>
-            <dt>Статус</dt>
-            <dd>{choiceLabel(choices.data?.task_statuses, data.status) || "—"}</dd>
-          </div>
-          <div>
-            <dt>Тип</dt>
-            <dd>{choiceLabel(choices.data?.task_types, data.type) || "—"}</dd>
-          </div>
-          <div>
-            <dt>Приоритет</dt>
-            <dd>{choiceLabel(choices.data?.task_priorities, data.priority) || "—"}</dd>
-          </div>
-          <div>
-            <dt>Исполнитель</dt>
-            <dd>{data.assignee ? displayName(data.assignee) || "Без имени" : "Не назначен"}</dd>
-          </div>
-          <div>
-            <dt>Автор</dt>
-            <dd>{data.author ? displayName(data.author) || "Без имени" : "Удалённый аккаунт"}</dd>
-          </div>
-          <div>
-            <dt>Срок</dt>
-            <dd className={overdue ? scss.overdue : undefined}>
-              {data.due_date ? `${formatDay(data.due_date)}${overdue ? " — просрочена" : ""}` : "Без срока"}
-            </dd>
-          </div>
-          {labels && (
-            <div>
-              <dt>Метки</dt>
-              <dd>{labels}</dd>
-            </div>
+      <Columns aside={aside}>
+        <Section title="Описание">
+          {data.description ? (
+            <p className={scss.descriptionText}>{data.description}</p>
+          ) : (
+            <p className={kit.plainEmpty}>Описания пока нет.</p>
           )}
-        </dl>
-        {data.description && <p className={facts.description}>{data.description}</p>}
-        <Dialog open={editing} title="Задача" onClose={() => setEditing(false)}>
-          <TaskForm projectId={projectId} members={members} task={{ ...data, id: taskId }} onDone={() => setEditing(false)} />
-          {canDeleteTask(access) && (
-            <DangerZone text="Задача пропадёт с доски вместе с комментариями и вложениями.">
-              <ConfirmButton label="Удалить задачу" confirmLabel="Да, удалить" onConfirm={handleDelete} />
-            </DangerZone>
-          )}
-        </Dialog>
-      </Section>
-      <Section title="Вложения" description="Картинки, PDF, Word, Excel, TXT и ZIP до 5 МБ. Удаляют автор файла, тимлид и администратор.">
-        <TaskAttachments
-          projectId={projectId}
-          taskId={taskId}
-          attachments={data.attachments ?? []}
-          access={access}
-          fetchedAt={task.dataUpdatedAt}
-          onRefresh={refresh}
-        />
-      </Section>
-      <Section title="Комментарии" description="Исполнитель и автор задачи получают уведомление о новом комментарии.">
-        <TaskComments projectId={projectId} taskId={taskId} comments={data.comments ?? []} access={access} onChange={refresh} />
-      </Section>
-      <Section title="История" description="Кто и что поменял в задаче.">
-        <TaskHistory history={data.history ?? []} />
-      </Section>
+        </Section>
+        <Section title="Вложения">
+          <TaskAttachments
+            projectId={projectId}
+            taskId={taskId}
+            attachments={data.attachments ?? []}
+            access={access}
+            fetchedAt={task.dataUpdatedAt}
+            onRefresh={refresh}
+          />
+        </Section>
+        <Section title="Комментарии">
+          <TaskComments projectId={projectId} taskId={taskId} comments={data.comments ?? []} access={access} onChange={refresh} />
+        </Section>
+      </Columns>
     </>
   );
 };

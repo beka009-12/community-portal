@@ -12,6 +12,7 @@ import { mediaUrl } from "@/src/lib/media";
 import { displayName, initials } from "@/src/lib/people";
 import { avatarError } from "@/src/lib/validation/account";
 import { IMAGE_ACCEPT } from "@/src/lib/validation/form";
+import { HeroRings } from "@/src/components/portal/Hero";
 import { LoadError } from "@/src/ui/form/LoadState";
 import { PencilIcon } from "@/src/ui/icons";
 import scss from "./ProfileHero.module.scss";
@@ -36,6 +37,15 @@ function visibilityOf(me: Me): { live: boolean; text: string } {
   return { live: false, text: "Не виден на витрине: заполните имя, «о себе» или навыки" };
 }
 
+const SKILLS_SHOWN = 8;
+
+// "React, TypeScript, …" as the showcase lists them.
+const skillsOf = (skills: string | undefined): string[] =>
+  (skills ?? "")
+    .split(",")
+    .map((skill) => skill.trim())
+    .filter(Boolean);
+
 interface ICardProps {
   me: Me;
 }
@@ -49,6 +59,8 @@ const Card: FC<ICardProps> = ({ me }) => {
   const src = mediaUrl(me.avatar);
   const { live, text } = visibilityOf(me);
   const gaps = me.role === "Admin" ? [] : gapsOf(me);
+  const skills = skillsOf(me.skills);
+  const moreSkills = skills.length - SKILLS_SHOWN;
   const pickAvatar = () => inputRef.current?.click();
 
   // Uploads right after the pick: there's nothing else to fill in.
@@ -70,6 +82,7 @@ const Card: FC<ICardProps> = ({ me }) => {
 
   return (
     <section className={scss.ProfileHero} aria-label="Ваша карточка на витрине">
+      <HeroRings />
       <button
         type="button"
         className={scss.avatar}
@@ -89,6 +102,16 @@ const Card: FC<ICardProps> = ({ me }) => {
       <div className={scss.identity}>
         <h1 className={scss.name}>{displayName(me)}</h1>
         <p className={scss.position}>{choiceLabel(choices.data?.positions, me.position) || "Направление не выбрано"}</p>
+        {skills.length > 0 && (
+          <ul className={scss.skills} aria-label="Навыки">
+            {skills.slice(0, SKILLS_SHOWN).map((skill) => (
+              <li key={skill} className={scss.skill}>
+                {skill}
+              </li>
+            ))}
+            {moreSkills > 0 && <li className={scss.skill}>ещё {moreSkills}</li>}
+          </ul>
+        )}
         <p className={scss.status} data-live={live}>
           <span className={scss.dot} aria-hidden="true" />
           {text}
@@ -122,6 +145,7 @@ const ProfileHero: FC = () => {
   if (me.isPending) {
     return (
       <section className={scss.ProfileHero} aria-busy="true" aria-label="Загрузка">
+        <HeroRings />
         <span className={`${scss.avatar} ${scss.placeholder}`} />
         <div className={scss.identity}>
           <span className={scss.line} />

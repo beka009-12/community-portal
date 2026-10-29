@@ -50,7 +50,7 @@ const TeamForm: FC<ITeamFormProps> = ({ team, onDone, done, onEdit }) => {
         label="Логотип"
         htmlFor={id("image")}
         error={errors.image}
-        hint={image ? "JPG, PNG или WebP, до 5 МБ. Пусто — оставить прежний." : "JPG, PNG или WebP, до 5 МБ"}
+        hint={image ? "JPG, PNG или WebP, до 5 МБ. Без нового файла останется прежний." : "JPG, PNG или WebP, до 5 МБ"}
         full
       >
         <div className={items.fileField}>

@@ -1,7 +1,7 @@
 "use client";
 
 import { type FC, useRef, useState } from "react";
-import { choiceLabel, useChoices } from "@/src/api/choices";
+import { enumOptions, useChoices } from "@/src/api/choices";
 import { getUsersListQueryKey, useUsersCreate } from "@/src/api/generated/endpoints/users/users";
 import { UserCreateRole } from "@/src/api/generated/models";
 import { generatePassword } from "@/src/lib/password";
@@ -10,6 +10,7 @@ import Field from "@/src/ui/form/Field";
 import FormActions from "@/src/ui/form/FormActions";
 import { useDialogForm } from "@/src/ui/form/use-dialog-form";
 import form from "@/src/ui/form/form.module.scss";
+import Select from "@/src/ui/Select";
 import scss from "../Admin.module.scss";
 
 export interface ICreatedUser {
@@ -68,15 +69,11 @@ const UserCreateForm: FC<IUserCreateFormProps> = ({ onCreated }) => {
         </div>
       </Field>
       <Field label="Роль" htmlFor={id("role")} required error={errors.role}>
-        <span className={form.select}>
-          <select {...control("role")} defaultValue={UserCreateRole.Member}>
-            {Object.values(UserCreateRole).map((value) => (
-              <option key={value} value={value}>
-                {choiceLabel(choices.data?.roles, value)}
-              </option>
-            ))}
-          </select>
-        </span>
+        <Select
+          {...control("role")}
+          defaultValue={UserCreateRole.Member}
+          options={enumOptions(UserCreateRole, choices.data?.roles)}
+        />
       </Field>
       <FormActions submitLabel="Выдать логин" pending={pending} error={message} />
     </form>

@@ -218,7 +218,7 @@ $split: 960px;
   font-weight: 500;
 
   &:hover {
-    background: var(--accent-soft);
+    box-shadow: var(--hover-ring);
   }
 }
 

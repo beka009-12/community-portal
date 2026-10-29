@@ -1,7 +1,7 @@
 "use client";
 
 import type { FC } from "react";
-import { choiceLabel, useChoices } from "@/src/api/choices";
+import { enumOptions, useChoices } from "@/src/api/choices";
 import { useMeWorkCreate, useMeWorkPartialUpdate } from "@/src/api/generated/endpoints/me/me";
 import { type WorkExperience, WorkExperienceWorkingFormat } from "@/src/api/generated/models";
 import { WORK_FIELDS, parseWork, type WorkValues } from "@/src/lib/validation/resume";
@@ -9,6 +9,7 @@ import Field from "@/src/ui/form/Field";
 import FormActions from "@/src/ui/form/FormActions";
 import { useDialogForm } from "@/src/ui/form/use-dialog-form";
 import scss from "@/src/ui/form/form.module.scss";
+import Select from "@/src/ui/Select";
 
 interface IWorkFormProps {
   row: WorkExperience | null;
@@ -37,22 +38,16 @@ const WorkForm: FC<IWorkFormProps> = ({ row, onDone }) => {
       <Field label="Начало" htmlFor={id("start_date")} required error={errors.start_date}>
         <input {...control("start_date")} type="date" defaultValue={row?.start_date} />
       </Field>
-      <Field label="Окончание" htmlFor={id("end_date")} error={errors.end_date} hint="Пусто — работаю здесь сейчас">
+      <Field label="Окончание" htmlFor={id("end_date")} error={errors.end_date} hint="Оставьте пустым, если работаете здесь сейчас">
         <input {...control("end_date")} type="date" defaultValue={row?.end_date ?? ""} />
       </Field>
       <Field label="Формат работы" htmlFor={id("working_format")} required error={errors.working_format} full>
-        <span className={scss.select}>
-          <select {...control("working_format")} defaultValue={row?.working_format ?? ""}>
-            <option value="" disabled>
-              Выберите формат
-            </option>
-            {Object.values(WorkExperienceWorkingFormat).map((value) => (
-              <option key={value} value={value}>
-                {choiceLabel(choices.data?.working_formats, value)}
-              </option>
-            ))}
-          </select>
-        </span>
+        <Select
+          {...control("working_format")}
+          defaultValue={row?.working_format ?? ""}
+          placeholder="Выберите формат"
+          options={enumOptions(WorkExperienceWorkingFormat, choices.data?.working_formats)}
+        />
       </Field>
       <Field label="Чем занимались и чего добились" htmlFor={id("achievements")} error={errors.achievements} full>
         <textarea {...control("achievements")} rows={5} defaultValue={row?.achievements} />

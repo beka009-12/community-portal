@@ -1,0 +1,284 @@
+@use "../../styles/portal" as *;
+
+$wide: 1180px;
+
+// Wide: the page's left column, kept in view while the sections scroll.
+// Tablet: a small sheet beside its title and buttons. Phone: one under
+// the other.
+.ResumeFile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "title"
+    "meta"
+    "stack"
+    "toolbar"
+    "error";
+  align-content: start;
+  margin-bottom: 24px;
+
+  > [role="alert"] {
+    grid-area: error;
+    margin-top: 8px;
+  }
+
+  @media (min-width: $phone + 1) and (max-width: $wide - 1px) {
+    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto 1fr;
+    grid-template-areas:
+      "stack title"
+      "stack meta"
+      "stack toolbar"
+      "stack error"
+      "stack .";
+    column-gap: 24px;
+  }
+
+  @media (min-width: $wide) {
+    position: sticky;
+    top: 24px;
+  }
+}
+
+.title {
+  grid-area: title;
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.meta {
+  grid-area: meta;
+  margin: 4px 0 16px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+// The pages behind the first: one edge for two pages, two for three or more.
+.stack {
+  --paper-behind: #f4f6f9;
+  grid-area: stack;
+  position: relative;
+  isolation: isolate;
+  align-self: start;
+  margin: 0 12px 16px 0;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: none;
+    border-radius: 8px;
+    background: var(--paper-behind);
+    box-shadow: 0 0 0 1px var(--image-edge);
+  }
+
+  &::before {
+    translate: 6px 6px;
+  }
+
+  &::after {
+    translate: 12px 12px;
+  }
+
+  &[data-pages="2"]::before,
+  &[data-pages="3"]::before,
+  &[data-pages="3"]::after {
+    display: block;
+  }
+}
+
+// A PDF page is white in both themes, so is the paper around it.
+.sheet {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  padding: 0;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px var(--image-edge);
+  font-family: var(--font-body);
+  cursor: zoom-in;
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 0 0 2px var(--accent-mark);
+  }
+}
+
+.page {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1.4142;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+
+  &[data-drawn] {
+    opacity: 1;
+  }
+}
+
+// On paper, so dark in both themes too. It covers a strip of the page, so
+// with a mouse it shows up only while the sheet is pointed at.
+.open {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-button-small);
+  background: rgb(15 23 32 / 0.88);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  translate: -50% 0;
+
+  @media (hover: hover) {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+
+    .sheet:hover &,
+    .sheet:focus-visible & {
+      opacity: 1;
+    }
+  }
+}
+
+// Not a document: a theme card. Loading keeps the page's shape, so the PDF
+// lands without a jump; the notes stay short and keep the buttons in view.
+.blank,
+.loading {
+  background: var(--surface);
+  box-shadow: none;
+  cursor: default;
+
+  &:hover {
+    box-shadow: none;
+  }
+}
+
+// A white card: buttons in it go grey.
+.blank {
+  --fill: var(--surface-2);
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+  padding: 32px 24px;
+}
+
+.loading {
+  aspect-ratio: 1 / 1.4142;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.note {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  max-width: 30ch;
+  text-align: center;
+
+  button {
+    margin-top: 14px;
+  }
+}
+
+.noteIcon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 8px;
+  border-radius: var(--radius-item);
+  background: var(--accent-soft);
+  color: var(--on-tint);
+}
+
+.noteTitle {
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.noteText {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+// A file held over the sheet.
+.stack[data-dragging] .sheet {
+  box-shadow: 0 0 0 2px var(--accent-mark);
+}
+
+.dropHint {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--on-tint);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  pointer-events: none;
+}
+
+.toolbar {
+  grid-area: toolbar;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Full view, in the dialog */
+
+.viewer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  border-radius: var(--radius-item);
+  background: var(--surface-2);
+
+  @media (max-width: $phone) {
+    gap: 8px;
+    padding: 8px;
+  }
+}
+
+.viewerPage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1.4142;
+  border-radius: 4px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px var(--image-edge);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+
+  &[data-drawn] {
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}

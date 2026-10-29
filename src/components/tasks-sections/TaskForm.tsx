@@ -1,7 +1,7 @@
 "use client";
 
-import { type FC, useRef } from "react";
-import { choiceLabel, useChoices } from "@/src/api/choices";
+import { type FC, type ReactNode, useRef } from "react";
+import { type Choice, enumOptions, useChoices } from "@/src/api/choices";
 import {
   getMeTasksListQueryKey,
   getProjectsTasksLabelsListQueryKey,
@@ -16,13 +16,15 @@ import {
   TaskDetailType,
 } from "@/src/api/generated/models";
 import { endOfColumn, patchTask, type TaskPatch, tasksKey, useTaskLabels } from "@/src/api/tasks";
+import kit from "@/src/components/portal/Kit.module.scss";
 import { displayName } from "@/src/lib/people";
 import { parseTask, TASK_FIELDS, type TaskValues } from "@/src/lib/validation/task";
-import Field from "@/src/ui/form/Field";
 import FormActions from "@/src/ui/form/FormActions";
 import { useDialogForm } from "@/src/ui/form/use-dialog-form";
-import scss from "@/src/ui/form/form.module.scss";
+import form from "@/src/ui/form/form.module.scss";
+import Select from "@/src/ui/Select";
 import LabelsField from "./LabelsField";
+import scss from "./TaskForm.module.scss";
 
 interface ITaskFormProps {
   projectId: number;
@@ -31,6 +33,13 @@ interface ITaskFormProps {
   // No task: a new one.
   task?: TaskDetail & { id: number };
   onDone: (id: number | undefined) => void;
+}
+
+interface IControl {
+  id: string;
+  name: string;
+  "aria-invalid": boolean;
+  "aria-describedby"?: string;
 }
 
 const sameLabels = (a: readonly string[], b: readonly string[]): boolean =>
@@ -50,12 +59,74 @@ const changesOf = (task: TaskDetail, values: TaskValues): TaskPatch => {
   return patch;
 };
 
+interface IErrorProps {
+  control: IControl;
+  error?: string;
+  className?: string;
+}
+
+const FieldError: FC<IErrorProps> = ({ control, error, className = "" }) =>
+  error ? (
+    <p id={`${control.id}-error`} className={`${form.error} ${className}`}>
+      {error}
+    </p>
+  ) : null;
+
+interface IPropProps {
+  label: string;
+  control: IControl;
+  error?: string;
+  // A radio group has no one control to point a <label> at.
+  group?: boolean;
+  top?: boolean;
+  children: ReactNode;
+}
+
+// A row of «О задаче»: the name on the left, the value on the right.
+const Prop: FC<IPropProps> = ({ label, control, error, group = false, top = false, children }) => (
+  <div className={`${scss.prop} ${top ? scss.propTop : ""}`}>
+    {group ? (
+      <span id={`${control.id}-label`} className={scss.propLabel}>
+        {label}
+      </span>
+    ) : (
+      <label htmlFor={control.id} className={scss.propLabel}>
+        {label}
+      </label>
+    )}
+    {children}
+    <FieldError control={control} error={error} className={scss.propError} />
+  </div>
+);
+
+interface ISegmentsProps {
+  control: IControl;
+  options: readonly Choice[];
+  defaultValue: string;
+}
+
+const Segments: FC<ISegmentsProps> = ({ control, options, defaultValue }) => (
+  <div
+    role="radiogroup"
+    aria-labelledby={`${control.id}-label`}
+    aria-describedby={control["aria-describedby"]}
+    className={scss.segments}
+  >
+    {options.map((option) => (
+      <label key={option.value} className={scss.segment}>
+        <input type="radio" name={control.name} value={option.value} defaultChecked={option.value === defaultValue} />
+        <span>{option.label}</span>
+      </label>
+    ))}
+  </div>
+);
+
 const TaskForm: FC<ITaskFormProps> = ({ projectId, members, task, onDone }) => {
   const choices = useChoices();
   const labels = useTaskLabels(projectId);
   const savedId = useRef<number | undefined>(undefined);
 
-  const { ref, handleSubmit, pending, errors, message, id, control } = useDialogForm({
+  const { ref, handleSubmit, pending, errors, message, control } = useDialogForm({
     fields: TASK_FIELDS,
     parse: parseTask,
     save: async (values: TaskValues) => {
@@ -79,73 +150,79 @@ const TaskForm: FC<ITaskFormProps> = ({ projectId, members, task, onDone }) => {
     ],
   });
 
+  const title = control("title");
+  const description = control("description");
+
   return (
-    <form ref={ref} className={scss.grid} onSubmit={handleSubmit} noValidate>
-      <Field label="Название" htmlFor={id("title")} required error={errors.title} full>
-        <input {...control("title")} defaultValue={task?.title} autoFocus={!task} />
-      </Field>
-      <Field label="Тип" htmlFor={id("type")} required error={errors.type}>
-        <span className={scss.select}>
-          <select {...control("type")} defaultValue={task?.type ?? TaskDetailType.Task}>
-            {Object.values(TaskDetailType).map((value) => (
-              <option key={value} value={value}>
-                {choiceLabel(choices.data?.task_types, value)}
-              </option>
-            ))}
-          </select>
-        </span>
-      </Field>
-      <Field label="Приоритет" htmlFor={id("priority")} required error={errors.priority}>
-        <span className={scss.select}>
-          <select {...control("priority")} defaultValue={task?.priority ?? TaskDetailPriority.Medium}>
-            {Object.values(TaskDetailPriority).map((value) => (
-              <option key={value} value={value}>
-                {choiceLabel(choices.data?.task_priorities, value)}
-              </option>
-            ))}
-          </select>
-        </span>
-      </Field>
-      <Field label="Статус" htmlFor={id("status")} required error={errors.status}>
-        <span className={scss.select}>
-          <select {...control("status")} defaultValue={task?.status ?? TaskDetailStatus.To_do}>
-            {Object.values(TaskDetailStatus).map((value) => (
-              <option key={value} value={value}>
-                {choiceLabel(choices.data?.task_statuses, value)}
-              </option>
-            ))}
-          </select>
-        </span>
-      </Field>
-      <Field label="Исполнитель" htmlFor={id("assignee_id")} error={errors.assignee_id}>
-        <span className={scss.select}>
-          <select {...control("assignee_id")} defaultValue={task?.assignee?.id ?? ""}>
-            <option value="">Не назначен</option>
-            {members.map(({ user }) =>
-              user?.id === undefined ? null : (
-                <option key={user.id} value={user.id}>
-                  {displayName(user) || "Без имени"}
-                </option>
+    <form ref={ref} className={scss.form} onSubmit={handleSubmit} noValidate>
+      <div className={scss.what}>
+        <div className={scss.sheet}>
+          <label htmlFor={title.id} className={kit.srOnly}>
+            Название
+          </label>
+          <input
+            {...title}
+            className={scss.title}
+            defaultValue={task?.title}
+            placeholder="Название задачи"
+            autoFocus={!task}
+          />
+          <label htmlFor={description.id} className={kit.srOnly}>
+            Описание
+          </label>
+          <textarea
+            {...description}
+            className={scss.body}
+            rows={5}
+            defaultValue={task?.description}
+            placeholder="Что сделать и как понять, что готово"
+          />
+        </div>
+        <FieldError control={title} error={errors.title} />
+        <FieldError control={description} error={errors.description} />
+      </div>
+      <div className={scss.props}>
+        <Prop label="Статус" control={control("status")} error={errors.status} group>
+          <Segments
+            control={control("status")}
+            options={enumOptions(TaskDetailStatus, choices.data?.task_statuses)}
+            defaultValue={task?.status ?? TaskDetailStatus.To_do}
+          />
+        </Prop>
+        <Prop label="Тип" control={control("type")} error={errors.type} group>
+          <Segments
+            control={control("type")}
+            options={enumOptions(TaskDetailType, choices.data?.task_types)}
+            defaultValue={task?.type ?? TaskDetailType.Task}
+          />
+        </Prop>
+        <Prop label="Приоритет" control={control("priority")} error={errors.priority} group>
+          <Segments
+            control={control("priority")}
+            options={enumOptions(TaskDetailPriority, choices.data?.task_priorities)}
+            defaultValue={task?.priority ?? TaskDetailPriority.Medium}
+          />
+        </Prop>
+        <Prop label="Исполнитель" control={control("assignee_id")} error={errors.assignee_id}>
+          <Select
+            {...control("assignee_id")}
+            className={scss.control}
+            defaultValue={String(task?.assignee?.id ?? "")}
+            options={[
+              { value: "", label: "Не назначен" },
+              ...members.flatMap(({ user }) =>
+                user?.id === undefined ? [] : [{ value: String(user.id), label: displayName(user) || "Без имени" }],
               ),
-            )}
-          </select>
-        </span>
-      </Field>
-      <Field label="Срок" htmlFor={id("due_date")} error={errors.due_date}>
-        <input {...control("due_date")} type="date" defaultValue={task?.due_date ?? ""} />
-      </Field>
-      <Field
-        label="Метки"
-        htmlFor={id("labels")}
-        error={errors.labels}
-        hint="Enter или запятая — добавить метку. До 10 меток."
-        full
-      >
-        <LabelsField control={control("labels")} defaultValue={task?.labels ?? []} suggestions={labels.data ?? []} />
-      </Field>
-      <Field label="Описание" htmlFor={id("description")} error={errors.description} full>
-        <textarea {...control("description")} rows={6} defaultValue={task?.description} />
-      </Field>
+            ]}
+          />
+        </Prop>
+        <Prop label="Срок" control={control("due_date")} error={errors.due_date}>
+          <input {...control("due_date")} type="date" className={scss.input} defaultValue={task?.due_date ?? ""} />
+        </Prop>
+        <Prop label="Метки" control={control("labels")} error={errors.labels} top>
+          <LabelsField control={control("labels")} defaultValue={task?.labels ?? []} suggestions={labels.data ?? []} />
+        </Prop>
+      </div>
       <FormActions submitLabel={task ? "Сохранить" : "Создать задачу"} pending={pending} error={message} />
     </form>
   );

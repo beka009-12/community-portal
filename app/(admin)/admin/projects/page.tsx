@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import PortalHeader from "@/src/components/portal/PortalHeader";
 import ProjectCreate from "@/src/components/admin/projects/ProjectCreate";
 import ProjectsAdmin from "@/src/components/admin/projects/ProjectsAdmin";
-import PageHeader from "@/src/components/dashboard/PageHeader";
-import { FormSkeleton } from "@/src/ui/form/LoadState";
+import { ProjectsSkeleton } from "@/src/components/membership/MineSkeleton";
 
 export const metadata: Metadata = {
   title: "Проекты — Motion Community",
@@ -14,12 +14,8 @@ export const metadata: Metadata = {
 const page = () => {
   return (
     <>
-      <PageHeader
-        title="Проекты"
-        description="Проекты сообщества: статусы, категории, команды и участники."
-        action={<ProjectCreate />}
-      />
-      <Suspense fallback={<FormSkeleton rows={6} />}>
+      <PortalHeader area="admin" title="Проекты" action={<ProjectCreate />} />
+      <Suspense fallback={<ProjectsSkeleton />}>
         <ProjectsAdmin />
       </Suspense>
     </>

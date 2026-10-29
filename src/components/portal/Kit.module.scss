@@ -1,0 +1,1328 @@
+@use "../../styles/portal" as *;
+
+// The admin's building blocks (admin mockup, 2026-10-27): round white cards
+// on the grey page, a light blue banner, pills. Blocks carry their own
+// bottom margin, like Section, so they stack in any column.
+
+$wide: 1180px;
+
+/* Header */
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 20px;
+  padding: 4px 4px 0;
+}
+
+.headerText {
+  display: flex;
+  flex: 1 1 320px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.crumbChip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  font-size: 12px;
+  color: var(--on-accent);
+}
+
+a.crumb:hover {
+  color: var(--text);
+}
+
+.title {
+  @extend %display;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.description {
+  max-width: 62ch;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+
+  @media (max-width: $phone) {
+    flex: 1 1 100%;
+    flex-wrap: wrap-reverse;
+
+    > * {
+      flex: 1;
+    }
+  }
+}
+
+.notice {
+  margin-bottom: 16px;
+}
+
+/* Layout: the page and a right column, two cards side by side */
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 20px;
+  align-items: start;
+
+  @media (min-width: $wide) {
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+// Side by side, both cards as tall as the taller one.
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 0 16px;
+}
+
+/* Banner */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 24px;
+  margin-bottom: 16px;
+  padding: 28px 32px;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--accent);
+  color: var(--on-accent);
+
+  @media (max-width: $phone) {
+    padding: 22px 20px;
+    border-radius: 24px;
+  }
+
+  // --accent-text would vanish on the fill.
+  :focus-visible {
+    outline-color: var(--on-accent);
+  }
+}
+
+// A step off the fill, like a pressed button: decoration only.
+.heroRings {
+  position: absolute;
+  top: -60px;
+  right: -40px;
+  color: var(--accent-hover);
+  pointer-events: none;
+}
+
+.heroText {
+  position: relative;
+  display: flex;
+  flex: 1 1 320px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  max-width: 680px;
+}
+
+.heroTitle {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.heroBody {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--on-accent-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.heroAction {
+  position: relative;
+  margin-left: auto;
+
+  // An accent button would melt into the banner: it turns into the card.
+  > :is(a, button) {
+    background: var(--surface);
+    color: var(--text);
+
+    &:hover:not(:disabled) {
+      background: var(--surface-2);
+    }
+  }
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.heroBone {
+  display: block;
+  height: 14px;
+  border-radius: 7px;
+  background: color-mix(in oklch, var(--on-accent) 22%, transparent);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: breathe 1.4s ease-in-out infinite;
+  }
+}
+
+.heroBoneTitle {
+  height: 28px;
+  border-radius: 10px;
+}
+
+/* Identity: a project, team or person on top of their page */
+
+// The picture inset like a cover card's, so its corners stay concentric
+// with the card's.
+$identity-inset: 10px;
+
+.identity {
+  @extend %card;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 16px;
+  padding: $identity-inset;
+
+  @media (max-width: $phone) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+}
+
+// A logo or an avatar is a tile: the text centres on it, and on a phone
+// it stays beside the text.
+.identityTile {
+  align-items: center;
+
+  @media (max-width: $phone) {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+}
+
+.identityMedia {
+  display: grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  background: var(--accent-tint);
+  color: var(--on-tint);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.identityCover {
+  width: min(44%, 420px);
+  aspect-ratio: 16 / 10;
+  border-radius: calc(var(--radius-card) - #{$identity-inset});
+  font-size: 56px;
+
+  &:has(img) {
+    outline: 1px solid var(--image-edge);
+    outline-offset: -1px;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: $phone) {
+    width: 100%;
+  }
+}
+
+// A logo keeps its own shape: whole, rounded, on the card's grey.
+.identityLogo {
+  width: 112px;
+  height: 112px;
+  border-radius: calc(var(--radius-card) - #{$identity-inset});
+  font-size: 40px;
+
+  &:has(img) {
+    padding: 14px;
+    background: var(--fill);
+  }
+
+  img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 8px;
+  }
+
+  @media (max-width: $phone) {
+    width: 76px;
+    height: 76px;
+    font-size: 28px;
+
+    &:has(img) {
+      padding: 10px;
+    }
+  }
+}
+
+.identityAvatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  font-size: 30px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: $phone) {
+    width: 72px;
+    height: 72px;
+    font-size: 24px;
+  }
+}
+
+.identityText {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding: 18px 18px 18px 0;
+
+  @media (max-width: $phone) {
+    padding: 10px 10px 12px;
+
+    .identityTile > & {
+      padding: 0 10px 0 0;
+    }
+  }
+}
+
+.identityTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.identityTitle {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.identityBody {
+  max-width: 60ch;
+  font-size: 17px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.identityEmpty {
+  color: var(--muted);
+}
+
+/* Tags: a pill of text on a card, a banner or a cover */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.tagSoft {
+  background: var(--accent-soft);
+  color: var(--on-tint);
+}
+
+.tagAccent {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.tagQuiet {
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+
+.tagDanger {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+/* Numbers */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.stat {
+  @extend %card;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 24px;
+}
+
+.statHot {
+  background: var(--accent-soft);
+
+  .statLink {
+  color: var(--text);
+
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: var(--hover-ring);
+    }
+  }
+}
+
+.statLabel {
+    color: var(--on-tint);
+  }
+}
+
+.statLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.number {
+  @extend %display;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.numberBig {
+  font-size: 48px;
+}
+
+.statCaption {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Toolbar: filter pills, search, a select */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.pills {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.toolbarStacked > .pills {
+  flex-basis: 100%;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-2);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    box-shadow: var(--hover-ring);
+    color: var(--text);
+  }
+
+  &[aria-pressed="true"] {
+    background: var(--inverse);
+    color: var(--on-inverse);
+  }
+
+  @media (pointer: coarse) {
+    min-height: 44px;
+  }
+
+  // An icon is lighter than a letter: a little less room on its side.
+  &:has(> svg:first-child) {
+    padding-left: 14px;
+  }
+}
+
+.pillCount {
+  font-weight: 500;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+
+  [aria-pressed="true"] > & {
+    color: var(--on-inverse-2);
+  }
+}
+
+.search {
+  position: relative;
+  flex: 0 1 280px;
+
+  @media (max-width: $phone) {
+    flex: 1 1 100%;
+  }
+
+  svg {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    color: var(--muted);
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+
+  input {
+    width: 100%;
+    min-height: 40px;
+    padding: 0 16px 0 40px;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 14px;
+
+    &::placeholder {
+      color: var(--muted);
+    }
+
+    @media (pointer: coarse) {
+      min-height: 44px;
+    }
+  }
+}
+
+.selectPill {
+  flex: 0 1 220px;
+}
+
+/* Rows: people and requests */
+
+.rows {
+  @extend %card;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+  padding: 8px;
+
+  ul {
+    list-style: none;
+  }
+
+  li + li {
+    border-top: 1px solid var(--line);
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 68px;
+  padding: 10px 14px;
+  border-radius: var(--radius-item);
+  color: var(--text);
+
+  &:hover {
+    background: var(--surface-2);
+  }
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--on-tint);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.avatarSquare {
+  border-radius: 14px;
+}
+
+.rowText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+
+  b,
+  small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  b {
+    font-size: 15px;
+    font-weight: 650;
+  }
+
+  small {
+    font-size: 13px;
+    color: var(--muted);
+  }
+}
+
+.rowMeta {
+  flex: 0 0 130px;
+  font-size: 13px;
+  color: var(--text-2);
+
+  @media (max-width: $phone) {
+    display: none;
+  }
+}
+
+// Always there, so the role column lines up whether a row has a tag or not.
+.rowTag {
+  display: flex;
+  flex: 0 0 136px;
+  justify-content: flex-end;
+
+  @media (max-width: $phone) {
+    flex-basis: auto;
+  }
+}
+
+.chevron {
+  display: inline-flex;
+  flex: none;
+  color: var(--muted);
+}
+
+.rowsFooter {
+  padding: 12px 14px 6px;
+
+  // The pager renders nothing on a single page.
+  &:empty {
+    display: none;
+  }
+}
+
+/* Covers: projects and teams */
+
+.covers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+  list-style: none;
+}
+
+// Inside a card the card's own padding ends it.
+.covers:last-child {
+  margin-bottom: 0;
+}
+
+.cover {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  padding: 10px;
+  border-radius: var(--radius-card);
+  background: var(--fill);
+  color: var(--text);
+
+  &:hover {
+    box-shadow: var(--hover-ring);
+  }
+}
+
+.coverImage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--fill-alt);
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 600;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.coverLogo img {
+  padding: 18%;
+  object-fit: contain;
+}
+
+.coverTag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+
+.coverBody {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 8px 8px;
+
+  b {
+    font-size: 15px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+
+  small {
+    font-size: 13px;
+    color: var(--muted);
+  }
+}
+
+/* Facts: label and value rows in a card */
+
+.facts {
+  display: flex;
+  flex-direction: column;
+
+  > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+  }
+
+  > div + div {
+    border-top: 1px solid var(--line);
+  }
+
+  > div:first-child {
+    padding-top: 0;
+  }
+
+  dt {
+    flex: none;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  dd {
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  a {
+    color: var(--accent-text);
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+/* Links and quiet buttons inside cards */
+
+.cardLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-text);
+
+  &:hover {
+    color: var(--text);
+  }
+}
+
+.iconLink {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: -8px -8px -8px 0;
+  border-radius: 50%;
+  color: var(--text);
+
+  &:hover {
+    background: var(--fill);
+  }
+}
+
+.wide {
+  width: 100%;
+}
+
+/* Bars: a split of one number, the task columns of a project */
+
+.bar {
+  display: flex;
+  gap: 3px;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--fill);
+
+  span {
+    display: block;
+    min-width: 6px;
+    height: 100%;
+    border-radius: 999px;
+  }
+}
+
+.legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 12px;
+  list-style: none;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  small {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  b {
+    @extend %display;
+    font-size: 18px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.toneQuiet {
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.toneTint {
+  background: var(--accent-tint);
+}
+
+.toneAccent {
+  background: var(--accent);
+}
+
+.toneInk {
+  background: var(--inverse);
+}
+
+.lead {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+
+  small {
+    font-size: 13px;
+    color: var(--muted);
+  }
+}
+
+/* Attention: rows with a count */
+
+.attention {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+}
+
+.attentionRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 14px;
+  border-radius: var(--radius-item);
+  background: var(--fill);
+  color: var(--text);
+
+  &:hover {
+    box-shadow: var(--hover-ring);
+  }
+
+  b {
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  small {
+    font-size: 12px;
+    color: var(--muted);
+  }
+}
+
+.count {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--fill-alt);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.countHot {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Week calendar */
+
+.card {
+  @extend %card;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding: 22px 20px;
+}
+
+.calendarTitle {
+  padding: 0 4px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  list-style: none;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-radius: 20px;
+}
+
+.dayLabel {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.dayNumber {
+  min-height: 1.5em;
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.today {
+  background: var(--inverse);
+
+  .dayLabel {
+    color: var(--on-inverse-2);
+  }
+
+  .dayNumber {
+    color: var(--on-inverse);
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.dayMark {
+  width: 6px;
+  height: 6px;
+  margin-top: -4px;
+  border-radius: 3px;
+}
+
+.dayMarked {
+  background: var(--accent-mark);
+}
+
+.calendarNote {
+  padding: 0 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Late: a due date that has passed */
+
+.late {
+  font-weight: 600;
+  color: var(--danger);
+}
+
+/* A team or company named with its logo */
+
+.named {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+
+  b {
+    display: block;
+    font-size: 15px;
+    font-weight: 650;
+  }
+
+  small {
+    font-size: 12px;
+    color: var(--muted);
+  }
+}
+
+/* Teams: a member's teams by logo and name */
+
+.teams {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+}
+
+.team {
+  padding: 10px 12px;
+  border-radius: var(--radius-item);
+  background: var(--fill);
+  color: var(--text);
+  overflow-wrap: anywhere;
+
+  &:hover {
+    box-shadow: var(--hover-ring);
+  }
+}
+
+/* Notes: notifications in a card */
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+}
+
+// A card per notification on the home page: the avatar with its type
+// badge, the name, the project and when; an unread one has a dot at the end
+// of the name. --note-bg also rings the badge (NotificationSummary).
+.note {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-item);
+  --note-bg: var(--fill);
+  background: var(--note-bg);
+  color: var(--text);
+
+  &:hover {
+    box-shadow: var(--hover-ring);
+  }
+}
+
+.noteUnread {
+  --note-bg: var(--accent-soft);
+}
+
+.noteHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.noteDot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+  border-radius: 4px;
+  background: var(--accent-mark);
+}
+
+.noteText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+
+  b {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  // The project on the left, when on the right.
+  small {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  time {
+    flex: none;
+    margin-left: auto;
+  }
+}
+
+.noteProject {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Empty: nothing in a card yet */
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px 20px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 20px;
+  text-align: center;
+
+  b {
+    font-size: 15px;
+  }
+
+  p {
+    max-width: 260px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+}
+
+.plainEmpty {
+  padding: 24px 12px;
+  font-size: 14px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Pager */
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.pagerBare {
+  margin-bottom: 16px;
+  padding: 0 4px;
+}
+
+.pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+}
+
+.page {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--text-2);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    box-shadow: var(--hover-ring);
+    color: var(--text);
+  }
+
+  &[aria-current="page"] {
+    background: var(--inverse);
+    color: var(--on-inverse);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+}
+
+/* Faces: the first few people of a team or project, overlapping */
+
+.faces {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  isolation: isolate;
+}
+
+// The ring in the card's colour cuts each face from the one under it.
+.face {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--accent-tint);
+  box-shadow: 0 0 0 2px var(--surface);
+  color: var(--on-tint);
+  font-size: 11px;
+  font-weight: 700;
+
+  & + & {
+    margin-left: -7px;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.facePending {
+  background: var(--fill);
+}
+
+.faceMore {
+  background: var(--fill);
+  color: var(--text-2);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}

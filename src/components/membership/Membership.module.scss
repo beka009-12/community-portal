@@ -30,7 +30,7 @@
   transition: background-color 0.2s ease;
 
   &:hover:not(:disabled) {
-    background: var(--accent-soft);
+    box-shadow: var(--hover-ring);
   }
 
   &:disabled {
@@ -157,4 +157,62 @@
     grid-area: chevron;
     align-self: center;
   }
+}
+
+/* Cards: the roster on a team's or project's page */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: 12px 14px 12px 12px;
+  border-radius: var(--radius-item);
+  background: var(--fill);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.cardLink {
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: var(--hover-ring);
+    }
+  }
+}
+
+.cardAvatar {
+  width: 48px;
+  height: 48px;
+
+  &:has(img) {
+    outline: 1px solid var(--image-edge);
+    outline-offset: -1px;
+  }
+}
+
+.cardName {
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.nameless {
+  color: var(--muted);
+}
+
+// The lead says so in words; the colour only helps the eye find them.
+.leadText {
+  font-weight: 600;
+  color: var(--accent-text);
 }

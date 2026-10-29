@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import PortalHeader from "@/src/components/portal/PortalHeader";
 import TeamCreate from "@/src/components/admin/teams/TeamCreate";
 import TeamsAdmin from "@/src/components/admin/teams/TeamsAdmin";
-import PageHeader from "@/src/components/dashboard/PageHeader";
-import { FormSkeleton } from "@/src/ui/form/LoadState";
+import { TeamTableSkeleton } from "@/src/components/admin/teams/TeamTable";
 
 export const metadata: Metadata = {
   title: "Команды — Motion Community",
@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 const page = () => {
   return (
     <>
-      <PageHeader title="Команды" description="Создание команд, состав и тимлиды." action={<TeamCreate />} />
-      <Suspense fallback={<FormSkeleton rows={6} />}>
+      <PortalHeader area="admin" title="Команды" action={<TeamCreate />} />
+      <Suspense fallback={<TeamTableSkeleton />}>
         <TeamsAdmin />
       </Suspense>
     </>

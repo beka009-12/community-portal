@@ -1,7 +1,7 @@
 "use client";
 
 import type { FC } from "react";
-import { choiceLabel, useChoices } from "@/src/api/choices";
+import { enumOptions, useChoices } from "@/src/api/choices";
 import { getMeReadQueryKey } from "@/src/api/generated/endpoints/me/me";
 import {
   getUsersListQueryKey,
@@ -14,6 +14,7 @@ import Field from "@/src/ui/form/Field";
 import FormActions from "@/src/ui/form/FormActions";
 import { useDialogForm } from "@/src/ui/form/use-dialog-form";
 import form from "@/src/ui/form/form.module.scss";
+import Select from "@/src/ui/Select";
 
 interface IUserAccountFormProps {
   user: UserDetail & { id: number };
@@ -60,15 +61,12 @@ const UserAccountForm: FC<IUserAccountFormProps> = ({ user, self, onDone }) => {
         error={errors.role}
         hint={self ? "Свою роль не поменять: так админка останется без вас" : undefined}
       >
-        <span className={form.select}>
-          <select {...control("role")} defaultValue={user.role ?? UserDetailRole.Member} disabled={self}>
-            {Object.values(UserDetailRole).map((value) => (
-              <option key={value} value={value}>
-                {choiceLabel(choices.data?.roles, value)}
-              </option>
-            ))}
-          </select>
-        </span>
+        <Select
+          {...control("role")}
+          defaultValue={user.role ?? UserDetailRole.Member}
+          disabled={self}
+          options={enumOptions(UserDetailRole, choices.data?.roles)}
+        />
       </Field>
       <FormActions submitLabel="Сохранить" pending={pending} error={message} />
     </form>

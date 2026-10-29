@@ -1,11 +1,29 @@
 import type { Metadata } from "next";
-import Account from "@/src/components/Account";
+import Link from "next/link";
+import AccountHome from "@/src/components/home-sections/AccountHome";
+import PortalHeader from "@/src/components/portal/PortalHeader";
+import form from "@/src/ui/form/form.module.scss";
+import { TasksIcon } from "@/src/ui/icons";
 
 export const metadata: Metadata = {
-  title: "Профиль — Motion Community",
+  title: "Главная — Motion Community",
 };
 
 const page = () => {
-  return <Account />;
+  return (
+    <>
+      <PortalHeader
+        area="account"
+        title="Главная"
+        action={
+          <Link href="/account/tasks" className={form.button}>
+            <TasksIcon />
+            Мои задачи
+          </Link>
+        }
+      />
+      <AccountHome />
+    </>
+  );
 };
 export default page;

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import PortalHeader from "@/src/components/portal/PortalHeader";
 import UserCreate from "@/src/components/admin/users/UserCreate";
 import UsersAdmin from "@/src/components/admin/users/UsersAdmin";
-import PageHeader from "@/src/components/dashboard/PageHeader";
 import { FormSkeleton } from "@/src/ui/form/LoadState";
 
 export const metadata: Metadata = {
@@ -14,11 +14,7 @@ export const metadata: Metadata = {
 const page = () => {
   return (
     <>
-      <PageHeader
-        title="Пользователи"
-        description="Выдача логинов новым участникам, роли и блокировка аккаунтов."
-        action={<UserCreate />}
-      />
+      <PortalHeader area="admin" title="Пользователи" action={<UserCreate />} />
       <Suspense fallback={<FormSkeleton rows={6} />}>
         <UsersAdmin />
       </Suspense>

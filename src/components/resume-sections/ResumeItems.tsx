@@ -1,6 +1,6 @@
 "use client";
 
-import type { FC } from "react";
+import type { FC, ReactNode } from "react";
 import Image from "next/image";
 import form from "@/src/ui/form/form.module.scss";
 import { PencilIcon, PlusIcon } from "@/src/ui/icons";
@@ -20,12 +20,12 @@ const AddRow: FC<IAddProps> = ({ addLabel, onAdd }) => (
 
 export interface ITimelineEvent {
   key: number | string;
-  period: string;
-  // Still there: the dot is filled.
-  current: boolean;
   title: string;
   place: string;
   tag?: string;
+  period: string;
+  // How long it lasted, next to the period: "1 год 3 месяца".
+  duration?: string;
   text?: string;
   onEdit: () => void;
 }
@@ -34,49 +34,44 @@ interface ITimelineProps extends IAddProps {
   events: ITimelineEvent[];
 }
 
-// Work and education really are a sequence in time, so they read as one:
-// dates on the left, a line joining the places.
+// Work and education, newest first. Each entry reads like a line of a CV:
+// what (the role), where, when and for how long, then what was done. The
+// whole entry opens its dialog, like the chips and tiles below.
 export const Timeline: FC<ITimelineProps> = ({ events, addLabel, onAdd }) => (
   <div className={scss.stack}>
     {events.length > 0 && (
       <ol className={scss.timeline}>
         {events.map((event) => (
-          <li key={event.key} className={event.current ? scss.current : undefined}>
-            {/* The whole entry opens it, like the chips and tiles below: no
-                separate edit button per row. */}
-            <button type="button" className={scss.event} onClick={event.onEdit} aria-label={`Изменить: ${event.title}`}>
-              <span className={scss.period}>{event.period}</span>
-              <span className={scss.eventBody}>
+          <li key={event.key}>
+            <button type="button" className={scss.event} onClick={event.onEdit} aria-label={`Изменить: ${event.title}, ${event.place}`}>
+              <span className={scss.eventHead}>
                 <span className={scss.eventTitle}>{event.title}</span>
                 <span className={scss.eventPlace}>
                   {event.place}
                   {event.tag && <span className={scss.tag}>{event.tag}</span>}
                 </span>
-                {event.text && <span className={scss.eventText}>{event.text}</span>}
+                <span className={scss.period}>
+                  {event.period}
+                  {event.duration && <span className={scss.duration}> ({event.duration})</span>}
+                </span>
               </span>
               <span className={scss.edit} aria-hidden="true">
                 <PencilIcon />
               </span>
+              {event.text && <span className={scss.eventText}>{event.text}</span>}
             </button>
           </li>
         ))}
       </ol>
     )}
-    {/* Empty: the whole section is this one row. Otherwise a light link
-        lined up with the entries' text. */}
-    {events.length > 0 ? (
-      <button type="button" className={scss.addMore} onClick={onAdd}>
-        <PlusIcon />
-        {addLabel}
-      </button>
-    ) : (
-      <AddRow addLabel={addLabel} onAdd={onAdd} />
-    )}
+    <AddRow addLabel={addLabel} onAdd={onAdd} />
   </div>
 );
 
 export interface IChip {
   key: number | string;
+  // Before the text, e.g. a language's flag.
+  icon?: ReactNode;
   label: string;
   code?: string;
   detail: string;
@@ -92,10 +87,13 @@ export const Chips: FC<IChipsProps> = ({ chips, addLabel, onAdd }) => (
     {chips.map((chip) => (
       <li key={chip.key}>
         <button type="button" className={scss.chip} onClick={chip.onEdit} aria-label={`Изменить: ${chip.label}`}>
-          <span className={scss.chipLabel}>{chip.label}</span>
-          <span className={scss.chipDetail}>
-            {chip.code && <b>{chip.code}</b>}
-            {chip.detail}
+          {chip.icon}
+          <span className={scss.chipText}>
+            <span className={scss.chipLabel}>{chip.label}</span>
+            <span className={scss.chipDetail}>
+              {chip.code && <b>{chip.code}</b>}
+              {chip.detail}
+            </span>
           </span>
         </button>
       </li>
@@ -113,7 +111,8 @@ export interface ITile {
   key: number | string;
   image: string | null;
   title: string;
-  lines: string[];
+  // Read out instead of shown: the picture is what the tile shows.
+  details: string[];
   onEdit: () => void;
 }
 
@@ -121,22 +120,23 @@ interface ITilesProps extends IAddProps {
   tiles: ITile[];
 }
 
+// Pictures only, all cut to 3:4: the document itself tells them apart.
+// Its name, issuer and date stay in the label and in the dialog.
 export const Tiles: FC<ITilesProps> = ({ tiles, addLabel, onAdd }) => (
   <ul className={scss.tiles}>
     {tiles.map((tile) => (
       <li key={tile.key}>
-        <button type="button" className={scss.tile} onClick={tile.onEdit} aria-label={`Изменить: ${tile.title}`}>
-          <span className={scss.tileImage}>
-            {tile.image && <Image src={tile.image} alt="" width={320} height={240} unoptimized />}
-          </span>
-          <span className={scss.tileText}>
+        <button
+          type="button"
+          className={scss.tile}
+          onClick={tile.onEdit}
+          aria-label={`Изменить: ${[tile.title, ...tile.details].join(", ")}`}
+        >
+          {tile.image ? (
+            <Image src={tile.image} alt="" width={300} height={400} unoptimized />
+          ) : (
             <span className={scss.tileTitle}>{tile.title}</span>
-            {tile.lines.map((line) => (
-              <span key={line} className={scss.tileLine}>
-                {line}
-              </span>
-            ))}
-          </span>
+          )}
         </button>
       </li>
     ))}

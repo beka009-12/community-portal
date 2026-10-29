@@ -3,7 +3,7 @@
 import { type FC, type FormEvent, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
-import { choiceLabel, useChoices } from "@/src/api/choices";
+import { enumOptions, useChoices } from "@/src/api/choices";
 import { toFormFailure, type FormFailure } from "@/src/api/errors";
 import { getMeReadQueryKey, useMePartialUpdate, useMeRead } from "@/src/api/generated/endpoints/me/me";
 import { type Me, MePosition } from "@/src/api/generated/models";
@@ -12,6 +12,7 @@ import { PROFILE_FIELDS, parseProfile, type ProfileValues } from "@/src/lib/vali
 import Field from "@/src/ui/form/Field";
 import { FormSkeleton, LoadError } from "@/src/ui/form/LoadState";
 import form from "@/src/ui/form/form.module.scss";
+import Select from "@/src/ui/Select";
 import scss from "./ProfileForm.module.scss";
 
 type ProfileField = keyof ProfileValues;
@@ -103,20 +104,11 @@ const ProfileFields: FC<IProfileFieldsProps> = ({ me }) => {
             <input {...control("last_name")} autoComplete="family-name" />
           </Field>
           <Field label="Направление" htmlFor="profile-position" required error={errors.position}>
-            <span className={form.select}>
-              <select {...control("position")}>
-                {!me.position && (
-                  <option value="" disabled>
-                    Выберите направление
-                  </option>
-                )}
-                {Object.values(MePosition).map((value) => (
-                  <option key={value} value={value}>
-                    {choiceLabel(choices.data?.positions, value)}
-                  </option>
-                ))}
-              </select>
-            </span>
+            <Select
+              {...control("position")}
+              placeholder="Выберите направление"
+              options={enumOptions(MePosition, choices.data?.positions)}
+            />
           </Field>
           <Field label="Email" htmlFor="profile-email" error={errors.email}>
             <input {...control("email")} type="email" autoComplete="email" spellCheck={false} />
@@ -131,20 +123,6 @@ const ProfileFields: FC<IProfileFieldsProps> = ({ me }) => {
           </Field>
           <Field label="О себе" htmlFor="profile-bio" error={errors.bio} hint="Пара предложений: чем занимаетесь и что любите делать">
             <textarea {...control("bio")} rows={5} />
-          </Field>
-        </div>
-      </Section>
-
-      <Section title="Ссылки" description="Необязательно. Пустые ссылки на витрине не показываются.">
-        <div className={form.grid}>
-          <Field label="GitHub" htmlFor="profile-github" error={errors.github}>
-            <input {...control("github")} type="url" placeholder="https://github.com/…" spellCheck={false} />
-          </Field>
-          <Field label="LinkedIn" htmlFor="profile-linkedin" error={errors.linkedin}>
-            <input {...control("linkedin")} type="url" placeholder="https://linkedin.com/in/…" spellCheck={false} />
-          </Field>
-          <Field label="Портфолио" htmlFor="profile-portfolio" error={errors.portfolio} full>
-            <input {...control("portfolio")} type="url" placeholder="https://…" spellCheck={false} />
           </Field>
         </div>
       </Section>

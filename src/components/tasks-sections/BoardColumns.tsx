@@ -12,6 +12,7 @@ import {
   type DragStartEvent,
   DragOverlay,
   KeyboardSensor,
+  MeasuringStrategy,
   MouseSensor,
   pointerWithin,
   rectIntersection,
@@ -62,7 +63,7 @@ interface IBoardColumnsProps {
 }
 
 const SCREEN_READER = {
-  draggable: "Чтобы перенести задачу, нажмите пробел, двигайте её стрелками и нажмите пробел ещё раз. Escape — отменить.",
+  draggable: "Чтобы перенести задачу, нажмите пробел, двигайте её стрелками и нажмите пробел ещё раз. Escape отменяет перенос.",
 };
 
 // The four columns and drag-and-drop between them. A drop lands where the
@@ -74,6 +75,10 @@ const BoardColumns: FC<IBoardColumnsProps> = ({ projectId, filters, access }) =>
   const [dragged, setDragged] = useState<BoardTask | null>(null);
   const [overStatus, setOverStatus] = useState<TaskListStatus | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // Dropped in another column, not yet moved in the cache (onMutate waits for
+  // the running fetches to stop): hidden, so it doesn't flash back in its old
+  // column before jumping to the new one.
+  const [landing, setLanding] = useState<number | null>(null);
   const sensors = useSensors(
     // A few pixels first, so a click on the title still opens the task.
     useSensor(MouseSensor, { activationConstraint: { distance: 6 } }),
@@ -111,9 +116,13 @@ const BoardColumns: FC<IBoardColumnsProps> = ({ projectId, filters, access }) =>
         taskColumnKey(projectId, to, filters),
         (data) => data && withTaskAt(data, index, { ...task, status: to, order }),
       );
+      setLanding(null);
     },
     // E.g. 403 "Менять можно только свои задачи": the refetch puts it back.
-    onError: (failure) => setError(toFormFailure(failure, []).message ?? null),
+    onError: (failure) => {
+      setLanding(null);
+      setError(toFormFailure(failure, []).message ?? null);
+    },
     onSettled: () =>
       Promise.all([
         queryClient.invalidateQueries({ queryKey: tasksKey(projectId) }),
@@ -158,6 +167,7 @@ const BoardColumns: FC<IBoardColumnsProps> = ({ projectId, filters, access }) =>
     const above = rest[index - 1];
     const below = rest[index];
     const order = orderBetween(above && (above.order ?? 0), below && (below.order ?? 0));
+    if (target.status !== source.status) setLanding(source.task.id);
     move.mutate({ task: source.task, from: source.status, to: target.status, index, order });
   };
 
@@ -185,6 +195,9 @@ const BoardColumns: FC<IBoardColumnsProps> = ({ projectId, filters, access }) =>
         id="task-board"
         sensors={sensors}
         collisionDetection={collision}
+        // The source card drops out of its column mid-drag (TaskCard): the
+        // columns' boxes are measured again as they change.
+        measuring={{ droppable: { strategy: MeasuringStrategy.Always } }}
         accessibility={{ announcements, screenReaderInstructions: SCREEN_READER }}
         onDragStart={handleDragStart}
         onDragOver={handleDragOver}
@@ -204,10 +217,15 @@ const BoardColumns: FC<IBoardColumnsProps> = ({ projectId, filters, access }) =>
               filters={filters}
               access={access}
               highlight={overStatus === status}
+              landing={landing}
             />
           ))}
         </div>
-        <DragOverlay>{dragged && <TaskCardPreview task={dragged} projectId={projectId} />}</DragOverlay>
+        {/* Into another column: no flight back to the old place, the card
+            appears where it was dropped. */}
+        <DragOverlay dropAnimation={landing === null ? undefined : null}>
+          {dragged && <TaskCardPreview task={dragged} projectId={projectId} />}
+        </DragOverlay>
       </DndContext>
     </>
   );

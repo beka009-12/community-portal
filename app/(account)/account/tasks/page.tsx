@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import PageHeader from "@/src/components/dashboard/PageHeader";
+import PortalHeader from "@/src/components/portal/PortalHeader";
 import MyTasks from "@/src/components/tasks-sections/MyTasks";
 import { FormSkeleton } from "@/src/ui/form/LoadState";
 
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 const page = () => {
   return (
     <>
-      <PageHeader title="Мои задачи" description="Задачи, где вы исполнитель, во всех ваших проектах." />
+      <PortalHeader area="account" title="Мои задачи" description="Где вы исполнитель, во всех ваших проектах." />
       <Suspense fallback={<FormSkeleton rows={6} />}>
         <MyTasks />
       </Suspense>

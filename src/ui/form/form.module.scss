@@ -33,8 +33,7 @@
 
   // 16px keeps iOS from zooming into the field.
   input,
-  textarea,
-  select {
+  textarea {
     width: 100%;
     min-height: 48px;
     padding: 12px 14px;
@@ -98,30 +97,6 @@
 
 .full {
   grid-column: 1 / -1;
-}
-
-// Native select with our own chevron: the OS arrow ignores the theme.
-.select {
-  position: relative;
-
-  select {
-    padding-right: 44px;
-    appearance: none;
-    cursor: pointer;
-  }
-
-  &::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    right: 18px;
-    width: 8px;
-    height: 8px;
-    border-right: 1.8px solid var(--muted);
-    border-bottom: 1.8px solid var(--muted);
-    pointer-events: none;
-    transform: translateY(-70%) rotate(45deg);
-  }
 }
 
 .required {
@@ -214,7 +189,7 @@
   }
 
   &:hover:not(:disabled) {
-    background: var(--accent-soft);
+    box-shadow: var(--hover-ring);
     color: var(--text);
   }
 
@@ -234,7 +209,7 @@
   @extend %button;
   min-height: 44px;
   padding: 0 20px;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-button);
   background: var(--accent);
   color: var(--on-accent);
   font-family: var(--font-body);
@@ -267,7 +242,7 @@
   color: var(--text);
 
   &:hover:not(:disabled) {
-    background: var(--accent-soft);
+    box-shadow: var(--hover-ring);
   }
 }
 
@@ -297,7 +272,7 @@
   @extend %button;
   min-height: 36px;
   padding: 0 14px;
-  border-radius: 10px;
+  border-radius: var(--radius-button-small);
   background: var(--fill);
   color: var(--text);
   font-family: var(--font-body);
@@ -306,7 +281,7 @@
   cursor: pointer;
 
   &:hover:not(:disabled) {
-    background: var(--accent-soft);
+    box-shadow: var(--hover-ring);
   }
 
   &:disabled {
@@ -326,7 +301,7 @@
   color: var(--text-2);
 
   &:hover:not(:disabled) {
-    background: var(--accent-soft);
+    box-shadow: var(--hover-ring);
     color: var(--text);
   }
 }

@@ -15,8 +15,8 @@ import {
   useTeamsMembersPartialUpdate,
   useTeamsRead,
 } from "@/src/api/generated/endpoints/teams/teams";
-import BackLink from "@/src/components/dashboard/BackLink";
-import PageHeader from "@/src/components/dashboard/PageHeader";
+import PortalHeader from "@/src/components/portal/PortalHeader";
+import { Columns } from "@/src/components/portal/Columns";
 import Section from "@/src/components/dashboard/Section";
 import MemberRoster from "@/src/components/membership/MemberRoster";
 import Missing from "@/src/components/membership/Missing";
@@ -47,13 +47,13 @@ const TeamSettings: FC<ITeamSettingsProps> = ({ id }) => {
   const [saves, setSaves] = useState(0);
   const [saved, setSaved] = useState(false);
 
-  const teamHref = `/admin/teams/${id}`;
-  const back = <BackLink href={teamHref}>{team.data?.name ?? "Команда"}</BackLink>;
-  if (team.isPending) return (<>{back}<FormSkeleton rows={4} /></>);
+  const back = { href: `/admin/teams/${id}`, label: team.data?.name ?? "Команда" };
+  const header = <PortalHeader area="admin" title="Настройки команды" back={back} />;
+  if (team.isPending) return (<>{header}<FormSkeleton rows={4} /></>);
   if (team.isError) {
     return (
       <>
-        {back}
+        {header}
         {isNotFound(team.error) ? (
           <Missing text="Такой команды нет: возможно, её удалили." backHref="/admin/teams" backLabel="К списку" />
         ) : (
@@ -88,53 +88,57 @@ const TeamSettings: FC<ITeamSettingsProps> = ({ id }) => {
     router.replace("/admin/teams");
   };
 
+  const aside = (
+    <Section title="Удаление">
+      <DangerZone text="Команда пропадёт вместе с составом. Её проекты останутся, просто без команды.">
+        <ConfirmButton label="Удалить команду" confirmLabel="Да, удалить" onConfirm={removeTeam} />
+      </DangerZone>
+    </Section>
+  );
+
   return (
     <>
-      {back}
-      <PageHeader title="Настройки команды" description={data.name} />
-      <Section
-        title="Данные команды"
-        description={data.created_at ? `Создана ${formatDay(data.created_at)}.` : undefined}
-      >
-        <TeamForm
-          key={saves}
-          team={{ ...data, id }}
-          done={saved ? "Сохранено" : undefined}
-          onEdit={() => setSaved(false)}
-          onDone={() => {
-            setSaves((count) => count + 1);
-            setSaved(true);
-          }}
-        />
-      </Section>
-      <Section title="Состав и роли" description="Нажмите на участника, чтобы назначить или снять тимлида либо убрать из команды.">
-        <MemberRoster
-          members={data.members ?? []}
-          meId={me.data?.id}
-          // The admin layout lets only the admin in.
-          accountRole="Admin"
-          canManage
-          addTitle="Добавить в команду"
-          empty="В команде пока никого нет."
-          onAdd={async (userId) => {
-            await add.mutateAsync({ teamId, data: { user_id: userId, role: "Member" } });
-            await refresh();
-          }}
-          onRemove={async (userId) => {
-            await remove.mutateAsync({ teamId, userId: String(userId) });
-            await refresh();
-          }}
-          onRoleChange={async (userId, role) => {
-            await setRole.mutateAsync({ teamId, userId: String(userId), data: { role } });
-            await refresh();
-          }}
-        />
-      </Section>
-      <Section title="Удаление">
-        <DangerZone text="Команда пропадёт вместе с составом. Её проекты останутся, просто без команды.">
-          <ConfirmButton label="Удалить команду" confirmLabel="Да, удалить" onConfirm={removeTeam} />
-        </DangerZone>
-      </Section>
+      {header}
+      <Columns aside={aside}>
+        <Section
+          title="Данные команды"
+          description={data.created_at ? `Создана ${formatDay(data.created_at)}.` : undefined}
+        >
+          <TeamForm
+            key={saves}
+            team={{ ...data, id }}
+            done={saved ? "Сохранено" : undefined}
+            onEdit={() => setSaved(false)}
+            onDone={() => {
+              setSaves((count) => count + 1);
+              setSaved(true);
+            }}
+          />
+        </Section>
+        <Section title="Состав и роли" description="Нажмите на участника, чтобы назначить или снять тимлида либо убрать из команды.">
+          <MemberRoster
+            members={data.members ?? []}
+            meId={me.data?.id}
+            // The admin layout lets only the admin in.
+            accountRole="Admin"
+            canManage
+            addTitle="Добавить в команду"
+            empty="В команде пока никого нет."
+            onAdd={async (userId) => {
+              await add.mutateAsync({ teamId, data: { user_id: userId, role: "Member" } });
+              await refresh();
+            }}
+            onRemove={async (userId) => {
+              await remove.mutateAsync({ teamId, userId: String(userId) });
+              await refresh();
+            }}
+            onRoleChange={async (userId, role) => {
+              await setRole.mutateAsync({ teamId, userId: String(userId), data: { role } });
+              await refresh();
+            }}
+          />
+        </Section>
+      </Columns>
     </>
   );
 };

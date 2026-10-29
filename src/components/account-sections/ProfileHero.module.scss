@@ -1,9 +1,10 @@
 @use "../../styles/portal" as *;
 
-// The one loud block of the cabinet: the member's card as the showcase
-// will show it, on the brand blue. Ink on the blue, not white: white
-// would read at 2.1:1.
+// The member's card as the showcase will show it, on the accent banner:
+// the one loud thing on the page, like the home page's.
 .ProfileHero {
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
@@ -11,9 +12,15 @@
   min-height: 200px;
   margin-bottom: 16px;
   padding: 32px;
-  border-radius: var(--radius-card);
+  overflow: hidden;
+  border-radius: 28px;
   background: var(--accent);
   color: var(--on-accent);
+
+  // --accent-text would vanish on the fill.
+  :focus-visible {
+    outline-color: var(--on-accent);
+  }
 
   @media (min-width: 1100px) {
     grid-template-columns: auto minmax(0, 1fr) minmax(220px, 300px);
@@ -42,8 +49,8 @@
   font-size: 38px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.35);
-  transition: box-shadow 0.2s ease;
+  box-shadow: 0 0 0 6px var(--accent-hover);
+  transition: box-shadow 0.15s ease-out;
 
   img {
     width: 100%;
@@ -52,8 +59,10 @@
     object-fit: cover;
   }
 
-  &:hover:not(:disabled) {
-    box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.6);
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      box-shadow: 0 0 0 6px var(--on-accent);
+    }
   }
 
   &:focus-visible {
@@ -86,9 +95,15 @@
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: var(--on-accent);
-  color: var(--surface);
+  background: var(--inverse);
+  color: var(--on-inverse);
   box-shadow: 0 0 0 3px var(--accent);
+}
+
+// Over the rings, which sit behind everything.
+.identity,
+.gaps {
+  position: relative;
 }
 
 .identity {
@@ -113,6 +128,24 @@
   color: var(--on-accent-2);
 }
 
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 640px;
+  margin-top: 4px;
+  list-style: none;
+}
+
+// Outlined, so the text keeps the fill's own contrast.
+.skill {
+  padding: 3px 11px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px var(--on-accent-2);
+  font-size: 14px;
+  font-weight: 500;
+}
+
 // Solid dot: on the showcase now; a ring: not yet.
 .status {
   display: inline-flex;
@@ -121,21 +154,22 @@
   margin-top: 6px;
   padding: 6px 12px 6px 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.45);
+  background: var(--surface);
   font-size: 14px;
   font-weight: 500;
   line-height: 1.4;
+  color: var(--text);
 }
 
 .dot {
   flex: none;
   width: 9px;
   height: 9px;
-  border: 2px solid var(--on-accent);
+  border: 2px solid var(--text);
   border-radius: 50%;
 
   .status[data-live="true"] & {
-    background: var(--on-accent);
+    background: var(--text);
   }
 }
 
@@ -156,7 +190,8 @@
   grid-column: 1 / -1;
   padding: 18px;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.45);
+  background: var(--surface);
+  color: var(--text);
 
   @media (min-width: 1100px) {
     grid-column: auto;
@@ -178,23 +213,24 @@
 .gap {
   padding: 4px 12px;
   border-radius: 999px;
-  background: var(--surface);
+  background: var(--accent-soft);
   font-size: 14px;
-  color: var(--text);
+  color: var(--on-tint);
 }
 
 .placeholder {
-  background: rgba(255, 255, 255, 0.45);
+  background: var(--accent-hover);
   box-shadow: none;
   cursor: default;
 }
 
 .line {
+  position: relative;
   display: block;
   width: min(320px, 80%);
   height: 28px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.45);
+  background: var(--accent-hover);
 }
 
 .lineShort {
