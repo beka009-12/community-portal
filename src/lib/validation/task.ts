@@ -49,6 +49,11 @@ const extensionOf = (name: string): string => name.split(".").pop()?.toLowerCase
 
 export const isImageName = (name: string): boolean => IMAGE_EXTENSIONS.has(extensionOf(name));
 
+export const IMAGE_ACCEPT = [...IMAGE_EXTENSIONS].map((extension) => `.${extension}`).join(",");
+
+// «photo_1.jpeg» → «photo_1»: a photo is shown by its name, not its format.
+export const withoutExtension = (name: string): string => name.replace(/\.[^.]+$/, "") || name;
+
 export function attachmentError(file: File): string | null {
   if (!ATTACHMENT_EXTENSIONS.includes(extensionOf(file.name))) return "Подходят картинки, PDF, Word, Excel, TXT и ZIP";
   if (file.size > MAX_FILE_BYTES) return "Файл больше 5 МБ";

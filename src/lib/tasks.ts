@@ -1,4 +1,3 @@
-import { type Choice, choiceLabel } from "@/src/api/choices";
 import type { MemberShort } from "@/src/api/generated/models";
 import type { MembershipRole } from "./membership";
 import { formatDay } from "./resume-format";
@@ -43,20 +42,24 @@ export const isOverdue = (due: string | null | undefined, status: string | undef
 
 export const formatDue = (due: string | null | undefined, status: string | undefined): string => {
   if (!due) return "";
-  return isOverdue(due, status) ? `Срок ${formatDay(due)} — просрочена` : `Срок ${formatDay(due)}`;
+  return isOverdue(due, status) ? `Срок ${formatDay(due)}, просрочена` : `Срок ${formatDay(due)}`;
 };
 
-export const formatLabels = (labels: readonly string[] | undefined): string =>
-  (labels ?? []).map((label) => `#${label}`).join(" ");
-
-// Spread around the wheel so neighbours on a card don't look alike.
-const LABEL_HUES = [0, 25, 45, 90, 140, 170, 195, 215, 250, 275, 300, 330];
+// OKLCH hues, spread around the wheel so neighbours on a card don't look
+// alike, with a gap around the accent's ultramarine (268°) and the danger
+// red (27°): a label shouldn't read as «chosen» or as an error.
+const LABEL_HUES = [0, 55, 85, 115, 145, 175, 205, 238, 305, 335];
 
 // A label's colour comes from its text: the same for everyone, no storage.
+// FNV-1a: a `* 31` hash modulo 10 is just the sum of the char codes, so
+// "frontend", "backend" and "auth" all landed on one hue.
 export const labelHue = (label: string): number => {
-  let hash = 0;
-  for (const char of label.toLowerCase()) hash = (hash * 31 + (char.codePointAt(0) ?? 0)) | 0;
-  return LABEL_HUES[Math.abs(hash) % LABEL_HUES.length];
+  let hash = 2166136261;
+  for (const char of label.toLowerCase()) {
+    hash ^= char.codePointAt(0) ?? 0;
+    hash = Math.imul(hash, 16777619);
+  }
+  return LABEL_HUES[(hash >>> 0) % LABEL_HUES.length];
 };
 
 const sameLabel = (a: string, b: string): boolean => a.toLocaleLowerCase() === b.toLocaleLowerCase();
@@ -71,10 +74,6 @@ export const addLabel = (labels: readonly string[], text: string, known: readonl
 
 export const hasLabel = (labels: readonly string[], label: string): boolean => labels.some((item) => sameLabel(item, label));
 
-// Filter options from a generated enum, labelled once choices/ arrives.
-export const enumOptions = (values: Record<string, string>, choices: Choice[] | undefined): Choice[] =>
-  Object.values(values).map((value) => ({ value, label: choiceLabel(choices, value) }));
-
 const DATE_TIME = new Intl.DateTimeFormat("ru-RU", {
   day: "numeric",
   month: "short",
@@ -83,7 +82,7 @@ const DATE_TIME = new Intl.DateTimeFormat("ru-RU", {
   minute: "2-digit",
 });
 
-// Comments and history carry a moment, not a calendar day.
+// Comments and notifications carry a moment, not a calendar day.
 export const formatDateTime = (iso: string | undefined): string => {
   if (!iso) return "";
   const date = new Date(iso);

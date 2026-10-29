@@ -19,12 +19,14 @@ interface ITaskColumnProps {
   access: ITaskAccess;
   // A card is being dragged over this column.
   highlight: boolean;
+  // The card dropped into another column, until it's moved there.
+  landing: number | null;
 }
 
 export const columnId = (status: string): string => `column:${status}`;
 
 // Cards are dropped on each other or on the column itself (its empty space).
-const TaskColumn: FC<ITaskColumnProps> = ({ projectId, status, title, filters, access, highlight }) => {
+const TaskColumn: FC<ITaskColumnProps> = ({ projectId, status, title, filters, access, highlight, landing }) => {
   const column = useTaskColumn(projectId, status, filters);
   const { setNodeRef } = useDroppable({ id: columnId(status) });
   const tasks = (column.data?.pages.flatMap((page) => page.results) ?? []).flatMap((task) =>
@@ -49,10 +51,16 @@ const TaskColumn: FC<ITaskColumnProps> = ({ projectId, status, title, filters, a
     if (tasks.length === 0) return <p className={scss.empty}>Пусто</p>;
     return (
       <>
-        <SortableContext items={tasks.map((task) => task.id)} strategy={verticalListSortingStrategy}>
+        <SortableContext id={columnId(status)} items={tasks.map((task) => task.id)} strategy={verticalListSortingStrategy}>
           <ul className={scss.cards}>
             {tasks.map((task) => (
-              <TaskCard key={task.id} projectId={projectId} task={task} canMove={canEditTask(task, access)} />
+              <TaskCard
+                key={task.id}
+                projectId={projectId}
+                task={task}
+                canMove={canEditTask(task, access)}
+                landing={landing === task.id}
+              />
             ))}
           </ul>
         </SortableContext>
