@@ -7,10 +7,10 @@ import {
   ProjectsIcon,
   RequestsIcon,
   ResumeIcon,
+  SettingsIcon,
   TasksIcon,
   TeamsIcon,
 } from "@/src/ui/icons";
-import type { NavBadgeKind } from "./NavBadge";
 
 export type DashboardArea = "account" | "admin";
 
@@ -18,11 +18,8 @@ export interface DashboardLink {
   href: string;
   label: string;
   icon: ReactNode;
-  count?: number;
-  // Accent badge = needs attention; plain number = just a total.
-  alert?: boolean;
-  // A live number the badge fetches itself (see NavBadge).
-  badge?: NavBadgeKind;
+  // A live number the badge fetches itself (see PortalRail).
+  badge?: "new-requests" | "unread-notifications";
 }
 
 export interface DashboardSection {
@@ -39,12 +36,14 @@ export const NAV_SECTIONS: Record<DashboardArea, DashboardSection> = {
     homeHref: "/account",
     navLabel: "Разделы кабинета",
     links: [
-      { href: "/account", label: "Профиль", icon: <ProfileIcon /> },
-      { href: "/account/notifications", label: "Уведомления", icon: <BellIcon />, badge: "unread-notifications" },
-      { href: "/account/resume", label: "Резюме", icon: <ResumeIcon /> },
+      { href: "/account", label: "Главная", icon: <OverviewIcon /> },
       { href: "/account/tasks", label: "Мои задачи", icon: <TasksIcon /> },
       { href: "/account/projects", label: "Мои проекты", icon: <ProjectsIcon /> },
       { href: "/account/teams", label: "Мои команды", icon: <TeamsIcon /> },
+      { href: "/account/notifications", label: "Уведомления", icon: <BellIcon />, badge: "unread-notifications" },
+      { href: "/account/resume", label: "Резюме", icon: <ResumeIcon /> },
+      { href: "/account/profile", label: "Профиль", icon: <ProfileIcon /> },
+      { href: "/account/settings", label: "Настройки", icon: <SettingsIcon /> },
     ],
   },
   admin: {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { type FC, ReactNode, Suspense } from "react";
-import AccountLinks, { AccountLinksSkeleton } from "@/src/components/dashboard/AccountLinks";
-import DashboardShell from "@/src/components/dashboard/DashboardShell";
+import PortalAccount, { PortalAccountSkeleton } from "@/src/components/portal/PortalAccount";
+import PortalShell from "@/src/components/portal/PortalShell";
 import RequireRole from "@/src/components/RequireRole";
 
 export const metadata: Metadata = {
@@ -14,18 +14,18 @@ interface ILayout {
 
 const layout: FC<ILayout> = ({ children }) => {
   return (
-    <DashboardShell
+    <PortalShell
       area="admin"
       account={
-        <Suspense fallback={<AccountLinksSkeleton />}>
-          <AccountLinks area="admin" />
+        <Suspense fallback={<PortalAccountSkeleton area="admin" />}>
+          <PortalAccount area="admin" />
         </Suspense>
       }
     >
       <Suspense fallback={null}>
         <RequireRole roles={["Admin"]}>{children}</RequireRole>
       </Suspense>
-    </DashboardShell>
+    </PortalShell>
   );
 };
 
