@@ -24,7 +24,7 @@ const CertificateSection: FC = () => {
             key: row.id ?? row.title,
             image: mediaUrl(row.image),
             title: row.title,
-            lines: [row.organization, formatDay(row.issue_date)],
+            details: [row.organization, formatDay(row.issue_date)],
             onEdit: () => edit(row),
           }))}
           addLabel="Добавить сертификат"

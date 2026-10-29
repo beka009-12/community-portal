@@ -1,6 +1,5 @@
 import type { FC } from "react";
-import PageHeader from "./dashboard/PageHeader";
-import Section from "./dashboard/Section";
+import PortalHeader from "./portal/PortalHeader";
 import CertificateSection from "./resume-sections/CertificateSection";
 import EducationSection from "./resume-sections/EducationSection";
 import LanguageSection from "./resume-sections/LanguageSection";
@@ -12,17 +11,20 @@ import scss from "./Resume.module.scss";
 const Resume: FC = () => {
   return (
     <div className={scss.Resume}>
-      <PageHeader
+      <PortalHeader
+        area="account"
         title="Резюме"
         description="Клиенты видят его на вашей странице на витрине, когда профиль заполнен."
       />
-      <Section title="Файл резюме" description="Если резюме уже готово: его можно будет скачать со страницы.">
+      <div className={scss.layout}>
         <ResumeFile />
-      </Section>
-      <WorkSection />
-      <EducationSection />
-      <LanguageSection />
-      <CertificateSection />
+        <div className={scss.sections}>
+          <WorkSection />
+          <EducationSection />
+          <LanguageSection />
+          <CertificateSection />
+        </div>
+      </div>
     </div>
   );
 };

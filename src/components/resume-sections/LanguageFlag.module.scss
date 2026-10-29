@@ -1,0 +1,10 @@
+// A hairline keeps white flags (Japan, Korea) apart from a white surface.
+.LanguageFlag {
+  display: block;
+  flex: none;
+  width: 24px;
+  height: 16px;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px var(--image-edge);
+  object-fit: cover;
+}

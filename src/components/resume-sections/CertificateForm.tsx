@@ -43,7 +43,7 @@ const CertificateForm: FC<ICertificateFormProps> = ({ row, onDone }) => {
         htmlFor={id("image")}
         required={row === null}
         error={errors.image}
-        hint={row ? "JPG, PNG или WebP, до 5 МБ. Пусто — оставить прежнее фото." : "JPG, PNG или WebP, до 5 МБ"}
+        hint={row ? "JPG, PNG или WebP, до 5 МБ. Без нового файла останется прежнее фото." : "JPG, PNG или WebP, до 5 МБ"}
         full
       >
         <div className={items.fileField}>

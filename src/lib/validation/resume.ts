@@ -54,8 +54,11 @@ const educationSchema = z
   .transform((data) => (data.studying_now ? { ...data, end_year: null } : data))
   .refine((data) => notBefore(data.start_year, data.end_year), { path: ["end_year"], message: BEFORE_START });
 
+const PICK_LANGUAGE = "Выберите язык или впишите свой";
+
 const languageSchema = z.object({
-  name: requiredText(1, 150, "Язык"),
+  // A pick of a tile, or the name typed after «Другой».
+  name: z.string({ error: PICK_LANGUAGE }).trim().min(1, PICK_LANGUAGE).max(150, "Не больше 150 символов"),
   // Without one the API quietly saves A1.
   level: z.preprocess(blankToUndefined, z.enum(enumValues(LanguageLevel), "Выберите уровень")),
 });

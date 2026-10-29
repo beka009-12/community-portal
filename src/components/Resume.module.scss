@@ -1,4 +1,25 @@
+$wide: 1180px;
+
 .Resume {
   display: flex;
   flex-direction: column;
+}
+
+// Wide: the file on the left, as wide as a whole page that fits the window
+// (title, meta and buttons take about 170px), the sections on the right.
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 32px;
+  align-items: start;
+
+  @media (min-width: $wide) {
+    grid-template-columns: min(38%, 520px, calc((100dvh - 170px) / 1.4142 + 12px)) minmax(0, 1fr);
+  }
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }

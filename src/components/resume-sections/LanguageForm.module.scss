@@ -1,0 +1,88 @@
+@use "../../styles/portal" as *;
+
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+// Radios drawn as tiles, like the pills of the task form: a flag and a name.
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  border-radius: var(--radius-control);
+
+  &:focus-visible {
+    outline-offset: 4px;
+  }
+
+  @media (max-width: $phone) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.tile {
+  position: relative;
+  min-width: 0;
+
+  input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  > span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 14px;
+    border-radius: var(--radius-control);
+    background: var(--fill);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  &:hover > span {
+    box-shadow: var(--hover-ring);
+  }
+
+  input:checked + span {
+    background: var(--inverse);
+    color: var(--on-inverse);
+  }
+
+  input:focus-visible + span {
+    box-shadow: 0 0 0 3px var(--focus-ring);
+  }
+}
+
+.tiles[aria-invalid="true"] .tile > span {
+  box-shadow: inset 0 0 0 1px var(--danger);
+}
+
+.other {
+  color: var(--text-2);
+
+  svg {
+    color: var(--accent-text);
+  }
+
+  input:checked + & svg {
+    color: currentColor;
+  }
+}
