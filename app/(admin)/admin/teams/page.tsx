@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import PortalHeader from "@/src/components/portal/PortalHeader";
 import TeamCreate from "@/src/components/admin/teams/TeamCreate";
 import TeamsAdmin from "@/src/components/admin/teams/TeamsAdmin";
-import { FormSkeleton } from "@/src/ui/form/LoadState";
+import { TeamTableSkeleton } from "@/src/components/admin/teams/TeamTable";
 
 export const metadata: Metadata = {
   title: "Команды — Motion Community",
@@ -15,7 +15,7 @@ const page = () => {
   return (
     <>
       <PortalHeader area="admin" title="Команды" action={<TeamCreate />} />
-      <Suspense fallback={<FormSkeleton rows={6} />}>
+      <Suspense fallback={<TeamTableSkeleton />}>
         <TeamsAdmin />
       </Suspense>
     </>
