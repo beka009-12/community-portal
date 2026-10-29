@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { MePosition } from "@/src/api/generated/models";
-import { IMAGE_ACCEPT, MAX_FILE_BYTES, nullableUrl, optionalEmail, optionalText, parseForm, requiredText } from "./form";
+import { IMAGE_ACCEPT, MAX_FILE_BYTES, optionalEmail, optionalText, parseForm, requiredText } from "./form";
 
 const POSITIONS = Object.values(MePosition) as [MePosition, ...MePosition[]];
 
@@ -12,10 +12,52 @@ const profileSchema = z.object({
   email: optionalEmail(),
   skills: optionalText(500),
   bio: optionalText(2000),
-  github: nullableUrl(),
-  linkedin: nullableUrl(),
-  portfolio: nullableUrl(),
 });
+
+export const PROFILE_LINKS = ["github", "linkedin", "portfolio"] as const;
+export type ProfileLink = (typeof PROFILE_LINKS)[number];
+
+interface ILinkRule {
+  // Where a bare profile name goes: "beka" → https://github.com/beka.
+  profileBase: string | null;
+  host: RegExp | null;
+  site: string;
+}
+
+const LINK_RULES: Record<ProfileLink, ILinkRule> = {
+  github: { profileBase: "https://github.com/", host: /(^|\.)github\.com$/i, site: "github.com" },
+  linkedin: { profileBase: "https://www.linkedin.com/in/", host: /(^|\.)linkedin\.com$/i, site: "linkedin.com" },
+  portfolio: { profileBase: null, host: null, site: "" },
+};
+
+const onHost = (url: string, host: RegExp | null): boolean => {
+  if (!host) return true;
+  try {
+    return host.test(new URL(url).hostname);
+  } catch {
+    // Not a URL at all: z.url() has already said so.
+    return true;
+  }
+};
+
+// Nobody has to type the scheme or the site: "beka", "@beka" and
+// "github.com/beka" all become https://github.com/beka. Blank → null.
+const linkSchema = ({ profileBase, host, site }: ILinkRule) =>
+  z.preprocess(
+    (value) => {
+      if (typeof value !== "string") return value;
+      const text = value.trim().replace(/^@/, "");
+      if (!text) return null;
+      if (/^https?:\/\//i.test(text)) return text;
+      if (profileBase && /^[\w-]+$/.test(text)) return `${profileBase}${text}`;
+      return `https://${text}`;
+    },
+    z
+      .url("Не похоже на ссылку: проверьте адрес")
+      .max(200, "Не больше 200 символов")
+      .refine((url) => onHost(url, host), `Нужна ссылка на ${site}`)
+      .nullable(),
+  );
 
 // The API checks the rest (common passwords, similarity to the login).
 const passwordChangeSchema = z
@@ -34,6 +76,8 @@ export type ProfileValues = z.infer<typeof profileSchema>;
 export const PROFILE_FIELDS = Object.keys(profileSchema.shape) as (keyof ProfileValues)[];
 
 export const parseProfile = (formData: FormData) => parseForm(profileSchema, formData);
+export const parseLink = (link: ProfileLink, formData: FormData) =>
+  parseForm(z.object({ [link]: linkSchema(LINK_RULES[link]) }), formData);
 export const parsePasswordChange = (formData: FormData) => parseForm(passwordChangeSchema, formData);
 
 // null: the file can go to the API.

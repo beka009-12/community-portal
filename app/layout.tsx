@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Onest, Unbounded } from "next/font/google";
+import { ACCENT_SCRIPT } from "@/src/lib/accent";
 import { THEME_SCRIPT } from "@/src/lib/theme";
 import { Provider } from "@/src/provider/Provider";
 import "./globals.scss";
@@ -30,15 +31,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // suppressHydrationWarning: THEME_SCRIPT sets data-theme on <html> before
-    // React hydrates, so the attribute differs from the server HTML by design.
+    // suppressHydrationWarning: the <head> scripts set data-theme and
+    // data-accent on <html> before React hydrates, so the attributes differ
+    // from the server HTML by design.
     <html
       lang="ru"
       className={`${displayFont.variable} ${bodyFont.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + ACCENT_SCRIPT }} />
       </head>
       <body cz-shortcut-listen="true">
         <Provider>{children}</Provider>
