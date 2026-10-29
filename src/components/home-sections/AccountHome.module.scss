@@ -1,0 +1,88 @@
+@use "../../styles/portal" as *;
+
+/* Loading: the home page's own blocks, grey where their content goes */
+
+@keyframes breathe {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.bone {
+  display: block;
+  border-radius: 7px;
+  background: var(--fill);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: breathe 1.4s ease-in-out infinite;
+  }
+}
+
+.line {
+  height: 14px;
+}
+
+// On the accent banner: its own text colour, faint.
+.onAccent {
+  background: color-mix(in oklch, var(--on-accent) 22%, transparent);
+}
+
+.heroTitle {
+  height: 28px;
+  border-radius: 10px;
+}
+
+.number {
+  width: 64px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+// A column's number under its name in the legend.
+.count {
+  width: 28px;
+  height: 22px;
+}
+
+.bar {
+  height: 12px;
+  border-radius: 999px;
+}
+
+.legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 12px;
+}
+
+.round {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.square {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+// Inside a grey well (cover, team, notification) the bones go white.
+.alt {
+  background: var(--fill-alt);
+}
+
+// A placeholder: no hover, nothing to click.
+.ghost {
+  pointer-events: none;
+}
