@@ -1,6 +1,6 @@
 "use client";
 
-import type { FC } from "react";
+import { type FC, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { choiceLabel, useChoices } from "@/src/api/choices";
 import { isNotFound } from "@/src/api/errors";
@@ -11,14 +11,22 @@ import {
   useTeamsMembersDelete,
   useTeamsRead,
 } from "@/src/api/generated/endpoints/teams/teams";
-import BackLink from "@/src/components/dashboard/BackLink";
-import PageHeader from "@/src/components/dashboard/PageHeader";
 import Section from "@/src/components/dashboard/Section";
-import LinkList from "@/src/components/membership/LinkList";
 import MemberRoster from "@/src/components/membership/MemberRoster";
 import Missing from "@/src/components/membership/Missing";
+import { Columns } from "@/src/components/portal/Columns";
+import CoverGrid from "@/src/components/portal/CoverGrid";
+import Facts from "@/src/components/portal/Facts";
+import { IdentityCard } from "@/src/components/portal/Hero";
+import MemberCards from "@/src/components/membership/MemberCards";
+import PortalHeader from "@/src/components/portal/PortalHeader";
 import { canManageMembers, roleIn } from "@/src/lib/membership";
+import { displayName } from "@/src/lib/people";
+import { formatDay } from "@/src/lib/resume-format";
+import Dialog from "@/src/ui/Dialog";
 import { FormSkeleton, LoadError } from "@/src/ui/form/LoadState";
+import form from "@/src/ui/form/form.module.scss";
+import { PencilIcon } from "@/src/ui/icons";
 
 interface ITeamViewProps {
   id: number;
@@ -31,13 +39,15 @@ const TeamView: FC<ITeamViewProps> = ({ id }) => {
   const queryClient = useQueryClient();
   const add = useTeamsMembersCreate();
   const remove = useTeamsMembersDelete();
+  const [roster, setRoster] = useState(false);
 
-  const back = <BackLink href="/account/teams">Мои команды</BackLink>;
-  if (team.isPending) return (<>{back}<FormSkeleton rows={4} /></>);
+  // With one team the list opens it right away: no list to go back to.
+  const back = me.data && me.data.teams?.length !== 1 ? { href: "/account/teams", label: "Мои команды" } : undefined;
+  if (team.isPending) return (<><PortalHeader area="account" title="Команда" back={back} /><FormSkeleton rows={4} /></>);
   if (team.isError) {
     return (
       <>
-        {back}
+        <PortalHeader area="account" title="Команда" back={back} />
         {isNotFound(team.error) ? (
           <Missing text="Такой команды нет: возможно, её удалили." backHref="/account/teams" backLabel="К моим командам" />
         ) : (
@@ -47,8 +57,10 @@ const TeamView: FC<ITeamViewProps> = ({ id }) => {
     );
   }
 
-  const { name, description, members = [], projects = [] } = team.data;
-  const manage = canManageMembers(roleIn(members, me.data?.id), me.data?.role);
+  const { name, description, image, created_at: createdAt, members = [], projects = [] } = team.data;
+  const role = roleIn(members, me.data?.id);
+  const manage = canManageMembers(role, me.data?.role);
+  const leads = members.filter((member) => member.role === "Team_Lead" && member.user);
   // Removing myself would change my teams in GET me/ too.
   const refresh = () =>
     Promise.all([
@@ -56,43 +68,85 @@ const TeamView: FC<ITeamViewProps> = ({ id }) => {
       queryClient.invalidateQueries({ queryKey: getMeReadQueryKey() }),
     ]);
 
+  const aside = (
+    <Section title="О команде">
+      <Facts
+        facts={[
+          ...(role ? [{ label: "Ваша роль", value: role === "Team_Lead" ? "Тимлид" : "Участник" }] : []),
+          { label: "Участников", value: members.length },
+          {
+            label: "Тимлиды",
+            value: leads.length === 0 ? "Не назначены" : leads.map(({ user }) => (user ? displayName(user) : "")).join(", "),
+          },
+          { label: "Проектов", value: projects.length },
+          ...(createdAt ? [{ label: "Создана", value: formatDay(createdAt) }] : []),
+        ]}
+      />
+    </Section>
+  );
+
   return (
     <>
-      {back}
-      <PageHeader title={name} description={description || undefined} />
-      <Section
-        title="Состав"
-        description={manage ? "Вы можете добавлять и убирать участников. Тимлидов назначает администратор." : undefined}
-      >
-        <MemberRoster
-          members={members}
-          meId={me.data?.id}
-          accountRole={me.data?.role}
-          canManage={manage}
-          addTitle="Добавить в команду"
-          empty="В команде пока никого нет."
-          onAdd={async (userId) => {
-            await add.mutateAsync({ teamId: String(id), data: { user_id: userId, role: "Member" } });
-            await refresh();
-          }}
-          onRemove={async (userId) => {
-            await remove.mutateAsync({ teamId: String(id), userId: String(userId) });
-            await refresh();
-          }}
+      <PortalHeader area="account" title={name} back={back} />
+      <Columns aside={aside}>
+        <IdentityCard
+          shape="cover"
+          image={image}
+          fallback={name.charAt(0).toUpperCase()}
+          body={description}
+          empty="Описание команды пока не заполнено."
         />
-      </Section>
-      <Section title="Проекты">
-        <LinkList
-          items={projects.map((project) => ({
-            key: project.id ?? project.name,
-            href: `/account/projects/${project.id}`,
-            title: project.name,
-            image: project.image,
-            meta: [choiceLabel(choices.data?.project_statuses, project.status)],
-          }))}
-          empty="У команды пока нет проектов."
-        />
-      </Section>
+        <Section
+          title="Состав"
+          description={manage ? "Вы можете добавлять и убирать участников. Тимлидов назначает администратор." : undefined}
+          action={
+            manage && (
+              <button type="button" className={`${form.smallButton} ${form.smallText}`} onClick={() => setRoster(true)}>
+                <PencilIcon />
+                Изменить
+              </button>
+            )
+          }
+        >
+          <MemberCards
+            members={members}
+            meId={me.data?.id}
+            empty="В команде пока никого нет."
+          />
+          {manage && (
+            <Dialog open={roster} title="Состав команды" onClose={() => setRoster(false)}>
+              <MemberRoster
+                members={members}
+                meId={me.data?.id}
+                accountRole={me.data?.role}
+                canManage
+                addTitle="Добавить в команду"
+                empty="В команде пока никого нет."
+                onAdd={async (userId) => {
+                  await add.mutateAsync({ teamId: String(id), data: { user_id: userId, role: "Member" } });
+                  await refresh();
+                }}
+                onRemove={async (userId) => {
+                  await remove.mutateAsync({ teamId: String(id), userId: String(userId) });
+                  await refresh();
+                }}
+              />
+            </Dialog>
+          )}
+        </Section>
+        <Section title="Проекты">
+          <CoverGrid
+            empty="У команды пока нет проектов."
+            items={projects.map((project) => ({
+              key: project.id ?? project.name,
+              href: `/account/projects/${project.id}`,
+              title: project.name,
+              image: project.image,
+              tag: choiceLabel(choices.data?.project_statuses, project.status) || undefined,
+            }))}
+          />
+        </Section>
+      </Columns>
     </>
   );
 };

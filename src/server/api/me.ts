@@ -6,11 +6,14 @@ import { RELOGIN_SESSION } from "@/src/server/auth/routes";
 import { readTokens } from "@/src/server/auth/session";
 import { ApiError, apiJson } from "./client";
 
-// The part of GET me/ the cabinet frame shows.
+// The part of GET me/ the cabinet frame needs.
 const meSummarySchema = z.object({
   username: z.string(),
   first_name: z.string(),
   last_name: z.string(),
+  // With just one, the cabinet's list sends the member straight to it.
+  teams: z.array(z.object({ id: z.number() })).optional(),
+  projects: z.array(z.object({ id: z.number() })).optional(),
 });
 
 export type MeSummary = z.infer<typeof meSummarySchema>;

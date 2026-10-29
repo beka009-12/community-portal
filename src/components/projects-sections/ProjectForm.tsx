@@ -3,7 +3,7 @@
 import { type FC, useRef } from "react";
 import Image from "next/image";
 import { useQueryClient } from "@tanstack/react-query";
-import { choiceLabel, useChoices } from "@/src/api/choices";
+import { enumOptions, useChoices } from "@/src/api/choices";
 import { getMeReadQueryKey } from "@/src/api/generated/endpoints/me/me";
 import {
   getProjectsListQueryKey,
@@ -28,6 +28,7 @@ import Field from "@/src/ui/form/Field";
 import FormActions from "@/src/ui/form/FormActions";
 import { useDialogForm } from "@/src/ui/form/use-dialog-form";
 import scss from "@/src/ui/form/form.module.scss";
+import Select from "@/src/ui/Select";
 
 interface IProjectFormProps {
   // No project: a new one (admin only).
@@ -64,16 +65,14 @@ const TeamSelect: FC<ITeamSelectProps> = ({ control, current }) => {
     );
   }
   return (
-    <span className={scss.select}>
-      <select {...control} defaultValue={current ?? ""}>
-        <option value="">Без команды</option>
-        {teams.data.map((team) => (
-          <option key={team.id} value={team.id}>
-            {team.name}
-          </option>
-        ))}
-      </select>
-    </span>
+    <Select
+      {...control}
+      defaultValue={String(current ?? "")}
+      options={[
+        { value: "", label: "Без команды" },
+        ...teams.data.flatMap((team) => (team.id === undefined ? [] : [{ value: String(team.id), label: team.name }])),
+      ]}
+    />
   );
 };
 
@@ -117,20 +116,12 @@ const ProjectForm: FC<IProjectFormProps> = ({ project, withTeam = false, onDone 
         <input {...control("name")} defaultValue={project?.name} autoFocus={!project} />
       </Field>
       <Field label="Статус" htmlFor={id("status")} required error={errors.status}>
-        <span className={scss.select}>
-          <select {...control("status")} defaultValue={project?.status ?? ""}>
-            {!project?.status && (
-              <option value="" disabled>
-                Выберите статус
-              </option>
-            )}
-            {Object.values(ProjectDetailStatus).map((value) => (
-              <option key={value} value={value}>
-                {choiceLabel(choices.data?.project_statuses, value)}
-              </option>
-            ))}
-          </select>
-        </span>
+        <Select
+          {...control("status")}
+          defaultValue={project?.status ?? ""}
+          placeholder="Выберите статус"
+          options={enumOptions(ProjectDetailStatus, choices.data?.project_statuses)}
+        />
       </Field>
       <Field label="Категория" htmlFor={id("category")} required error={errors.category} hint="Например, Web, Mobile, LMS">
         <input {...control("category")} defaultValue={project?.category} />
@@ -159,7 +150,7 @@ const ProjectForm: FC<IProjectFormProps> = ({ project, withTeam = false, onDone 
         label="Обложка"
         htmlFor={id("image")}
         error={errors.image}
-        hint={cover ? "JPG, PNG или WebP, до 5 МБ. Пусто — оставить прежнюю." : "JPG, PNG или WebP, до 5 МБ"}
+        hint={cover ? "JPG, PNG или WebP, до 5 МБ. Без нового файла останется прежняя." : "JPG, PNG или WebP, до 5 МБ"}
         full
       >
         <div className={items.fileField}>
