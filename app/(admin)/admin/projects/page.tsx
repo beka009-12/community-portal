@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import PortalHeader from "@/src/components/portal/PortalHeader";
 import ProjectCreate from "@/src/components/admin/projects/ProjectCreate";
 import ProjectsAdmin from "@/src/components/admin/projects/ProjectsAdmin";
-import { FormSkeleton } from "@/src/ui/form/LoadState";
+import { ProjectsSkeleton } from "@/src/components/membership/MineSkeleton";
 
 export const metadata: Metadata = {
   title: "Проекты — Motion Community",
@@ -15,7 +15,7 @@ const page = () => {
   return (
     <>
       <PortalHeader area="admin" title="Проекты" action={<ProjectCreate />} />
-      <Suspense fallback={<FormSkeleton rows={6} />}>
+      <Suspense fallback={<ProjectsSkeleton />}>
         <ProjectsAdmin />
       </Suspense>
     </>
