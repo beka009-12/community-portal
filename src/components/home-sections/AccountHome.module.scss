@@ -22,16 +22,6 @@
   height: 14px;
 }
 
-// On the accent banner: its own text colour, faint.
-.onAccent {
-  background: color-mix(in oklch, var(--on-accent) 22%, transparent);
-}
-
-.heroTitle {
-  height: 28px;
-  border-radius: 10px;
-}
-
 .number {
   width: 64px;
   height: 36px;

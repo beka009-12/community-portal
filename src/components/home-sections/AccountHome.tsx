@@ -16,7 +16,7 @@ import {
 } from "@/src/components/notifications-sections/NotificationSummary";
 import { Columns } from "@/src/components/portal/Columns";
 import CoverGrid from "@/src/components/portal/CoverGrid";
-import Hero, { HeroRings } from "@/src/components/portal/Hero";
+import Hero, { HeroBones } from "@/src/components/portal/Hero";
 import SplitBar, { type BarTone } from "@/src/components/portal/SplitBar";
 import { formatCount } from "@/src/components/portal/StatCards";
 import { RowAvatar } from "@/src/components/portal/PortalRows";
@@ -53,17 +53,6 @@ const COPY = {
 const WIDTHS = ["58%", "42%", "50%"];
 
 const bone = (...classes: string[]) => [scss.bone, ...classes].join(" ");
-
-const HeroBones: FC = () => (
-  <section className={kit.hero} aria-hidden="true">
-    <HeroRings />
-    <div className={kit.heroText}>
-      <span className={bone(scss.onAccent, scss.heroTitle)} style={{ width: "62%" }} />
-      <span className={bone(scss.onAccent, scss.line)} style={{ width: "88%" }} />
-      <span className={bone(scss.onAccent, scss.line)} style={{ width: "54%" }} />
-    </div>
-  </section>
-);
 
 // The count, the bar and its legend.
 const TaskBones: FC = () => (

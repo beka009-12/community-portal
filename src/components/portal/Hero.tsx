@@ -35,6 +35,18 @@ const Hero: FC<IHeroProps> = ({ title, body, action, rings = false }) => (
   </section>
 );
 
+// The banner while its words load: faint bars in the text's own colour.
+export const HeroBones: FC = () => (
+  <section className={scss.hero} aria-hidden="true">
+    <HeroRings />
+    <div className={scss.heroText}>
+      <span className={`${scss.heroBone} ${scss.heroBoneTitle}`} style={{ width: "62%" }} />
+      <span className={scss.heroBone} style={{ width: "88%" }} />
+      <span className={scss.heroBone} style={{ width: "54%" }} />
+    </div>
+  </section>
+);
+
 export default Hero;
 
 export type IdentityShape = "cover" | "logo" | "avatar";
