@@ -467,7 +467,7 @@
   color: var(--text);
 
   &:hover {
-    background: var(--accent-soft);
+    box-shadow: var(--hover-ring);
   }
 }
 

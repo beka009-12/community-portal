@@ -10,6 +10,8 @@ interface IDialogProps {
   onClose: () => void;
   // Off for dialogs whose inputs aren't drafts, like a search box.
   confirmDiscard?: boolean;
+  // Wider than a short form: a long form ("md") or a photo ("lg").
+  size?: "md" | "lg";
   children: ReactNode;
 }
 
@@ -18,7 +20,7 @@ const DISCARD_QUESTION = "Закрыть без сохранения? Введё
 // Native <dialog> + showModal(): focus trap, Esc and the top layer for free.
 // `open` is the source of truth; the children mount only while it's open,
 // so every opening starts with a clean form.
-const Dialog: FC<IDialogProps> = ({ open, title, onClose, confirmDiscard = true, children }) => {
+const Dialog: FC<IDialogProps> = ({ open, title, onClose, confirmDiscard = true, size, children }) => {
   const ref = useRef<HTMLDialogElement>(null);
   // Something was typed since opening: a stray Esc or backdrop click
   // asks before throwing it away. A save closes through `open` instead.
@@ -43,7 +45,7 @@ const Dialog: FC<IDialogProps> = ({ open, title, onClose, confirmDiscard = true,
   return (
     <dialog
       ref={ref}
-      className={scss.Dialog}
+      className={`${scss.Dialog} ${size ? scss[size] : ""}`}
       aria-labelledby={titleId}
       onInput={() => {
         touched.current = true;

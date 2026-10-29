@@ -26,6 +26,10 @@ export interface Choices {
 export const choiceLabel = (choices: Choice[] | undefined, value: string | null | undefined): string =>
   value ? (choices?.find((choice) => choice.value === value)?.label ?? value.replace(/_/g, " ")) : "";
 
+// Options from a generated enum, labelled once choices/ arrives.
+export const enumOptions = (values: Record<string, string>, choices: Choice[] | undefined): Choice[] =>
+  Object.values(values).map((value) => ({ value, label: choiceLabel(choices, value) }));
+
 // The schema doesn't describe this response, so orval types it as void:
 // same URL and cache key, typed by hand.
 export const useChoices = () =>

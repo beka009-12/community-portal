@@ -119,6 +119,6 @@
   cursor: pointer;
 
   &:hover {
-    background: var(--accent-soft);
+    box-shadow: var(--hover-ring);
   }
 }

@@ -1,10 +1,176 @@
+@use "sass:color";
+@use "sass:map";
+
 // Colour tokens. Components use these names, never raw hex, so a theme is
-// just another set of values. Light is the default; html[data-theme] is set
-// by THEME_SCRIPT (src/lib/theme.ts) before the first paint.
+// just another set of values. Light is the default; html[data-theme] and
+// html[data-accent] are set by THEME_SCRIPT and ACCENT_SCRIPT (src/lib) before
+// the first paint.
 //
-// Two colours carry the design: white for surfaces and #54BBFF for the
-// accent. White cards sit on a greyish page with no borders, so the tone
-// change alone draws their edges.
+// Two colours carry the design: white for surfaces and one accent. White
+// cards sit on a greyish page with no borders, so the tone change alone
+// draws their edges.
+
+// The accent each member picks for themselves (Настройки → Оформление).
+// Ultramarine is the portal's own colour and the default; the rest are the
+// options shown on 2026-10-28. Keys match ACCENTS in src/lib/accent.ts.
+//
+// Every set was measured in both themes: text on the fill, on its hover and
+// on --accent-soft / --accent-tint at 4.5:1 or more; --accent-text at 4.5:1 on
+// white, on grey wells and on --accent-soft; --accent-mark at 3:1 on the page.
+// The steps of one set share a hue, only lightness and chroma change.
+$accents: (
+  // Ultramarine #324FF0 (OKLCH 268°) is deep: white text on it reads at 6:1.
+  // On the dark theme it is a step lighter so a fill still stands off the
+  // surfaces (3.2:1); hover goes back to the light fill, since lighter would
+  // drop white below 4.5:1. Its fill reads at 3.2:1 on --surface, so dots and
+  // rings take a lighter step (5.9:1).
+  "ultramarine": (
+    light: (
+      accent: #324ff0,
+      accent-hover: #2630ef,
+      accent-text: #2c44f0,
+      accent-soft: #eff3ff,
+      accent-tint: #d7e3ff,
+      on-tint: #29396c,
+      on-accent: #ffffff,
+      on-accent-2: #e3ebff,
+      accent-mark: #324ff0,
+    ),
+    dark: (
+      accent: #3b5cea,
+      accent-hover: #324ff0,
+      accent-text: #a2b6ea,
+      accent-soft: #202a47,
+      accent-tint: #2c3b64,
+      on-tint: #dee8ff,
+      on-accent: #ffffff,
+      on-accent-2: #ecf2ff,
+      accent-mark: #7694e9,
+    ),
+  ),
+  // The others are light fills, so they take ink text (7.4:1 and up, 5.4:1
+  // on raspberry), and hover goes darker on the light theme. --accent-text
+  // and --accent-mark are the same hue taken deep enough to read on white.
+
+  // Orange, OKLCH 52°. 23° from --danger: destructive actions keep their
+  // red and their wording.
+  "orange": (
+    light: (
+      accent: #fb8733,
+      accent-hover: #ee7a1d,
+      accent-text: #954d18,
+      accent-soft: #fff0e8,
+      accent-tint: #ffdac5,
+      on-tint: #4f3b30,
+      on-accent: #0f1720,
+      on-accent-2: #422818,
+      accent-mark: #ca6616,
+    ),
+    dark: (
+      accent: #ee9052,
+      accent-hover: #f1a77a,
+      accent-text: #ee9d6b,
+      accent-soft: #3f2412,
+      accent-tint: #5a3117,
+      on-tint: #fce2d3,
+      on-accent: #0b1015,
+      on-accent-2: #4d2f1d,
+      accent-mark: #ee9052,
+    ),
+  ),
+  // Amber, OKLCH 82°.
+  "amber": (
+    light: (
+      accent: #fbbb27,
+      accent-hover: #ebaf24,
+      accent-text: #7b5b17,
+      accent-soft: #fbf2e3,
+      accent-tint: #f4e0be,
+      on-tint: #473f30,
+      on-accent: #0f1720,
+      on-accent-2: #534427,
+      accent-mark: #a67a16,
+    ),
+    dark: (
+      accent: #e7b553,
+      accent-hover: #f4c66e,
+      accent-text: #d6a952,
+      accent-soft: #38290a,
+      accent-tint: #4f3906,
+      on-tint: #f4e6ce,
+      on-accent: #0b1015,
+      on-accent-2: #534427,
+      accent-mark: #e7b553,
+    ),
+  ),
+  // Raspberry, OKLCH 355°.
+  "raspberry": (
+    light: (
+      accent: #f24d9c,
+      accent-hover: #e63990,
+      accent-text: #b4206d,
+      accent-soft: #ffeef4,
+      accent-tint: #ffd6e4,
+      on-tint: #573542,
+      on-accent: #0f1720,
+      on-accent-2: #270b18,
+      accent-mark: #f31f93,
+    ),
+    dark: (
+      accent: #e4609b,
+      accent-hover: #e77da9,
+      accent-text: #ef96b8,
+      accent-soft: #3f202d,
+      accent-tint: #592c3f,
+      on-tint: #fcdfe9,
+      on-accent: #0b1015,
+      on-accent-2: #381324,
+      accent-mark: #e4609b,
+    ),
+  ),
+  // Lime, OKLCH 128°. 22° from --success: «готово» keeps its label.
+  "lime": (
+    light: (
+      accent: #ace84c,
+      accent-hover: #a2d947,
+      accent-text: #4b6917,
+      accent-soft: #eff7e7,
+      accent-tint: #d9eac7,
+      on-tint: #3b4431,
+      on-accent: #0f1720,
+      on-accent-2: #44562d,
+      accent-mark: #648e16,
+    ),
+    dark: (
+      accent: #a2cf63,
+      accent-hover: #b0e16c,
+      accent-text: #92be51,
+      accent-soft: #243014,
+      accent-tint: #324419,
+      on-tint: #e1edd4,
+      on-accent: #0b1015,
+      on-accent-2: #3e4e28,
+      accent-mark: #a2cf63,
+    ),
+  ),
+);
+
+// --accent-text: small text and focus rings; --accent-mark: dots, rings, a
+// timeline's current point; --on-tint: text on --accent-soft and
+// --accent-tint (a step stronger, so avatars stay visible on a tinted row).
+@mixin accent-tokens($name, $theme) {
+  $tokens: map.get($accents, $name, $theme);
+  @each $token, $value in $tokens {
+    --#{$token}: #{$value};
+  }
+
+  // The glow around a focused field.
+  @if $theme == light {
+    --focus-ring: #{color.change(map.get($tokens, accent), $alpha: 0.3)};
+  } @else {
+    --focus-ring: #{color.change(map.get($tokens, accent-mark), $alpha: 0.35)};
+  }
+}
 
 @mixin dark-tokens {
   --bg: #0d1116;
@@ -17,32 +183,24 @@
   --line: #2a323c;
   --line-strong: #3a434e;
 
-  --accent: #54bbff;
-  --accent-hover: #7ccbff;
-  --accent-text: #7ccbff;
-  --accent-soft: #15324a;
-  --accent-tint: #1f4a6d;
-  --on-tint: #d6edff;
-  --on-accent: #0b1520;
-  --on-accent-2: #163049;
+  @include accent-tokens("ultramarine", dark);
 
   --inverse: #eef2f6;
   --on-inverse: #0f1720;
   --on-inverse-2: #3b4552;
-  --on-inverse-muted: #5f6977;
 
-  --success: #6fd391;
-  --success-bg: #163423;
-  --danger: #ff8a80;
-  --danger-bg: #2c1716;
-  --danger-line: #5c2a2e;
+  // Green and red at the same lightness and the same share of their hue's
+  // reach, so neither shouts over the other.
+  --success: #62ce85;
+  --danger: #ec9c92;
+  --danger-bg: #2c1715;
 
-  --hover: rgba(255, 255, 255, 0.06);
-  --focus-ring: rgba(84, 187, 255, 0.35);
   --shadow: rgba(0, 0, 0, 0.6);
+  --scrim: rgba(0, 0, 0, 0.6);
+  --image-edge: oklch(1 0 0 / 0.1);
 
-  --label-bg: 35% 24%;
-  --label-ink: 85% 84%;
+  --label-bg: 0.34 0.055;
+  --label-ink: 0.86 0.065;
 
   color-scheme: dark;
 }
@@ -61,41 +219,36 @@
   --line: #e3e7ed;
   --line-strong: #cfd5dd;
 
-  // #54BBFF is light: white text on it reads at 2.1:1, so it takes ink.
-  // --accent-text is the same blue, deep enough for small text and focus
-  // rings on white (5.6:1).
-  --accent: #54bbff;
-  --accent-hover: #3aaefb;
-  --accent-text: #096cae;
-  --accent-soft: #e4f4ff;
-  // A step stronger than --accent-soft: avatars stay visible on a tinted row.
-  --accent-tint: #c8e9ff;
-  // Text on --accent-soft and --accent-tint.
-  --on-tint: #1d3346;
-  --on-accent: #0f1720;
-  --on-accent-2: #1d3346;
+  @include accent-tokens("ultramarine", light);
+  // A quiet control (pill, row, card, ghost button) under the pointer: a
+  // ring in the accent, the fill stays. A tint on hover melted into the
+  // white, and tags in the same tint melted into it (user, 2026-10-28).
+  // --accent-mark, not --accent: it holds 3:1 on white and grey in every set.
+  // Declared once: var() resolves on <html>, where theme and accent live.
+  --hover-ring: inset 0 0 0 2px var(--accent-mark);
 
   // The contrasting block: dark on the light theme, light on the dark one.
   --inverse: #0f1720;
   --on-inverse: #ffffff;
   --on-inverse-2: #c9cfd7;
-  --on-inverse-muted: #a3acb8;
 
   --success: #1f7a3f;
-  --success-bg: #e3f4e8;
   --danger: #c8281e;
-  --danger-bg: #fdefee;
-  --danger-line: #f5c6c2;
+  --danger-bg: #fdefed;
 
-  --hover: rgba(15, 23, 32, 0.05);
-  --focus-ring: rgba(84, 187, 255, 0.45);
   --shadow: rgba(15, 23, 32, 0.22);
+  // Behind a modal dialog.
+  --scrim: rgba(15, 23, 32, 0.45);
+  // A hairline round photos, so a pale one keeps its edge: pure black or
+  // white, a tint would fringe the picture.
+  --image-edge: oklch(0 0 0 / 0.1);
 
   // Task labels are the one place with more colours: the hue comes from the
-  // label's text (labelHue in src/lib/tasks.ts), these set saturation and
-  // lightness for the theme.
-  --label-bg: 85% 92%;
-  --label-ink: 60% 26%;
+  // label's text (labelHue in src/lib/tasks.ts), these are OKLCH lightness
+  // and chroma, the same for every hue, so no label looks louder or paler
+  // than its neighbours.
+  --label-bg: 0.92 0.036;
+  --label-ink: 0.45 0.075;
 
   // What a field, row or chip is filled with depends on what it sits on:
   // white on the grey page, grey inside a white card (%card in
@@ -107,6 +260,9 @@
   --radius-card: 24px;
   --radius-item: 16px;
   --radius-control: 12px;
+  // Buttons; the admin's frame turns them into pills (PortalShell).
+  --radius-button: 12px;
+  --radius-button-small: 10px;
 
   --font-display: var(--font-unbounded), system-ui, sans-serif;
   --font-body: var(--font-onest), system-ui, sans-serif;
@@ -122,6 +278,30 @@
 @media (prefers-color-scheme: dark) {
   :root[data-theme="system"] {
     @include dark-tokens;
+  }
+}
+
+// The picked accent on <html>, and on any element marked with one (the
+// swatches of AccentPicker show each set in the current theme).
+@each $name, $themes in $accents {
+  [data-accent="#{$name}"] {
+    @include accent-tokens($name, light);
+  }
+
+  :root[data-theme="dark"] {
+    &[data-accent="#{$name}"],
+    [data-accent="#{$name}"] {
+      @include accent-tokens($name, dark);
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root[data-theme="system"] {
+      &[data-accent="#{$name}"],
+      [data-accent="#{$name}"] {
+        @include accent-tokens($name, dark);
+      }
+    }
   }
 }
 

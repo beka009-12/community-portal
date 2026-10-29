@@ -107,4 +107,40 @@ const ThemeSwitcher: FC<IThemeSwitcherProps> = ({ compact = false }) => {
   );
 };
 
+const NEXT_THEME: Record<Theme, Theme> = { light: "dark", dark: "system", system: "light" };
+
+// «Включить тёмную тему»: the adjective agrees with «тему».
+const THEME_ACCUSATIVE: Record<Theme, string> = { light: "светлую", dark: "тёмную", system: "системную" };
+
+interface IThemeToggleProps {
+  className: string;
+}
+
+// One button for a narrow rail: light → dark → system, the icon shows the
+// current one.
+export const ThemeToggle: FC<IThemeToggleProps> = ({ className }) => {
+  const current = useSyncExternalStore(subscribe, readTheme, readServerTheme) ?? "light";
+  const option = OPTIONS.find((item) => item.value === current) ?? OPTIONS[0];
+  // The icon shows the current theme; the name says what a press does.
+  const label = `Включить ${THEME_ACCUSATIVE[NEXT_THEME[current]]} тему`;
+
+  return (
+    <button type="button" className={className} aria-label={label} data-tip={label} onClick={() => applyTheme(NEXT_THEME[current])}>
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        {option.icon}
+      </svg>
+    </button>
+  );
+};
+
 export default ThemeSwitcher;

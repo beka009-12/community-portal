@@ -10,3 +10,7 @@ export const displayName = ({ first_name = "", last_name = "", username = "" }: 
 
 export const initials = ({ first_name = "", last_name = "", username = "" }: PersonName): string =>
   (`${first_name.charAt(0)}${last_name.charAt(0)}` || username.charAt(0) || "?").toUpperCase();
+
+// For tight rows: "Бека Н."; the login when there's no name.
+export const shortName = ({ first_name = "", last_name = "", username = "" }: PersonName): string =>
+  first_name ? `${first_name}${last_name ? ` ${last_name.charAt(0)}.` : ""}` : last_name || username;
