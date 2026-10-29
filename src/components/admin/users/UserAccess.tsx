@@ -97,7 +97,7 @@ const UserAccess: FC<IUserAccessProps> = ({ user }) => {
           />
         )}
       </SettingRow>
-      <SettingRow title="Пароль" description="Старый перестанет работать. Новый покажем один раз — передайте его участнику.">
+      <SettingRow title="Пароль" description="Старый перестанет работать. Новый покажем один раз: передайте его участнику.">
         <ConfirmButton label="Сменить пароль" confirmLabel="Да, сменить" pendingLabel="Меняем…" tone="neutral" onConfirm={resetPassword} />
       </SettingRow>
       {password && <Credentials username={user.username} password={password} />}

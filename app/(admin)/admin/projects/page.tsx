@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import PortalHeader from "@/src/components/portal/PortalHeader";
 import ProjectCreate from "@/src/components/admin/projects/ProjectCreate";
 import ProjectsAdmin from "@/src/components/admin/projects/ProjectsAdmin";
-import PageHeader from "@/src/components/dashboard/PageHeader";
 import { FormSkeleton } from "@/src/ui/form/LoadState";
 
 export const metadata: Metadata = {
@@ -14,11 +14,7 @@ export const metadata: Metadata = {
 const page = () => {
   return (
     <>
-      <PageHeader
-        title="Проекты"
-        description="Проекты сообщества: статусы, категории, команды и участники."
-        action={<ProjectCreate />}
-      />
+      <PortalHeader area="admin" title="Проекты" action={<ProjectCreate />} />
       <Suspense fallback={<FormSkeleton rows={6} />}>
         <ProjectsAdmin />
       </Suspense>

@@ -1,8 +1,10 @@
 "use client";
 
 import { type FC, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
+import { choiceLabel, useChoices } from "@/src/api/choices";
 import { isNotFound, toError } from "@/src/api/errors";
 import { getMeReadQueryKey, useMeRead } from "@/src/api/generated/endpoints/me/me";
 import {
@@ -15,14 +17,22 @@ import {
   useProjectsRead,
 } from "@/src/api/generated/endpoints/projects/projects";
 import { getTeamsReadQueryKey } from "@/src/api/generated/endpoints/teams/teams";
-import BackLink from "@/src/components/dashboard/BackLink";
-import PageHeader from "@/src/components/dashboard/PageHeader";
+import PortalHeader from "@/src/components/portal/PortalHeader";
+import { Columns } from "@/src/components/portal/Columns";
+import Facts from "@/src/components/portal/Facts";
+import { IdentityCard } from "@/src/components/portal/Hero";
+import MemberCards from "@/src/components/membership/MemberCards";
+import Tag from "@/src/components/portal/Tag";
+import kit from "@/src/components/portal/Kit.module.scss";
 import Section from "@/src/components/dashboard/Section";
-import BoardLink from "@/src/components/tasks-sections/BoardLink";
 import MemberRoster from "@/src/components/membership/MemberRoster";
 import Missing from "@/src/components/membership/Missing";
-import ProjectFacts from "@/src/components/projects-sections/ProjectFacts";
 import ProjectForm from "@/src/components/projects-sections/ProjectForm";
+import ProjectProgress from "@/src/components/projects-sections/ProjectProgress";
+import BoardLink from "@/src/components/tasks-sections/BoardLink";
+import { linkLabel } from "@/src/lib/links";
+import { plural } from "@/src/lib/plural";
+import { formatDay } from "@/src/lib/resume-format";
 import ConfirmButton from "@/src/ui/ConfirmButton";
 import DangerZone from "@/src/ui/DangerZone";
 import Dialog from "@/src/ui/Dialog";
@@ -37,6 +47,7 @@ interface IProjectAdminViewProps {
 const ProjectAdminView: FC<IProjectAdminViewProps> = ({ id }) => {
   const project = useProjectsRead(id);
   const me = useMeRead();
+  const choices = useChoices();
   const router = useRouter();
   const queryClient = useQueryClient();
   const add = useProjectsMembersCreate();
@@ -44,13 +55,14 @@ const ProjectAdminView: FC<IProjectAdminViewProps> = ({ id }) => {
   const setRole = useProjectsMembersPartialUpdate();
   const deleteProject = useProjectsDelete();
   const [editing, setEditing] = useState(false);
+  const [roster, setRoster] = useState(false);
 
-  const back = <BackLink href="/admin/projects">Проекты</BackLink>;
-  if (project.isPending) return (<>{back}<FormSkeleton rows={4} /></>);
+  const back = { href: "/admin/projects", label: "Проекты" };
+  if (project.isPending) return (<><PortalHeader area="admin" title="Проект" back={back} /><FormSkeleton rows={4} /></>);
   if (project.isError) {
     return (
       <>
-        {back}
+        <PortalHeader area="admin" title="Проект" back={back} />
         {isNotFound(project.error) ? (
           <Missing text="Такого проекта нет: возможно, его удалили." backHref="/admin/projects" backLabel="К списку" />
         ) : (
@@ -63,6 +75,8 @@ const ProjectAdminView: FC<IProjectAdminViewProps> = ({ id }) => {
   const data = project.data;
   const projectId = String(id);
   const teamId = data.team?.id;
+  const members = data.members ?? [];
+
   // GET me/ lists the admin's own projects.
   const refresh = () =>
     Promise.all([
@@ -84,51 +98,102 @@ const ProjectAdminView: FC<IProjectAdminViewProps> = ({ id }) => {
     router.replace("/admin/projects");
   };
 
+  const aside = (
+    <Section title="О проекте">
+      <Facts
+        facts={[
+          {
+            label: "Команда",
+            value: teamId !== undefined ? <Link href={`/admin/teams/${teamId}`}>{data.team?.name}</Link> : "Без команды",
+          },
+          { label: "Категория", value: data.category || "Не указана" },
+          ...(data.created_at ? [{ label: "Создан", value: formatDay(data.created_at) }] : []),
+          ...(data.demo_url
+            ? [{ label: "Демо", value: <a href={data.demo_url} target="_blank" rel="noreferrer">{linkLabel(data.demo_url)}</a> }]
+            : []),
+          ...(data.github_url
+            ? [{ label: "GitHub", value: <a href={data.github_url} target="_blank" rel="noreferrer">{linkLabel(data.github_url)}</a> }]
+            : []),
+        ]}
+      />
+      <button type="button" className={`${form.button} ${form.buttonGhost} ${kit.wide}`} onClick={() => setEditing(true)}>
+        <PencilIcon />
+        Изменить проект
+      </button>
+      <Dialog open={editing} title="Проект" onClose={() => setEditing(false)}>
+        <ProjectForm project={{ ...data, id }} withTeam onDone={() => setEditing(false)} />
+        <DangerZone text="Проект пропадёт с витрины и из команды вместе с составом. Восстановить нельзя.">
+          <ConfirmButton label="Удалить проект" confirmLabel="Да, удалить" onConfirm={removeProject} />
+        </DangerZone>
+      </Dialog>
+    </Section>
+  );
+
   return (
     <>
-      {back}
-      <PageHeader title={data.name} action={<BoardLink projectId={id} />} />
-      <Section
-        title="О проекте"
-        description="Тимлиды проекта тоже могут обновлять карточку, кроме команды."
-        action={
-          <button type="button" className={`${form.smallButton} ${form.smallText}`} onClick={() => setEditing(true)}>
-            <PencilIcon />
-            Изменить
-          </button>
-        }
-      >
-        <ProjectFacts project={data} teamHref={(team) => `/admin/teams/${team}`} />
-        <Dialog open={editing} title="Проект" onClose={() => setEditing(false)}>
-          <ProjectForm project={{ ...data, id }} withTeam onDone={() => setEditing(false)} />
-          <DangerZone text="Проект пропадёт с витрины и из команды вместе с составом. Восстановить нельзя.">
-            <ConfirmButton label="Удалить проект" confirmLabel="Да, удалить" onConfirm={removeProject} />
-          </DangerZone>
-        </Dialog>
-      </Section>
-      <Section title="Состав" description="Тимлидов назначаете вы. Тимлид сам добавляет и убирает обычных участников.">
-        <MemberRoster
-          members={data.members ?? []}
-          meId={me.data?.id}
-          // The admin layout lets only the admin in.
-          accountRole="Admin"
-          canManage
-          addTitle="Добавить в проект"
-          empty="В проекте пока никого нет."
-          onAdd={async (userId) => {
-            await add.mutateAsync({ projectId, data: { user_id: userId, role: "Member" } });
-            await refresh();
-          }}
-          onRemove={async (userId) => {
-            await remove.mutateAsync({ projectId, userId: String(userId) });
-            await refresh();
-          }}
-          onRoleChange={async (userId, role) => {
-            await setRole.mutateAsync({ projectId, userId: String(userId), data: { role } });
-            await refresh();
-          }}
+      <PortalHeader area="admin" title={data.name} back={back} action={<BoardLink projectId={id} />} />
+      <Columns aside={aside}>
+        <IdentityCard
+          shape="cover"
+          image={data.image}
+          fallback={data.name.charAt(0).toUpperCase()}
+          tags={
+            data.status && (
+              <Tag
+                text={choiceLabel(choices.data?.project_statuses, data.status)}
+                tone={data.status === "In_progress" ? "soft" : "quiet"}
+              />
+            )
+          }
+          body={data.description}
+          empty="Описание пока не заполнено."
         />
-      </Section>
+        <Section
+          title="Состав"
+          description={
+            members.length > 0 ? `${members.length} ${plural(members.length, "участник", "участника", "участников")}` : undefined
+          }
+          action={
+            <button type="button" className={`${form.smallButton} ${form.smallText}`} onClick={() => setRoster(true)}>
+              <PencilIcon />
+              Изменить
+            </button>
+          }
+        >
+          <MemberCards
+            members={members}
+            meId={me.data?.id}
+            empty="В проекте пока никого нет."
+            href={(userId) => `/admin/users/${userId}`}
+          />
+          <Dialog open={roster} title="Состав проекта" onClose={() => setRoster(false)}>
+            <MemberRoster
+              members={members}
+              meId={me.data?.id}
+              // The admin layout lets only the admin in.
+              accountRole="Admin"
+              canManage
+              addTitle="Добавить в проект"
+              empty="В проекте пока никого нет."
+              onAdd={async (userId) => {
+                await add.mutateAsync({ projectId, data: { user_id: userId, role: "Member" } });
+                await refresh();
+              }}
+              onRemove={async (userId) => {
+                await remove.mutateAsync({ projectId, userId: String(userId) });
+                await refresh();
+              }}
+              onRoleChange={async (userId, role) => {
+                await setRole.mutateAsync({ projectId, userId: String(userId), data: { role } });
+                await refresh();
+              }}
+            />
+          </Dialog>
+        </Section>
+        <Section title="Задачи" description="Сколько задач в каждой колонке доски.">
+          <ProjectProgress projectId={id} />
+        </Section>
+      </Columns>
     </>
   );
 };

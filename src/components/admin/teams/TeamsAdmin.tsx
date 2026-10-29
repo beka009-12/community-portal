@@ -3,14 +3,13 @@
 import type { FC } from "react";
 import { keepPreviousData } from "@tanstack/react-query";
 import { useTeamsList } from "@/src/api/generated/endpoints/teams/teams";
-import LinkList from "@/src/components/membership/LinkList";
+import PortalPager from "@/src/components/portal/PortalPager";
+import CoverGrid from "@/src/components/portal/CoverGrid";
+import { PillSearch, Toolbar } from "@/src/components/portal/Toolbar";
 import { plural } from "@/src/lib/plural";
 import { FormSkeleton } from "@/src/ui/form/LoadState";
 import ListError from "../ListError";
-import Pager from "../Pager";
-import SearchField from "../SearchField";
 import { useListParams } from "../use-list-params";
-import scss from "../Admin.module.scss";
 
 const FILTERS = ["search"] as const;
 
@@ -28,7 +27,8 @@ const TeamsAdmin: FC = () => {
     }
     return (
       <div aria-busy={teams.isFetching}>
-        <LinkList
+        <CoverGrid
+          fit="logo"
           items={teams.data.results.map((team) => {
             const count = team.members_count ?? 0;
             return {
@@ -36,27 +36,21 @@ const TeamsAdmin: FC = () => {
               href: `/admin/teams/${team.id}`,
               title: team.name,
               image: team.image,
-              meta: [count === 0 ? "Пока без участников" : `${count} ${plural(count, "участник", "участника", "участников")}`],
+              caption: count === 0 ? "Пока без участников" : `${count} ${plural(count, "участник", "участника", "участников")}`,
             };
           })}
           empty={values.search ? "Ничего не нашли. Попробуйте другое название." : "Команд пока нет."}
         />
-        <Pager page={page} count={teams.data.count} onPage={setPage} />
+        <PortalPager bare page={page} count={teams.data.count} onPage={setPage} />
       </div>
     );
   };
 
   return (
     <>
-      <div className={scss.toolbar}>
-        <SearchField
-          id="teams-search"
-          label="Поиск"
-          placeholder="Название команды"
-          value={values.search}
-          onSearch={(search) => set({ search })}
-        />
-      </div>
+      <Toolbar>
+        <PillSearch label="Поиск" placeholder="Название команды" value={values.search} onSearch={(search) => set({ search })} />
+      </Toolbar>
       {list()}
     </>
   );

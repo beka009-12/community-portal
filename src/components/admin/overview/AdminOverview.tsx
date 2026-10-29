@@ -3,41 +3,30 @@
 import type { FC } from "react";
 import Link from "next/link";
 import { useQueries, type UseQueryResult } from "@tanstack/react-query";
-import { choiceLabel, useChoices } from "@/src/api/choices";
 import { useNewRequests } from "@/src/api/client-requests";
 import { useClientRequestsList } from "@/src/api/generated/endpoints/client-requests/client-requests";
-import { getProjectsListQueryOptions } from "@/src/api/generated/endpoints/projects/projects";
+import { getTeamsReadQueryOptions } from "@/src/api/generated/endpoints/teams/teams";
 import { useUsersList } from "@/src/api/generated/endpoints/users/users";
-import { ClientRequestListStatus, ProjectListStatus, UserListStatus } from "@/src/api/generated/models";
+import { ClientRequestListStatus, type MemberShort, UserListStatus } from "@/src/api/generated/models";
 import { useStats } from "@/src/api/stats";
+import { useAllTeams } from "@/src/api/teams";
 import Section from "@/src/components/dashboard/Section";
-import LinkList from "@/src/components/membership/LinkList";
-import members from "@/src/components/membership/Membership.module.scss";
+import { Columns, Pair } from "@/src/components/portal/Columns";
+import Hero from "@/src/components/portal/Hero";
+import PeopleGrid, { type IPerson } from "@/src/components/portal/PeopleGrid";
+import SplitBar from "@/src/components/portal/SplitBar";
+import { formatCount } from "@/src/components/portal/StatCards";
+import WeekCalendar from "@/src/components/portal/WeekCalendar";
+import kit from "@/src/components/portal/Kit.module.scss";
+import { displayName, initials } from "@/src/lib/people";
+import { plural } from "@/src/lib/plural";
 import { formatDay } from "@/src/lib/resume-format";
 import { useHydrated } from "@/src/lib/use-hydrated";
 import form from "@/src/ui/form/form.module.scss";
-import { ChevronRightIcon } from "@/src/ui/icons";
-import scss from "./Overview.module.scss";
+import { ArrowRightIcon, ChevronRightIcon } from "@/src/ui/icons";
 
 const LATEST_REQUESTS = 5;
-const PROJECT_STATUSES = Object.values(ProjectListStatus);
-
-const formatCount = (value: number | undefined): string => (value === undefined ? "—" : value.toLocaleString("ru-RU"));
-
-interface IStatTileProps {
-  label: string;
-  value: number | undefined;
-  caption?: string;
-  href: string;
-}
-
-const StatTile: FC<IStatTileProps> = ({ label, value, caption, href }) => (
-  <Link href={href} className={scss.tile} aria-busy={value === undefined}>
-    <span className={scss.tileLabel}>{label}</span>
-    <span className={scss.tileValue}>{formatCount(value)}</span>
-    {caption && <span className={scss.tileCaption}>{caption}</span>}
-  </Link>
-);
+const LEADS_SHOWN = 5;
 
 interface IAttentionRow {
   title: string;
@@ -46,145 +35,225 @@ interface IAttentionRow {
   href: string;
 }
 
-// Every number is a count from the list it links to, filtered: the API has
-// no admin summary, and page 1 of a list carries the total.
+interface ILead {
+  user: MemberShort & { id: number };
+  teams: string[];
+}
+
+// The banner: requests waiting for the admin, or a calm line when none are.
+function requestsBanner(fresh: number | undefined, reviewing: number | undefined) {
+  if (fresh === undefined || reviewing === undefined) return { title: "Заявки", body: "Загружаем…", href: null };
+  const waiting = fresh + reviewing;
+  if (waiting === 0) {
+    return { title: "Все заявки разобраны", body: "Новые заявки приходят с формы на сайте и появятся здесь.", href: null };
+  }
+  const parts = [
+    fresh > 0 ? `${fresh} ${plural(fresh, "новая", "новые", "новых")}` : "",
+    reviewing > 0 ? `${reviewing} на рассмотрении` : "",
+  ].filter(Boolean);
+  return {
+    title: `${waiting} ${plural(waiting, "заявка ждёт", "заявки ждут", "заявок ждут")} решения`,
+    body: `${parts.join(" и ")}. Примите заявку и создайте из неё проект или отклоните её.`,
+    href: fresh > 0 ? "/admin/requests?status=New" : "/admin/requests?status=Reviewing",
+  };
+}
+
+// Every number is a count from the list it links to: the API has no admin
+// summary, and page 1 of a list carries the total.
 const AdminOverview: FC = () => {
-  const choices = useChoices();
   const stats = useStats();
   const users = useUsersList();
   const noProfile = useUsersList({ status: UserListStatus.Inactive });
   const blocked = useUsersList({ is_active: "false" });
   const fresh = useNewRequests();
-  // Shared with the menu badge: shown as the server rendered it until hydrated (see useHydrated).
+  // Shared with the rail's badge: shown as the server rendered it until hydrated (see useHydrated).
   const hydrated = useHydrated();
   const freshData = hydrated ? fresh.data : undefined;
   const reviewing = useClientRequestsList({ status: ClientRequestListStatus.Reviewing });
-  const byStatus = useQueries({
-    queries: PROJECT_STATUSES.map((status) => getProjectsListQueryOptions({ status })),
+  // No list of leads in the API: each team's roster has them, a request per team.
+  const teams = useAllTeams();
+  const teamDetails = useQueries({
+    queries: (teams.data ?? []).flatMap((team) => (team.id === undefined ? [] : [getTeamsReadQueryOptions(String(team.id))])),
   });
 
-  const queries: UseQueryResult<unknown, unknown>[] = [stats, users, noProfile, blocked, fresh, reviewing, ...byStatus];
+  const queries: UseQueryResult<unknown, unknown>[] = [stats, users, noProfile, blocked, fresh, reviewing, teams, ...teamDetails];
   const failed = queries.filter((query) => query.isError);
+  const teamsReady = teams.isSuccess && teamDetails.every((query) => query.isSuccess);
 
+  const leads = new Map<number, ILead>();
+  for (const query of teamDetails) {
+    for (const member of query.data?.members ?? []) {
+      const user = member.user;
+      if (member.role !== "Team_Lead" || user?.id === undefined || !query.data) continue;
+      const lead = leads.get(user.id) ?? { user: { ...user, id: user.id }, teams: [] };
+      lead.teams.push(query.data.name);
+      leads.set(user.id, lead);
+    }
+  }
+  const leadPeople: IPerson[] = [...leads.values()].slice(0, LEADS_SHOWN).map(({ user, teams: names }) => ({
+    key: user.id,
+    name: displayName(user) || "Без имени",
+    initials: initials(user),
+    image: user.avatar,
+    caption: names.length > 1 ? `${names[0]} и ещё ${names.length - 1}` : names[0],
+    href: `/admin/users/${user.id}`,
+  }));
+  const projectsWithTeam = teamsReady
+    ? teamDetails.reduce((sum, query) => sum + (query.data?.projects?.length ?? 0), 0)
+    : undefined;
+
+  const accounts = users.data?.count;
+  const showcase = stats.data?.members_count;
+  const hidden = accounts !== undefined && showcase !== undefined ? Math.max(accounts - showcase, 0) : undefined;
+
+  const banner = requestsBanner(freshData?.count, reviewing.data?.count);
   const attention: IAttentionRow[] = [
-    {
-      title: "Новые заявки",
-      caption: "Ждут, пока их возьмут в работу",
-      count: freshData?.count,
-      href: "/admin/requests?status=New",
-    },
-    {
-      title: "На рассмотрении",
-      caption: "Ждут решения: принять или отклонить",
-      count: reviewing.data?.count,
-      href: "/admin/requests?status=Reviewing",
-    },
-    {
-      title: "Без профиля",
-      caption: "Не видны на витрине и в поиске тимлидов",
-      count: noProfile.data?.count,
-      href: "/admin/users?profile=Inactive",
-    },
-    {
-      title: "Заблокированы",
-      caption: "Не могут войти",
-      count: blocked.data?.count,
-      href: "/admin/users?access=false",
-    },
+    { title: "Новые заявки", caption: "Ждут, пока их возьмут в работу", count: freshData?.count, href: "/admin/requests?status=New" },
+    { title: "На рассмотрении", caption: "Принять или отклонить", count: reviewing.data?.count, href: "/admin/requests?status=Reviewing" },
+    { title: "Без профиля", caption: "Не видны на витрине и в поиске тимлидов", count: noProfile.data?.count, href: "/admin/users?profile=Inactive" },
+    { title: "Заблокированы", caption: "Не могут войти", count: blocked.data?.count, href: "/admin/users?access=false" },
   ];
+  const latest = (freshData?.results ?? []).slice(0, LATEST_REQUESTS);
 
-  const projectCounts = byStatus.map((query) => query.data?.count);
-  const projectTotal = projectCounts.reduce<number>((sum, count) => sum + (count ?? 0), 0);
+  const aside = (
+    <>
+      <section className={kit.card} aria-label="Календарь">
+        <WeekCalendar />
+      </section>
+      <Section
+        title="Свежие заявки"
+        description="Новые, ещё не взятые в работу"
+        action={
+          <Link href="/admin/requests" className={kit.cardLink}>
+            Все
+          </Link>
+        }
+      >
+        {!hydrated || fresh.isPending ? (
+          <p className={form.hint}>Загружаем…</p>
+        ) : latest.length === 0 ? (
+          <div className={kit.empty}>
+            <b>Новых заявок нет</b>
+            <p>Как только кто-то оставит заявку на сайте, она появится здесь.</p>
+          </div>
+        ) : (
+          <ul className={kit.attention}>
+            {latest.map((request) => (
+              <li key={request.id ?? request.title}>
+                <Link href={`/admin/requests/${request.id}`} className={kit.attentionRow}>
+                  <span className={kit.rowText}>
+                    <b>{request.title}</b>
+                    <small>{[request.company, request.created_at ? formatDay(request.created_at) : ""].filter(Boolean).join(" · ")}</small>
+                  </span>
+                  <span className={kit.chevron}>
+                    <ChevronRightIcon />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Section>
+    </>
+  );
 
   return (
     <>
       {failed.length > 0 && (
-        <p role="alert" className={`${form.alert} ${scss.alert}`}>
+        <p role="alert" className={`${form.alert} ${kit.notice}`}>
           Часть цифр не загрузилась.
-          <button
-            type="button"
-            className={form.retry}
-            onClick={() => failed.forEach((query) => void query.refetch())}
-          >
+          <button type="button" className={form.retry} onClick={() => failed.forEach((query) => void query.refetch())}>
             Повторить
           </button>
         </p>
       )}
-
-      <div className={scss.tiles}>
-        <StatTile
-          label="Аккаунты"
-          value={users.data?.count}
-          caption={stats.data ? `${formatCount(stats.data.members_count)} на витрине` : undefined}
-          href="/admin/users"
-        />
-        <StatTile label="Команды" value={stats.data?.teams_count} href="/admin/teams" />
-        <StatTile label="Проекты" value={stats.data?.projects_count} href="/admin/projects" />
-        <StatTile
-          label="Компании"
-          value={stats.data?.companies_count}
-          caption="По принятым заявкам"
-          href="/admin/requests?status=Accepted"
-        />
-      </div>
-
-      <Section title="Требует внимания">
-        <ul className={members.list}>
-          {attention.map((row) => (
-            <li key={row.href}>
-              <Link href={row.href} className={`${members.row} ${members.rowLink}`}>
-                <span className={members.text}>
-                  <span className={members.name}>{row.title}</span>
-                  <span className={members.meta}>{row.caption}</span>
-                </span>
-                <span className={`${members.tag} ${row.count ? members.tagLead : ""}`}>{formatCount(row.count)}</span>
-                <span className={members.chevron}>
-                  <ChevronRightIcon />
-                </span>
+      <Columns aside={aside}>
+        <Hero
+          rings
+          title={banner.title}
+          body={banner.body}
+          action={
+            banner.href && (
+              <Link href={banner.href} className={form.button}>
+                Открыть заявки
               </Link>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section title="Свежие заявки" description="Новые, ещё не взятые в работу.">
-        <div className={form.stack}>
-          {!hydrated || fresh.isPending ? (
-            <p className={form.hint}>Загружаем…</p>
-          ) : (
-            <LinkList
-              items={(freshData?.results ?? []).slice(0, LATEST_REQUESTS).map((request) => ({
-                key: request.id ?? request.title,
-                href: `/admin/requests/${request.id}`,
-                title: request.title,
-                meta: [`${request.company} · ${request.name}`, request.created_at ? formatDay(request.created_at) : ""],
-              }))}
-              empty="Новых заявок нет."
+            )
+          }
+        />
+        <Pair>
+          <Section title="Тимлиды" description={leads.size > LEADS_SHOWN ? `Всего ${leads.size}` : undefined}>
+            {teamsReady ? (
+              <PeopleGrid
+                people={leadPeople}
+                empty="Тимлидов пока нет."
+                add={{ label: "Назначить", href: "/admin/teams" }}
+              />
+            ) : (
+              <p className={form.hint}>Загружаем…</p>
+            )}
+          </Section>
+          <Section
+            title="Аккаунты"
+            action={
+              <Link href="/admin/users" className={kit.iconLink} aria-label="Открыть пользователей">
+                <ArrowRightIcon />
+              </Link>
+            }
+          >
+            <span className={`${kit.number} ${kit.numberBig}`}>{formatCount(accounts)}</span>
+            <SplitBar
+              label="Аккаунты: на витрине и скрытые"
+              percent
+              parts={[
+                { label: `${formatCount(showcase)} на витрине`, value: showcase, tone: "ink" },
+                { label: `${formatCount(hidden)} скрыты`, value: hidden, tone: "accent" },
+              ]}
             />
-          )}
-        </div>
-      </Section>
-
-      <Section title="Проекты по статусам" description={projectTotal > 0 ? `Всего ${formatCount(projectTotal)}.` : undefined}>
-        <ul className={scss.statuses}>
-          {PROJECT_STATUSES.map((status, index) => {
-            const count = projectCounts[index];
-            const share = projectTotal > 0 && count ? (count / projectTotal) * 100 : 0;
-            return (
-              <li key={status} className={scss.status}>
-                <Link href={`/admin/projects?status=${status}`} className={scss.statusLink}>
-                  {choiceLabel(choices.data?.project_statuses, status)}
-                </Link>
-                {/* The number next to it carries the value; the bar is only a glance. */}
-                <span className={scss.meter} aria-hidden="true">
-                  <span className={scss.meterFill} style={{ width: `${share}%` }} />
-                </span>
-                <span className={scss.statusCount}>{formatCount(count)}</span>
-              </li>
-            );
-          })}
-        </ul>
-      </Section>
+          </Section>
+        </Pair>
+        <Pair>
+          <Section
+            title="Проекты"
+            action={
+              <Link href="/admin/projects" className={kit.cardLink}>
+                Все проекты
+              </Link>
+            }
+          >
+            <div className={kit.lead}>
+              <span className={kit.number}>{formatCount(stats.data?.projects_count)}</span>
+              <small>
+                {plural(stats.data?.projects_count ?? 0, "проект", "проекта", "проектов")}, из них {formatCount(projectsWithTeam)} у команд
+              </small>
+            </div>
+            <div className={kit.tiles}>
+              <Link href="/admin/teams" className={kit.tile}>
+                <span className={kit.tileNumber}>{formatCount(stats.data?.teams_count)}</span>
+                <small>Команды</small>
+              </Link>
+              <Link href="/admin/requests?status=Accepted" className={kit.tile}>
+                <span className={kit.tileNumber}>{formatCount(stats.data?.companies_count)}</span>
+                <small>Компании</small>
+              </Link>
+            </div>
+          </Section>
+          <Section title="Требует внимания">
+            <ul className={kit.attention}>
+              {attention.map((row) => (
+                <li key={row.href}>
+                  <Link href={row.href} className={`${kit.attentionRow} ${row.count ? kit.attentionHot : ""}`}>
+                    <span className={kit.rowText}>
+                      <b>{row.title}</b>
+                      <small>{row.caption}</small>
+                    </span>
+                    <span className={`${kit.count} ${row.count ? kit.countHot : ""}`}>{formatCount(row.count)}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        </Pair>
+      </Columns>
     </>
   );
 };

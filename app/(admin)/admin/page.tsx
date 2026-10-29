@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import PortalHeader from "@/src/components/portal/PortalHeader";
 import AdminOverview from "@/src/components/admin/overview/AdminOverview";
-import PageHeader from "@/src/components/dashboard/PageHeader";
 
 export const metadata: Metadata = {
   title: "Обзор — Motion Community",
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 const page = () => {
   return (
     <>
-      <PageHeader title="Обзор" description="Сводка по сообществу: участники, команды, проекты и новые заявки." />
+      <PortalHeader area="admin" title="Обзор" />
       <AdminOverview />
     </>
   );
