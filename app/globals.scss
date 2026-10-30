@@ -48,9 +48,9 @@ $accents: (
       accent-mark: #7694e9,
     ),
   ),
-  // The others are light fills, so they take ink text (7.4:1 and up, 5.4:1
-  // on raspberry), and hover goes darker on the light theme. --accent-text
-  // and --accent-mark are the same hue taken deep enough to read on white.
+  // Orange, amber and lime are light fills, so they take ink text (7.4:1 and
+  // up), and hover goes darker on the light theme. --accent-text and
+  // --accent-mark are the same hue taken deep enough to read on white.
 
   // Orange, OKLCH 52°. 23° from --danger: destructive actions keep their
   // red and their wording.
@@ -103,28 +103,33 @@ $accents: (
       accent-mark: #e7b553,
     ),
   ),
-  // Raspberry, OKLCH 355°.
+  // Raspberry, OKLCH 355°. Mid-light like ultramarine, so it takes white
+  // text: ink measured 5.4:1 but read at APCA Lc 43, white reads at Lc 76
+  // once the fill is a step deeper (#F24E9C → #D52E83, 4.6:1). That leaves
+  // no room for a tinted second line, so --on-accent-2 is white too. Dark:
+  // a fill of the same lightness (3.7:1 on --surface), hover a step deeper;
+  // dots and rings keep the lighter #E4609B (5.3:1).
   "raspberry": (
     light: (
-      accent: #f24d9c,
-      accent-hover: #e63990,
+      accent: #d52e83,
+      accent-hover: #c71c78,
       accent-text: #b4206d,
       accent-soft: #ffeef4,
       accent-tint: #ffd6e4,
       on-tint: #573542,
-      on-accent: #0f1720,
-      on-accent-2: #270b18,
-      accent-mark: #f31f93,
+      on-accent: #ffffff,
+      on-accent-2: #ffffff,
+      accent-mark: #d52e83,
     ),
     dark: (
-      accent: #e4609b,
-      accent-hover: #e77da9,
+      accent: #c64481,
+      accent-hover: #bc3a78,
       accent-text: #ef96b8,
       accent-soft: #3f202d,
       accent-tint: #592c3f,
       on-tint: #fcdfe9,
-      on-accent: #0b1015,
-      on-accent-2: #381324,
+      on-accent: #ffffff,
+      on-accent-2: #ffffff,
       accent-mark: #e4609b,
     ),
   ),

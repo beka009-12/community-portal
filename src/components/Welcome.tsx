@@ -1,8 +1,8 @@
 import type { FC, ReactNode } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { MOCK_STATS, type Stats } from "@/src/data/stats";
 import { plural } from "@/src/lib/plural";
+import MotionLogo from "@/src/ui/MotionLogo";
 import ThemeSwitcher from "@/src/ui/ThemeSwitcher";
 import scss from "./Welcome.module.scss";
 
@@ -169,14 +169,7 @@ const Welcome: FC = () => {
       <header className={scss.header}>
         <div className={`${scss.wrap} ${scss.headerRow}`}>
           <Link href="/" className={scss.brand}>
-            <Image
-              src="/brand/motion-logo.svg"
-              alt=""
-              width={253}
-              height={134}
-              unoptimized
-              className={scss.mark}
-            />
+            <MotionLogo className={scss.mark} />
             <span className={scss.brandName}>Motion Community</span>
             <span className={scss.brandChip}>портал участников</span>
           </Link>

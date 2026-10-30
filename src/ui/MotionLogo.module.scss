@@ -1,0 +1,7 @@
+// --accent-mark, not --accent: lime and amber fills read at 1.5:1 and 1.7:1
+// on white, the mark holds 3.4:1 or more on --bg and --surface in every set
+// and both themes (measured 2026-10-30).
+.MotionLogo {
+  display: block;
+  color: var(--accent-mark);
+}

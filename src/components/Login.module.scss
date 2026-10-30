@@ -51,9 +51,10 @@ $split: 960px;
   min-height: 44px;
   border-radius: 10px;
 
-  // The blue logo would vanish on the blue panel.
+  // The panel is the accent itself: the logo takes the panel's ink, white
+  // on ultramarine, dark on the light sets (white on lime reads at 1.5:1).
   .mark {
-    filter: brightness(0) invert(1);
+    color: var(--on-accent);
   }
 }
 

@@ -1,6 +1,6 @@
 import type { FC } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import MotionLogo from "@/src/ui/MotionLogo";
 import BackButton from "./not-found-sections/BackButton";
 import PathCode from "./not-found-sections/PathCode";
 import scss from "./NotFound.module.scss";
@@ -12,7 +12,7 @@ const NotFound: FC = () => {
     <div className={scss.NotFound}>
       <header className={scss.header}>
         <Link href="/" className={scss.brand}>
-          <Image src="/brand/motion-logo.svg" alt="" width={253} height={134} unoptimized className={scss.mark} />
+          <MotionLogo className={scss.mark} />
           <span className={scss.brandName}>Motion Community</span>
         </Link>
       </header>
