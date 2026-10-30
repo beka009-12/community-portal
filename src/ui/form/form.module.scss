@@ -204,7 +204,8 @@
   color: var(--success);
 }
 
-// The screen's main action. Ink on the blue: white would read at 2.1:1.
+// The screen's main action. --on-accent picks the text: white on ultramarine
+// and raspberry, ink on the light sets.
 .button {
   @extend %button;
   min-height: 44px;
