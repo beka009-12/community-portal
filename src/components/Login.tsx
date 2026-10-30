@@ -1,6 +1,6 @@
 import { type FC, Suspense } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import MotionLogo from "@/src/ui/MotionLogo";
 import LoginForm from "./login-sections/LoginForm";
 import scss from "./Login.module.scss";
 
@@ -56,7 +56,7 @@ const Login: FC<ILoginProps> = ({ searchParams }) => {
     <div className={scss.Login}>
       <aside className={scss.panel}>
         <Link href="/" className={scss.brand}>
-          <Image src="/brand/motion-logo.svg" alt="" width={253} height={134} unoptimized className={scss.mark} />
+          <MotionLogo className={scss.mark} />
           <span className={scss.brandName}>Motion Community</span>
         </Link>
 
@@ -91,7 +91,7 @@ const Login: FC<ILoginProps> = ({ searchParams }) => {
       <main className={scss.main}>
         <div className={scss.topbar}>
           <Link href="/" className={scss.mobileBrand} aria-label="Motion Community — на главную">
-            <Image src="/brand/motion-logo.svg" alt="" width={253} height={134} unoptimized className={scss.mark} />
+            <MotionLogo className={scss.mark} />
           </Link>
           <Link href="/" className={scss.back}>
             <ArrowLeft />

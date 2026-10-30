@@ -1,12 +1,12 @@
 "use client";
 
 import { type CSSProperties, type FC, type ReactNode, Suspense, useEffect, useRef } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useNewRequests } from "@/src/api/client-requests";
 import { useUnreadNotifications } from "@/src/api/notifications";
 import { type DashboardArea, type DashboardLink, NAV_SECTIONS } from "@/src/components/dashboard/nav-sections";
+import MotionLogo from "@/src/ui/MotionLogo";
 import { ThemeToggle } from "@/src/ui/ThemeSwitcher";
 import scss from "./PortalShell.module.scss";
 
@@ -149,7 +149,7 @@ const PortalRail: FC<IPortalRailProps> = ({ area, account }) => {
   return (
     <nav ref={ref} className={scss.rail} aria-label={navLabel}>
       <Link href={homeHref} className={scss.logo} aria-label={`Motion Community, ${label}: главная`}>
-        <Image src="/brand/motion-logo.svg" alt="" width={253} height={134} unoptimized />
+        <MotionLogo />
       </Link>
       <span className={scss.separator} aria-hidden="true" />
       <Suspense fallback={<RailLinks links={links} />}>
