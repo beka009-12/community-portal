@@ -25,11 +25,19 @@ $tablet: 900px;
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease,
-    color 0.2s ease,
-    transform 0.15s ease;
+    color 0.2s ease;
 
-  &:active {
-    transform: scale(0.98);
+  // A busy (disabled) button doesn't answer the press.
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      scale 0.15s ease-out;
+
+    &:not(:disabled):active {
+      scale: 0.96;
+    }
   }
 }
 
