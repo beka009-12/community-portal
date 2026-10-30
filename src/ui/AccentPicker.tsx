@@ -2,6 +2,7 @@
 
 import { type FC, useSyncExternalStore } from "react";
 import { ACCENT_STORAGE_KEY, ACCENTS, type Accent, DEFAULT_ACCENT, isAccent } from "@/src/lib/accent";
+import { withoutTransitions } from "@/src/lib/without-transitions";
 import { CheckIcon } from "@/src/ui/icons";
 import scss from "./AccentPicker.module.scss";
 import switcher from "./ThemeSwitcher.module.scss";
@@ -24,8 +25,10 @@ const readServerAccent = (): Accent | null => null;
 
 function applyAccent(accent: Accent) {
   const root = document.documentElement;
-  if (accent === DEFAULT_ACCENT) delete root.dataset.accent;
-  else root.dataset.accent = accent;
+  withoutTransitions(() => {
+    if (accent === DEFAULT_ACCENT) delete root.dataset.accent;
+    else root.dataset.accent = accent;
+  });
   try {
     localStorage.setItem(ACCENT_STORAGE_KEY, accent);
   } catch {

@@ -2,6 +2,7 @@
 
 import { type FC, type ReactNode, useSyncExternalStore } from "react";
 import { THEME_STORAGE_KEY, isTheme, type Theme } from "@/src/lib/theme";
+import { withoutTransitions } from "@/src/lib/without-transitions";
 import scss from "./ThemeSwitcher.module.scss";
 
 const CHANGE_EVENT = "mc-theme-change";
@@ -21,7 +22,9 @@ const readTheme = (): Theme => {
 const readServerTheme = (): Theme | null => null;
 
 function applyTheme(theme: Theme) {
-  document.documentElement.dataset.theme = theme;
+  withoutTransitions(() => {
+    document.documentElement.dataset.theme = theme;
+  });
   try {
     localStorage.setItem(THEME_STORAGE_KEY, theme);
   } catch {
