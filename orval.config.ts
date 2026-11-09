@@ -15,7 +15,7 @@ const withoutLang = <T extends { parameters?: object[] }>(node: T): T =>
 export default defineConfig({
   "community-api": {
     input: {
-      target: "http://13.48.195.5/api/docs/?format=openapi",
+      target: "https://motion.kassi.space/api/docs/?format=openapi",
       // Login/refresh go through Server Actions so tokens stay in httpOnly cookies.
       filters: { mode: "exclude", tags: ["Auth"] },
       override: {
