@@ -683,7 +683,7 @@ if(projectsTasksAttachmentsCreateBody?.file !== undefined) {
  formData.append(`file`, projectsTasksAttachmentsCreateBody.file);
  }
 
-      return customInstance<TaskAttachment>(
+      return customInstance<TaskAttachment[]>(
       {url: `/projects/${projectId}/tasks/${taskId}/attachments/`, method: 'POST',
       headers: {'Content-Type': 'multipart/form-data', },
        data: formData, signal
