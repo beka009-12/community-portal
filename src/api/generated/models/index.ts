@@ -5,6 +5,9 @@
  * OpenAPI spec version: v1
  */
 
+export * from './boardTasksAttachmentsCreateBody';
+export * from './boardTasksList200';
+export * from './boardTasksListParams';
 export * from './certificate';
 export * from './changePassword';
 export * from './clientRequestCreate';

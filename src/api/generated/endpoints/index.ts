@@ -1,3 +1,4 @@
+export * from './board/board';
 export * from './client-requests/client-requests';
 export * from './common/common';
 export * from './me/me';
