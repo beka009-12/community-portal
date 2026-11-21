@@ -14,6 +14,7 @@ import { FormSkeleton, LoadError } from "@/src/ui/form/LoadState";
 import form from "@/src/ui/form/form.module.scss";
 import Select from "@/src/ui/Select";
 import scss from "./ProfileForm.module.scss";
+import SkillsField from "./SkillsField";
 
 type ProfileField = keyof ProfileValues;
 
@@ -116,14 +117,22 @@ const ProfileFields: FC<IProfileFieldsProps> = ({ me }) => {
         </div>
       </Section>
 
-      <Section title="О себе" description="По навыкам вас находят в поиске на витрине.">
-        <div className={form.stack}>
-          <Field label="Навыки" htmlFor="profile-skills" error={errors.skills} hint="Через запятую: React, TypeScript, Figma">
-            <input {...control("skills")} />
-          </Field>
-          <Field label="О себе" htmlFor="profile-bio" error={errors.bio} hint="Пара предложений: чем занимаетесь и что любите делать">
-            <textarea {...control("bio")} rows={5} />
-          </Field>
+      <Section
+        id="profile-skills-card"
+        title="Навыки"
+        description="По навыкам вас находят в поиске на витрине. Выберите популярные или впишите свои."
+      >
+        <SkillsField {...control("skills")} labelledBy="profile-skills-card-title" error={errors.skills} />
+      </Section>
+
+      <Section id="profile-bio-card" title="О себе" description="Пара предложений: чем занимаетесь и что любите делать.">
+        <div className={form.field}>
+          <textarea {...control("bio")} aria-labelledby="profile-bio-card-title" rows={5} />
+          {errors.bio && (
+            <p id="profile-bio-error" className={form.error}>
+              {errors.bio}
+            </p>
+          )}
         </div>
       </Section>
 
