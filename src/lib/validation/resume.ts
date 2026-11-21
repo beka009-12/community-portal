@@ -28,9 +28,12 @@ const blankToUndefined = (value: unknown) => (value === "" ? undefined : value);
 // "YYYY-MM-DD" strings and plain years both compare correctly.
 const notBefore = <T extends string | number>(start: T, end: T | null) => end === null || end >= start;
 
+const PICK_POSITION = "Выберите должность или впишите свою";
+
 const workSchema = z
   .object({
-    position: requiredText(1, 150, "Должность"),
+    // A pick from the list, or the name typed after «Другое».
+    position: z.string({ error: PICK_POSITION }).trim().min(1, PICK_POSITION).max(150, "Не больше 150 символов"),
     company: requiredText(1, 150, "Компания"),
     start_date: requiredDate,
     end_date: optionalDate,
