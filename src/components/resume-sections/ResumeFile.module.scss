@@ -3,14 +3,11 @@
 $wide: 1180px;
 
 // Wide: the page's left column, kept in view while the sections scroll.
-// Tablet: a small sheet beside its title and buttons. Phone: one under
-// the other.
+// Tablet: a small sheet beside its buttons. Phone: one under the other.
 .ResumeFile {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
-    "title"
-    "meta"
     "stack"
     "toolbar"
     "error";
@@ -24,10 +21,8 @@ $wide: 1180px;
 
   @media (min-width: $phone + 1) and (max-width: $wide - 1px) {
     grid-template-columns: 240px minmax(0, 1fr);
-    grid-template-rows: auto auto auto auto 1fr;
+    grid-template-rows: auto auto 1fr;
     grid-template-areas:
-      "stack title"
-      "stack meta"
       "stack toolbar"
       "stack error"
       "stack .";
@@ -38,21 +33,6 @@ $wide: 1180px;
     position: sticky;
     top: 24px;
   }
-}
-
-.title {
-  grid-area: title;
-  font-size: 18px;
-  font-weight: 650;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-}
-
-.meta {
-  grid-area: meta;
-  margin: 4px 0 16px;
-  font-size: 14px;
-  color: var(--muted);
 }
 
 // The pages behind the first: one edge for two pages, two for three or more.
