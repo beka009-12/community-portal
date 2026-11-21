@@ -38,6 +38,9 @@
 .avatar {
   position: relative;
   display: grid;
+  // Pins the cell to the circle: an auto row grows to a tall photo's own
+  // ratio and pushes it out. No overflow: hidden, it would clip the badge.
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   width: 120px;
   height: 120px;

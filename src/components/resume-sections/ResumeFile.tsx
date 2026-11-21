@@ -17,8 +17,6 @@ import { ExpandIcon, ResumeIcon } from "@/src/ui/icons";
 import PdfPage from "./PdfPage";
 import scss from "./ResumeFile.module.scss";
 
-const TITLE_ID = "resume-file-title";
-
 const extension = (href: string) => /\.(\w+)$/.exec(href.split("?")[0])?.[1]?.toLowerCase() ?? "";
 
 interface INoteProps {
@@ -110,19 +108,13 @@ const ResumeFilePicker: FC<IResumeFilePickerProps> = ({ resume }) => {
   };
 
   const busy = upload.isPending ? "Загружаем…" : null;
-  const meta = !href
-    ? "PDF или Word, до 5 МБ"
-    : pdfHref
-      ? pages > 0
-        ? `PDF, ${pages} ${plural(pages, "страница", "страницы", "страниц")}`
-        : "PDF"
-      : "Документ Word";
+  const meta = pages > 0 ? `PDF, ${pages} ${plural(pages, "страница", "страницы", "страниц")}` : "PDF";
 
   let sheet: ReactNode;
   if (!href) {
     sheet = (
       <div className={`${scss.sheet} ${scss.blank}`}>
-        <Note title="Загрузите резюме" text="Перетащите файл сюда или выберите его на компьютере.">
+        <Note title="Загрузите резюме" text="Перетащите файл сюда или выберите его на компьютере. PDF или Word, до 5 МБ.">
           <button type="button" className={form.button} disabled={upload.isPending} aria-busy={upload.isPending} onClick={pick}>
             {busy ?? "Выбрать файл"}
           </button>
@@ -166,7 +158,6 @@ const ResumeFilePicker: FC<IResumeFilePickerProps> = ({ resume }) => {
 
   return (
     <>
-      <p className={scss.meta}>{meta}</p>
       {/* Pages behind the first one: a two-page résumé looks like two sheets. */}
       <div className={scss.stack} data-pages={Math.min(pages, 3) || undefined} data-dragging={dragging || undefined} {...drop}>
         {sheet}
@@ -211,10 +202,7 @@ const ResumeFile: FC = () => {
   const me = useMeRead();
 
   return (
-    <section className={scss.ResumeFile} aria-labelledby={TITLE_ID}>
-      <h2 id={TITLE_ID} className={scss.title}>
-        Файл резюме
-      </h2>
+    <section className={scss.ResumeFile} aria-label="Файл резюме">
       {me.isPending ? (
         <div className={scss.stack}>
           <div className={`${scss.sheet} ${scss.loading}`} aria-busy="true" aria-label="Загрузка" />

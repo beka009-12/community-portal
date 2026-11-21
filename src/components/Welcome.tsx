@@ -1,7 +1,8 @@
 import type { FC, ReactNode } from "react";
 import Link from "next/link";
-import { MOCK_STATS, type Stats } from "@/src/data/stats";
+import type { Stats } from "@/src/api/stats";
 import { plural } from "@/src/lib/plural";
+import { getStats } from "@/src/server/api/stats";
 import MotionLogo from "@/src/ui/MotionLogo";
 import ThemeSwitcher from "@/src/ui/ThemeSwitcher";
 import scss from "./Welcome.module.scss";
@@ -86,6 +87,26 @@ const statRows = (stats: Stats) => [
     ),
   },
 ];
+
+async function CommunityStats() {
+  const stats = await getStats();
+  if (!stats) return null;
+
+  return (
+    <section className={scss.wrap} aria-label="Сообщество в цифрах">
+      <dl className={scss.stats}>
+        {statRows(stats).map((row) => (
+          <div key={row.label} className={scss.stat}>
+            <dt className={scss.statLabel}>{row.label}</dt>
+            <dd className={scss.statValue}>
+              {row.value.toLocaleString("ru-RU")}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
 
 const MEMBER_PERKS = [
   "заполнить профиль и резюме — он появится на витрине",
@@ -233,18 +254,7 @@ const Welcome: FC = () => {
           </div>
         </section>
 
-        <section className={scss.wrap} aria-label="Сообщество в цифрах">
-          <dl className={scss.stats}>
-            {statRows(MOCK_STATS).map((row) => (
-              <div key={row.label} className={scss.stat}>
-                <dt className={scss.statLabel}>{row.label}</dt>
-                <dd className={scss.statValue}>
-                  {row.value.toLocaleString("ru-RU")}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </section>
+        <CommunityStats />
 
         <section className={`${scss.wrap} ${scss.section}`}>
           <h2 className={scss.heading}>Кто вы?</h2>
