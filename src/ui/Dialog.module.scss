@@ -7,6 +7,13 @@
   margin: auto;
   padding: 0;
   box-shadow: 0 32px 64px -24px var(--shadow);
+  // A long form scrolls inside; reaching its end doesn't scroll the page.
+  overscroll-behavior: contain;
+
+  // The bar stays clear of the rounded corners.
+  &::-webkit-scrollbar-track {
+    margin-block: var(--radius-card);
+  }
 
   &::backdrop {
     background: var(--scrim);
