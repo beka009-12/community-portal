@@ -9,7 +9,8 @@ const STATUSES = Object.values(ProjectDetailStatus) as [ProjectDetailStatus, ...
 const projectSchema = z.object({
   name: requiredText(1, 150, "Название"),
   status: z.enum(STATUSES, "Выберите статус"),
-  category: requiredText(1, 150, "Категория"),
+  // From the list, or the old hand-typed one the form keeps (see project-categories).
+  category: z.string("Выберите категорию").trim().min(1, "Выберите категорию").max(150, "Не больше 150 символов"),
   description: requiredText(1, 5000, "Описание"),
   demo_url: nullableUrl(),
   github_url: nullableUrl(),

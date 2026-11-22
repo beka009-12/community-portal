@@ -17,6 +17,7 @@ import { bringTeamIn } from "@/src/api/team-projects";
 import { useAllTeams } from "@/src/api/teams";
 import items from "@/src/components/resume-sections/ResumeItems.module.scss";
 import { mediaUrl } from "@/src/lib/media";
+import { categoryOptions } from "@/src/lib/project-categories";
 import { IMAGE_ACCEPT, type ParseResult } from "@/src/lib/validation/form";
 import {
   ADMIN_PROJECT_FIELDS,
@@ -128,8 +129,13 @@ const ProjectForm: FC<IProjectFormProps> = ({ project, withTeam = false, onDone 
           options={enumOptions(ProjectDetailStatus, choices.data?.project_statuses)}
         />
       </Field>
-      <Field label="Категория" htmlFor={id("category")} required error={errors.category} hint="Например, Web, Mobile, LMS">
-        <input {...control("category")} defaultValue={project?.category} />
+      <Field label="Категория" htmlFor={id("category")} required error={errors.category}>
+        <Select
+          {...control("category")}
+          defaultValue={project?.category ?? ""}
+          placeholder="Выберите категорию"
+          options={categoryOptions(project?.category)}
+        />
       </Field>
       {withTeam && (
         <Field label="Команда" htmlFor={id("team_id")} error={errors.team_id} full>
