@@ -78,7 +78,7 @@ export const IdentityCard: FC<IIdentityCardProps> = ({ shape, image, fallback, t
   const src = mediaUrl(image);
   const text = body?.trim() ? body : empty;
   return (
-    <section className={`${scss.identity} ${shape === "cover" ? "" : scss.identityTile}`}>
+    <section className={`${scss.identity} ${shape === "cover" ? scss.identityFlow : scss.identityTile}`}>
       <span className={`${scss.identityMedia} ${SHAPE_CLASS[shape]}`} aria-hidden="true">
         {src ? <Image src={src} alt="" width={800} height={500} unoptimized /> : fallback}
       </span>

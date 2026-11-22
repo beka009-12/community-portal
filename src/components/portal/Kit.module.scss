@@ -258,6 +258,44 @@ $identity-inset: 10px;
   }
 }
 
+// A cover floats: a description longer than it goes on under it, across the
+// whole card, instead of leaving a gap below the picture. The float's bottom
+// margin is the card's bottom inset when the text is the shorter one.
+.identityFlow {
+  display: flow-root;
+  padding-block-end: 0;
+
+  > .identityMedia {
+    float: inline-start;
+    margin-inline-end: 24px;
+    margin-block-end: $identity-inset;
+  }
+
+  > .identityText {
+    display: block;
+    padding: 18px 18px 28px;
+
+    > * + * {
+      margin-block-start: 12px;
+    }
+  }
+
+  .identityBody {
+    max-width: none;
+  }
+
+  @media (max-width: $phone) {
+    > .identityMedia {
+      float: none;
+      margin: 0 0 6px;
+    }
+
+    > .identityText {
+      padding: 10px 10px 22px;
+    }
+  }
+}
+
 .identityMedia {
   display: grid;
   flex: none;
