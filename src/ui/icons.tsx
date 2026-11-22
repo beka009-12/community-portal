@@ -261,3 +261,31 @@ export const PhotoReplaceIcon: FC = () => (
     <path d="M18 10V3M15 6l3-3 3 3" />
   </Icon>
 );
+
+// Row-size actions on a picture: put a file up, throw it out, take that back.
+export const UploadIcon: FC = () => (
+  <Icon size={16}>
+    <path d="M12 15V4M7.5 8.5 12 4l4.5 4.5" />
+    <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+  </Icon>
+);
+
+export const TrashIcon: FC = () => (
+  <Icon size={16}>
+    <path d="M4 7h16M10 11v6M14 11v6" />
+    <path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+  </Icon>
+);
+
+export const CrossIcon: FC = () => (
+  <Icon size={16}>
+    <path d="M7 7l10 10M17 7 7 17" />
+  </Icon>
+);
+
+export const UndoIcon: FC = () => (
+  <Icon size={16}>
+    <path d="M9 14 4 9l5-5" />
+    <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+  </Icon>
+);

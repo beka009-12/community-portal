@@ -91,7 +91,7 @@ const TeamView: FC<ITeamViewProps> = ({ id }) => {
       <PortalHeader area="account" title={name} back={back} />
       <Columns aside={aside}>
         <IdentityCard
-          shape="cover"
+          shape="logo"
           image={image}
           fallback={name.charAt(0).toUpperCase()}
           body={description}

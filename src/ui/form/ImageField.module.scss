@@ -1,0 +1,78 @@
+@use "../../styles/portal" as *;
+
+// The tile on the leading side, what it is and what to do with it beside.
+// More the form's header than one of its fields: a step more room under it
+// than between the fields (the grid's 20px), so it reads as its own group.
+.ImageField {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+// The picture as the card's tile shows it: whole, on the field's grey; the
+// fallback letter on the accent tint, as on the card.
+.tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  overflow: hidden;
+  padding: 10px;
+  border-radius: var(--radius-item);
+  background: var(--fill);
+
+  &[data-empty="true"] {
+    padding: 0;
+    background: var(--accent-tint);
+    color: var(--on-tint);
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 600;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  @media (max-width: $phone) {
+    width: 64px;
+    height: 64px;
+    padding: 8px;
+
+    &[data-empty="true"] {
+      font-size: 24px;
+    }
+  }
+}
+
+// Label and buttons fill the tile's height, so their edges meet its edges.
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+// Reads as the form's other labels.
+.label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.status {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
