@@ -1,6 +1,6 @@
-// The portal colours a member can pick, the default first. The values are
-// $accents in app/globals.scss, under the same keys.
-export const ACCENTS = ["ultramarine", "orange", "amber", "raspberry", "lime"] as const;
+// The portal colours a member can pick, the default first, then round the
+// colour wheel. The values are $accents in app/globals.scss, under the same keys.
+export const ACCENTS = ["ultramarine", "violet", "raspberry", "orange", "amber", "lime", "teal", "sky"] as const;
 export type Accent = (typeof ACCENTS)[number];
 
 export const DEFAULT_ACCENT: Accent = ACCENTS[0];

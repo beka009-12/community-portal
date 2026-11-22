@@ -1,3 +1,9 @@
+// Eight colours don't fit one line on a narrow screen: they wrap inside
+// the switcher's well.
+.picker {
+  flex-wrap: wrap;
+}
+
 .swatch {
   display: grid;
   flex: none;

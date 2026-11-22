@@ -39,10 +39,13 @@ function applyAccent(accent: Accent) {
 
 const LABELS: Record<Accent, string> = {
   ultramarine: "Ультрамарин",
+  violet: "Фиолетовый",
+  raspberry: "Малиновый",
   orange: "Оранжевый",
   amber: "Янтарный",
-  raspberry: "Малиновый",
   lime: "Лайм",
+  teal: "Бирюзовый",
+  sky: "Голубой",
 };
 
 // Looks like the theme switcher beside it. Each swatch carries its own
@@ -51,7 +54,7 @@ const AccentPicker: FC = () => {
   const current = useSyncExternalStore(subscribe, readAccent, readServerAccent);
 
   return (
-    <div className={switcher.switcher} role="group" aria-label="Цвет портала">
+    <div className={`${switcher.switcher} ${scss.picker}`} role="group" aria-label="Цвет портала">
       {ACCENTS.map((accent) => (
         <button
           key={accent}

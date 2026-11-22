@@ -159,6 +159,84 @@ $accents: (
       accent-mark: #a1da45,
     ),
   ),
+  // Teal, OKLCH 192°. 42° from --success, so «готово» stays its own green.
+  // A light fill under ink, as orange, amber and lime (2026-11-22).
+  "teal": (
+    light: (
+      accent: #1abcb8,
+      accent-hover: #18b1ae,
+      accent-text: #1c716f,
+      accent-soft: #e5f8f7,
+      accent-tint: #bdeeeb,
+      on-tint: #1d4543,
+      on-accent: #0f1720,
+      on-accent-2: #003b3a,
+      accent-mark: #1a928f,
+    ),
+    dark: (
+      accent: #3ed7d2,
+      accent-hover: #44e9e4,
+      accent-text: #69e9e4,
+      accent-soft: #022d2c,
+      accent-tint: #003e3d,
+      on-tint: #d2efed,
+      on-accent: #001d1d,
+      on-accent-2: #003634,
+      accent-mark: #3ed7d2,
+    ),
+  ),
+  // Sky, OKLCH 235°: 33° off ultramarine, a light fill under ink where
+  // ultramarine is deep under white, so the two blues never pass for one.
+  "sky": (
+    light: (
+      accent: #19aeef,
+      accent-hover: #17a4e2,
+      accent-text: #1b6b92,
+      accent-soft: #e8f6ff,
+      accent-tint: #c5e9ff,
+      on-tint: #244151,
+      on-accent: #0f1720,
+      on-accent-2: #0b374d,
+      accent-mark: #198abe,
+    ),
+    dark: (
+      accent: #52c1fb,
+      accent-hover: #81cffc,
+      accent-text: #94d0f4,
+      accent-soft: #0c2a39,
+      accent-tint: #003a54,
+      on-tint: #d6ecf9,
+      on-accent: #001b2a,
+      on-accent-2: #003249,
+      accent-mark: #52c1fb,
+    ),
+  ),
+  // Violet, OKLCH 305°, between ultramarine and raspberry. Deep under white
+  // on light (6.1:1 on cards), like ultramarine.
+  "violet": (
+    light: (
+      accent: #911ae0,
+      accent-hover: #8216ca,
+      accent-text: #841fcc,
+      accent-soft: #f6f0ff,
+      accent-tint: #eadbfe,
+      on-tint: #482f62,
+      on-accent: #ffffff,
+      on-accent-2: #f0e7fc,
+      accent-mark: #911ae0,
+    ),
+    dark: (
+      accent: #be84fb,
+      accent-hover: #c99cfb,
+      accent-text: #c8a5f2,
+      accent-soft: #2c2138,
+      accent-tint: #3e2b52,
+      on-tint: #ece3f8,
+      on-accent: #1e122a,
+      on-accent-2: #37214d,
+      accent-mark: #be84fb,
+    ),
+  ),
 );
 
 // --accent-text: small text and focus rings; --accent-mark: dots, rings, a
