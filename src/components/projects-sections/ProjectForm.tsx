@@ -1,6 +1,6 @@
 "use client";
 
-import { type FC, useRef } from "react";
+import { type FC, useRef, useState } from "react";
 import Image from "next/image";
 import { useQueryClient } from "@tanstack/react-query";
 import { enumOptions, useChoices } from "@/src/api/choices";
@@ -23,9 +23,11 @@ import {
   ADMIN_PROJECT_FIELDS,
   parseAdminProject,
   parseProject,
+  PROJECT_DESCRIPTION_MAX,
   PROJECT_FIELDS,
   type ProjectValues,
 } from "@/src/lib/validation/project";
+import CharCount from "@/src/ui/form/CharCount";
 import Field from "@/src/ui/form/Field";
 import FormActions from "@/src/ui/form/FormActions";
 import { useDialogForm } from "@/src/ui/form/use-dialog-form";
@@ -83,6 +85,7 @@ const ProjectForm: FC<IProjectFormProps> = ({ project, withTeam = false, onDone 
   const queryClient = useQueryClient();
   const update = useProjectsPartialUpdate();
   const savedId = useRef<number | undefined>(undefined);
+  const [descriptionLength, setDescriptionLength] = useState(project?.description?.length ?? 0);
   const parse = (formData: FormData): ParseResult<ProjectValues> =>
     withTeam ? parseAdminProject(formData) : parseProject(formData);
 
@@ -115,6 +118,8 @@ const ProjectForm: FC<IProjectFormProps> = ({ project, withTeam = false, onDone 
     ],
   });
   const cover = mediaUrl(project?.image);
+  const description = control("description");
+  const descriptionCount = `${description.id}-count`;
 
   return (
     <form ref={ref} className={scss.grid} onSubmit={handleSubmit} noValidate>
@@ -143,7 +148,15 @@ const ProjectForm: FC<IProjectFormProps> = ({ project, withTeam = false, onDone 
         </Field>
       )}
       <Field label="Описание" htmlFor={id("description")} required error={errors.description} full>
-        <textarea {...control("description")} rows={6} defaultValue={project?.description} />
+        <textarea
+          {...description}
+          aria-describedby={[description["aria-describedby"], descriptionCount].filter(Boolean).join(" ")}
+          rows={6}
+          maxLength={PROJECT_DESCRIPTION_MAX}
+          defaultValue={project?.description}
+          onChange={(event) => setDescriptionLength(event.target.value.length)}
+        />
+        <CharCount id={descriptionCount} length={descriptionLength} max={PROJECT_DESCRIPTION_MAX} />
       </Field>
       <Field label="Демо" htmlFor={id("demo_url")} error={errors.demo_url}>
         <input {...control("demo_url")} type="url" placeholder="https://…" spellCheck={false} defaultValue={project?.demo_url ?? ""} />
