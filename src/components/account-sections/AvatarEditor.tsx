@@ -1,8 +1,8 @@
 "use client";
 
-import { type FC, type KeyboardEvent, type PointerEvent, useEffect, useRef, useState } from "react";
+import { type FC, type KeyboardEvent, type PointerEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import form from "@/src/ui/form/form.module.scss";
-import { RotateIcon } from "@/src/ui/icons";
+import { PhotoReplaceIcon, RotateIcon, ZoomInIcon, ZoomOutIcon } from "@/src/ui/icons";
 import scss from "./AvatarEditor.module.scss";
 
 const MAX_ZOOM = 4;
@@ -10,6 +10,7 @@ const MAX_ZOOM = 4;
 const OUTPUT = 512;
 const KEY_MOVE = 0.02;
 const KEY_ZOOM = 0.1;
+const BUTTON_ZOOM = 0.25;
 
 interface IPoint {
   x: number;
@@ -76,8 +77,14 @@ async function renderCrop(img: HTMLImageElement, size: ISize, offset: IPoint, zo
 }
 
 interface IAvatarEditorProps {
-  // An object URL of the picked file: same-origin, so the canvas may read it.
+  // An object URL of a picked file, or the saved photo through our /media
+  // proxy: same-origin either way, so the canvas may read it.
   src: string;
+  // A picked file saves as it is; the saved photo only once it's reframed,
+  // or the same picture would go up again, a little blurrier.
+  fresh: boolean;
+  // On the leading side, apart from the save: «Удалить фото».
+  remove?: ReactNode;
   pending: boolean;
   error: string | null;
   onPickAnother: () => void;
@@ -85,8 +92,8 @@ interface IAvatarEditorProps {
 }
 
 // Drag to frame, zoom with the slider, the wheel or two fingers, turn by
-// quarters. The keyboard does the same: arrows move, + and − zoom.
-const AvatarEditor: FC<IAvatarEditorProps> = ({ src, pending, error, onPickAnother, onSave }) => {
+// quarters, or swap the photo for another file. The keyboard does the same: arrows move, + and − zoom.
+const AvatarEditor: FC<IAvatarEditorProps> = ({ src, fresh, remove, pending, error, onPickAnother, onSave }) => {
   const frameRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
   const pointers = useRef(new Map<number, IPoint>());
@@ -187,6 +194,8 @@ const AvatarEditor: FC<IAvatarEditorProps> = ({ src, pending, error, onPickAnoth
 
   const base = size ? baseSize(size) : null;
   const message = broken ? "Не получилось открыть это фото. Выберите другое." : (renderError ?? error);
+  const changed = zoom !== 1 || turns !== 0 || position.x !== 0 || position.y !== 0;
+  const canSave = Boolean(size) && (fresh || changed) && !pending;
 
   return (
     <div className={scss.AvatarEditor}>
@@ -227,39 +236,75 @@ const AvatarEditor: FC<IAvatarEditorProps> = ({ src, pending, error, onPickAnoth
       </div>
 
       <div className={scss.controls}>
-        <label className={scss.zoom}>
-          <span>Масштаб</span>
+        <div className={scss.zoom}>
+          <button
+            type="button"
+            className={scss.tool}
+            disabled={!size || zoom <= 1}
+            aria-label="Уменьшить"
+            onClick={() => setZoom(clampZoom(zoom - BUTTON_ZOOM))}
+          >
+            <ZoomOutIcon />
+          </button>
           <input
             type="range"
+            className={scss.slider}
             min={1}
             max={MAX_ZOOM}
             step={0.01}
             value={zoom}
             disabled={!size}
+            aria-label="Масштаб"
+            aria-valuetext={`${Math.round(zoom * 100)}%`}
             onChange={(event) => setZoom(clampZoom(Number(event.target.value)))}
           />
-        </label>
-        <button type="button" className={form.smallButton} disabled={!size} onClick={() => setTurns((current) => (current + 1) % 4)}>
-          <RotateIcon />
-          Повернуть
-        </button>
+          <button
+            type="button"
+            className={scss.tool}
+            disabled={!size || zoom >= MAX_ZOOM}
+            aria-label="Увеличить"
+            onClick={() => setZoom(clampZoom(zoom + BUTTON_ZOOM))}
+          >
+            <ZoomInIcon />
+          </button>
+        </div>
+        <div className={scss.tools}>
+          <button
+            type="button"
+            className={scss.tool}
+            disabled={!size}
+            aria-label="Повернуть на 90°"
+            title="Повернуть на 90°"
+            onClick={() => setTurns((current) => (current + 1) % 4)}
+          >
+            <RotateIcon />
+          </button>
+          <button
+            type="button"
+            className={scss.tool}
+            disabled={pending}
+            aria-label="Выбрать другое фото"
+            title="Выбрать другое фото"
+            onClick={onPickAnother}
+          >
+            <PhotoReplaceIcon />
+          </button>
+        </div>
       </div>
 
-      <p className={form.hint}>В круге то, что увидят на карточке и в списках.</p>
+      <p className={`${form.hint} ${scss.hint}`}>Перетащите фото, чтобы выбрать кадр. На карточке будет то, что в круге.</p>
       {message && (
-        <p role="alert" className={form.error}>
+        <p role="alert" className={`${form.error} ${scss.hint}`}>
           {message}
         </p>
       )}
 
-      <div className={scss.actions}>
-        <button type="button" className={`${form.button} ${form.buttonGhost}`} disabled={pending} onClick={onPickAnother}>
-          Другое фото
-        </button>
+      <div className={scss.footer}>
+        {remove}
         <button
           type="button"
-          className={form.button}
-          disabled={!size || pending}
+          className={`${form.button} ${scss.save}`}
+          disabled={!canSave}
           aria-busy={pending}
           onClick={() => void handleSave()}
         >

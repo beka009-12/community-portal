@@ -9,6 +9,8 @@ interface IConfirmButtonProps {
   pendingLabel?: string;
   // Red for what can't be undone; neutral for what can (block, a new password).
   tone?: "danger" | "neutral";
+  // "small" in lists and danger zones; "regular" beside full-size buttons.
+  size?: "small" | "regular";
   // Throws a user-facing message on failure.
   onConfirm: () => Promise<void>;
 }
@@ -20,9 +22,15 @@ const ConfirmButton: FC<IConfirmButtonProps> = ({
   confirmLabel,
   pendingLabel = "Удаляем…",
   tone = "danger",
+  size = "small",
   onConfirm,
 }) => {
   const danger = tone === "danger";
+  const small = size === "small";
+  const classes = small
+    ? { idle: danger ? scss.smallDanger : "", commit: danger ? scss.smallDangerSolid : scss.smallSolid, cancel: "" }
+    : { idle: danger ? scss.buttonDanger : scss.buttonGhost, commit: danger ? scss.buttonDangerSolid : "", cancel: scss.buttonGhost };
+  const base = small ? scss.smallButton : scss.button;
   const [asking, setAsking] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -44,7 +52,7 @@ const ConfirmButton: FC<IConfirmButtonProps> = ({
       <span className={scss.confirm}>
         <button
           type="button"
-          className={`${scss.smallButton} ${danger ? scss.smallDanger : ""}`}
+          className={`${base} ${classes.idle}`}
           onClick={() => {
             setError(null);
             setAsking(true);
@@ -65,14 +73,14 @@ const ConfirmButton: FC<IConfirmButtonProps> = ({
     <span className={scss.confirm}>
       <button
         type="button"
-        className={`${scss.smallButton} ${danger ? scss.smallDangerSolid : scss.smallSolid}`}
+        className={`${base} ${classes.commit}`}
         disabled={pending}
         aria-busy={pending}
         onClick={() => void confirm()}
       >
         {pending ? pendingLabel : confirmLabel}
       </button>
-      <button type="button" className={scss.smallButton} disabled={pending} onClick={() => setAsking(false)}>
+      <button type="button" className={`${base} ${classes.cancel}`} disabled={pending} onClick={() => setAsking(false)}>
         Отмена
       </button>
     </span>

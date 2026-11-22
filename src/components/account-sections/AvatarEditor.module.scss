@@ -1,5 +1,7 @@
 @use "../../styles/portal" as *;
 
+$frame: 320px;
+
 .AvatarEditor {
   display: flex;
   flex-direction: column;
@@ -10,7 +12,7 @@
 .frame {
   position: relative;
   isolation: isolate;
-  width: min(100%, 360px);
+  width: min(100%, #{$frame});
   aspect-ratio: 1;
   margin: 0 auto;
   overflow: hidden;
@@ -51,37 +53,86 @@
   pointer-events: none;
 }
 
+// Under the frame and as wide as it: zoom as one group, turning and
+// swapping the photo as another.
+.controls,
+.hint {
+  width: min(100%, #{$frame});
+  margin-inline: auto;
+}
+
 .controls {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 12px 16px;
+  gap: 16px;
 }
 
 .zoom {
   display: flex;
-  flex: 1 1 220px;
+  flex: 1;
   align-items: center;
-  gap: 12px;
-  font-size: 14px;
-  font-weight: 600;
+  gap: 4px;
+  min-width: 0;
+}
 
-  input {
-    flex: 1;
-    min-width: 0;
-    height: 32px;
-    accent-color: var(--accent);
-    cursor: pointer;
+.tools {
+  display: flex;
+  flex: none;
+  gap: 4px;
+}
 
-    &:disabled {
-      cursor: default;
-    }
+.slider {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  accent-color: var(--accent);
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
   }
 }
 
-.actions {
+.tool {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-button-small);
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  transition-property: background-color, color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+
+  &:hover:not(:disabled) {
+    background: var(--fill);
+    color: var(--text);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+}
+
+.hint {
+  margin-top: -4px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+// Removing on the leading side, the save on the trailing one.
+.footer {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 8px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.save {
+  margin-inline-start: auto;
 }

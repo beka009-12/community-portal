@@ -238,3 +238,26 @@ export const RotateIcon: FC = () => (
     <path d="M20 4v5h-5" />
   </Icon>
 );
+
+export const ZoomOutIcon: FC = () => (
+  <Icon>
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20 20-4-4M8 11h6" />
+  </Icon>
+);
+
+export const ZoomInIcon: FC = () => (
+  <Icon>
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20 20-4-4M8 11h6M11 8v6" />
+  </Icon>
+);
+
+// A picture with an arrow up: put another photo in its place.
+export const PhotoReplaceIcon: FC = () => (
+  <Icon>
+    <path d="M21 12v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h6" />
+    <path d="m3 16 5-5 5 5" />
+    <path d="M18 10V3M15 6l3-3 3 3" />
+  </Icon>
+);

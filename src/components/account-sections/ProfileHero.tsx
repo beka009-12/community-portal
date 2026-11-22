@@ -71,7 +71,7 @@ const Card: FC<ICardProps> = ({ me }) => {
     return () => URL.revokeObjectURL(source);
   }, [source]);
 
-  // No photo yet: straight to the files. A photo: replace it or remove it.
+  // No photo yet: straight to the files. A photo: open it in the frame.
   const handleAvatarClick = () => {
     setError(null);
     if (src) setDialogOpen(true);
@@ -131,8 +131,8 @@ const Card: FC<ICardProps> = ({ me }) => {
         disabled={upload.isPending}
         aria-busy={upload.isPending}
         aria-haspopup="dialog"
-        aria-label={src ? "Фото профиля: заменить или удалить" : "Загрузить фото"}
-        title={src ? "Заменить или удалить фото" : "JPG, PNG или WebP, до 20 МБ"}
+        aria-label={src ? "Изменить фото профиля" : "Загрузить фото"}
+        title={src ? "Изменить фото" : "JPG, PNG или WebP, до 20 МБ"}
       >
         {src ? <Image src={src} alt="" width={120} height={120} unoptimized /> : <span>{initials(me)}</span>}
         <span className={scss.badge} aria-hidden="true">

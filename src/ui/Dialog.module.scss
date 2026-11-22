@@ -34,11 +34,17 @@
   }
 }
 
+.sm,
 .md,
 .lg {
   @media (min-width: $phone + 1) {
     width: min(var(--dialog-width), calc(100vw - 32px));
   }
+}
+
+// A photo or one short choice: room for the picture, not for a form.
+.sm {
+  --dialog-width: 520px;
 }
 
 .md {
