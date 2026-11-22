@@ -31,10 +31,22 @@ $wide: 1180px;
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  max-width: 100%;
   min-height: 28px;
   font-size: 13px;
   font-weight: 600;
   color: var(--muted);
+
+  svg {
+    flex: none;
+  }
+}
+
+// A long project or task name stays on one line.
+.crumbLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .crumbChip {
@@ -45,8 +57,12 @@ $wide: 1180px;
   color: var(--on-accent);
 }
 
-a.crumb:hover {
-  color: var(--text);
+a.crumb {
+  @media (hover: hover) {
+    &:hover {
+      color: var(--text);
+    }
+  }
 }
 
 .title {

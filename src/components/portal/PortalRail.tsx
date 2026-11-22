@@ -7,6 +7,7 @@ import { useNewRequests } from "@/src/api/client-requests";
 import { useUnreadNotifications } from "@/src/api/notifications";
 import { type DashboardArea, type DashboardLink, NAV_SECTIONS } from "@/src/components/dashboard/nav-sections";
 import MotionLogo from "@/src/ui/MotionLogo";
+import { startOver } from "./back-trail";
 import { ThemeToggle } from "@/src/ui/ThemeSwitcher";
 import scss from "./PortalShell.module.scss";
 
@@ -30,6 +31,8 @@ const RailLink: FC<IRailLinkProps & Partial<ICountedLinkProps>> = ({ link, activ
     aria-label={count ? `${link.label}, ${countLabel}: ${count}` : link.label}
     aria-current={active ? "page" : undefined}
     data-tip={link.label}
+    // A section from the rail is a fresh start: back no longer retraces.
+    onClick={startOver}
   >
     {link.icon}
     {count ? (
@@ -148,7 +151,7 @@ const PortalRail: FC<IPortalRailProps> = ({ area, account }) => {
   const ref = useDismissibleTips();
   return (
     <nav ref={ref} className={scss.rail} aria-label={navLabel}>
-      <Link href={homeHref} className={scss.logo} aria-label={`Motion Community, ${label}: главная`}>
+      <Link href={homeHref} className={scss.logo} aria-label={`Motion Community, ${label}: главная`} onClick={startOver}>
         <MotionLogo />
       </Link>
       <span className={scss.separator} aria-hidden="true" />
