@@ -231,3 +231,10 @@ export const CheckIcon: FC = () => (
     <path d="m5 12.5 4.5 4.5L19 7.5" />
   </Icon>
 );
+
+export const RotateIcon: FC = () => (
+  <Icon size={16}>
+    <path d="M20 12a8 8 0 1 1-2.34-5.66" />
+    <path d="M20 4v5h-5" />
+  </Icon>
+);

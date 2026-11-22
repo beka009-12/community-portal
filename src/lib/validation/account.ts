@@ -80,9 +80,13 @@ export const parseLink = (link: ProfileLink, formData: FormData) =>
   parseForm(z.object({ [link]: linkSchema(LINK_RULES[link]) }), formData);
 export const parsePasswordChange = (formData: FormData) => parseForm(passwordChangeSchema, formData);
 
-// null: the file can go to the API.
+// The photo is cropped and re-encoded in the browser before upload, so the
+// picked file may be bigger than the API's limit: a phone shot often is.
+const MAX_AVATAR_SOURCE_BYTES = 4 * MAX_FILE_BYTES;
+
+// null: the photo can go to the editor.
 export function avatarError(file: File): string | null {
   if (!IMAGE_ACCEPT.split(",").includes(file.type)) return "Нужна картинка в JPG, PNG или WebP";
-  if (file.size > MAX_FILE_BYTES) return "Файл больше 5 МБ";
+  if (file.size > MAX_AVATAR_SOURCE_BYTES) return "Файл больше 20 МБ";
   return null;
 }
