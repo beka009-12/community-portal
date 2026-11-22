@@ -27,6 +27,11 @@ export const createTeam = (card: ITeamCard): Promise<TeamDetail> =>
 export const updateTeam = (id: number, card: ITeamCard): Promise<TeamDetail> =>
   customInstance<TeamDetail>({ url: `/teams/${id}/`, method: "PATCH", data: teamForm(card) });
 
+// Multipart can't send null, so clearing the logo is a JSON PATCH of its
+// own, as with the avatar.
+export const removeTeamImage = (id: number): Promise<TeamDetail> =>
+  customInstance<TeamDetail>({ url: `/teams/${id}/`, method: "PATCH", data: { image: null } });
+
 // For a select: every team, page after page (20 per page, API.md). Under the
 // list's key, so a change to the teams refreshes it too.
 export const useAllTeams = () =>

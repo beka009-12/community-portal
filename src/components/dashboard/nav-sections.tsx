@@ -52,10 +52,11 @@ export const NAV_SECTIONS: Record<DashboardArea, DashboardSection> = {
     navLabel: "Разделы админки",
     links: [
       { href: "/admin", label: "Обзор", icon: <OverviewIcon /> },
-      { href: "/admin/users", label: "Пользователи", icon: <MembersIcon /> },
+      { href: "/admin/users", label: "Участники", icon: <MembersIcon /> },
       { href: "/admin/teams", label: "Команды", icon: <TeamsIcon /> },
       { href: "/admin/projects", label: "Проекты", icon: <ProjectsIcon /> },
       { href: "/admin/requests", label: "Заявки", icon: <RequestsIcon />, badge: "new-requests" },
+      { href: "/admin/settings", label: "Настройки", icon: <SettingsIcon /> },
     ],
   },
 };

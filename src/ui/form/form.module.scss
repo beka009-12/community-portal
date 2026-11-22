@@ -115,6 +115,18 @@
   color: var(--danger);
 }
 
+.count {
+  font-size: 13px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  color: var(--muted);
+}
+
+.countOver {
+  color: var(--danger);
+}
+
 // A group heading inside a long form: space above, no rule.
 .section {
   display: flex;

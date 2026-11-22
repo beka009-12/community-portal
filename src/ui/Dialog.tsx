@@ -10,8 +10,8 @@ interface IDialogProps {
   onClose: () => void;
   // Off for dialogs whose inputs aren't drafts, like a search box.
   confirmDiscard?: boolean;
-  // Wider than a short form: a long form ("md") or a photo ("lg").
-  size?: "md" | "lg";
+  // Narrower than a short form for one picture ("sm"), wider for a long form ("md") or a big photo ("lg").
+  size?: "sm" | "md" | "lg";
   children: ReactNode;
 }
 

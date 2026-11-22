@@ -14,6 +14,7 @@ import {
 } from "@/src/api/generated/endpoints/projects/projects";
 import Section from "@/src/components/dashboard/Section";
 import MemberRoster from "@/src/components/membership/MemberRoster";
+import TeamCatchUp from "@/src/components/membership/TeamCatchUp";
 import Missing from "@/src/components/membership/Missing";
 import { Columns } from "@/src/components/portal/Columns";
 import Facts from "@/src/components/portal/Facts";
@@ -144,6 +145,16 @@ const ProjectView: FC<IProjectViewProps> = ({ id }) => {
             )
           }
         >
+          {lead && (
+            <TeamCatchUp
+              projectId={id}
+              teamId={teamId}
+              teamName={data.team?.name}
+              members={members}
+              keepLeads={me.data?.role === "Admin"}
+              onAdded={refresh}
+            />
+          )}
           <MemberCards
             members={members}
             meId={me.data?.id}

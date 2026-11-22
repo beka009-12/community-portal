@@ -11,6 +11,7 @@ import {
   useTeamsMembersDelete,
   useTeamsRead,
 } from "@/src/api/generated/endpoints/teams/teams";
+import { joinTeamProjects } from "@/src/api/team-projects";
 import Section from "@/src/components/dashboard/Section";
 import MemberRoster from "@/src/components/membership/MemberRoster";
 import Missing from "@/src/components/membership/Missing";
@@ -90,7 +91,7 @@ const TeamView: FC<ITeamViewProps> = ({ id }) => {
       <PortalHeader area="account" title={name} back={back} />
       <Columns aside={aside}>
         <IdentityCard
-          shape="cover"
+          shape="logo"
           image={image}
           fallback={name.charAt(0).toUpperCase()}
           body={description}
@@ -124,6 +125,7 @@ const TeamView: FC<ITeamViewProps> = ({ id }) => {
                 empty="В команде пока никого нет."
                 onAdd={async (userId) => {
                   await add.mutateAsync({ teamId: String(id), data: { user_id: userId, role: "Member" } });
+                  await joinTeamProjects(queryClient, userId, projects);
                   await refresh();
                 }}
                 onRemove={async (userId) => {

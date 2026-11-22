@@ -4,13 +4,17 @@ import { nullableUrl, optionalImage, parseForm, requiredText } from "./form";
 
 const STATUSES = Object.values(ProjectDetailStatus) as [ProjectDetailStatus, ...ProjectDetailStatus[]];
 
+// The API takes more; the card reads best short, so the form holds it to this for now.
+export const PROJECT_DESCRIPTION_MAX = 500;
+
 // What a lead may change on the card. No team_id: the API would let a lead
 // move the project out of its team, and that's the admin's call.
 const projectSchema = z.object({
   name: requiredText(1, 150, "Название"),
   status: z.enum(STATUSES, "Выберите статус"),
-  category: requiredText(1, 150, "Категория"),
-  description: requiredText(1, 5000, "Описание"),
+  // From the list, or the old hand-typed one the form keeps (see project-categories).
+  category: z.string("Выберите категорию").trim().min(1, "Выберите категорию").max(150, "Не больше 150 символов"),
+  description: requiredText(1, PROJECT_DESCRIPTION_MAX, "Описание"),
   demo_url: nullableUrl(),
   github_url: nullableUrl(),
   image: optionalImage,

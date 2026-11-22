@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties, FC, ReactNode } from "react";
+import type { FC } from "react";
 import Link from "next/link";
 import { useQueries, type UseQueryResult } from "@tanstack/react-query";
 import { choiceLabel, useChoices } from "@/src/api/choices";
@@ -36,8 +36,6 @@ import scss from "./AdminOverview.module.scss";
 const LATEST_REQUESTS = 5;
 const LEADS_SHOWN = 3;
 
-type StageStyle = CSSProperties & Record<"--order", number>;
-
 interface IAttentionRow {
   title: string;
   caption: string;
@@ -66,16 +64,6 @@ function requestsBanner(fresh: number, reviewing: number) {
     href: fresh > 0 ? "/admin/requests?status=New" : "/admin/requests?status=Reviewing",
   };
 }
-
-// One block of the page coming in, a beat after the one before it.
-const Stage: FC<{ order: number; children: ReactNode }> = ({ order, children }) => {
-  const style: StageStyle = { "--order": order };
-  return (
-    <div className={scss.stage} style={style}>
-      {children}
-    </div>
-  );
-};
 
 // Rows of a list while it loads: a circle and two lines each.
 const RowBones: FC<{ rows: number; round?: boolean }> = ({ rows, round = false }) => (
@@ -164,39 +152,35 @@ const AdminOverview: FC = () => {
 
   const aside = (
     <>
-      <Stage order={1}>
-        <section className={kit.card} aria-label="Календарь">
-          <WeekCalendar />
-        </section>
-      </Stage>
-      <Stage order={2}>
-        <Section title="Последние заявки" description="С формы на сайте, новые сверху">
-          {latest.isPending ? (
-            <RowBones rows={3} />
-          ) : requests.length === 0 ? (
-            <p className={kit.plainEmpty}>Заявок ещё не было.</p>
-          ) : (
-            <ul className={kit.attention}>
-              {requests.map((request) => (
-                <li key={request.id ?? request.title}>
-                  <Link href={`/admin/requests/${request.id}`} className={kit.attentionRow}>
-                    <span className={`${kit.rowText} ${scss.wraps}`}>
-                      <b className={scss.title}>{request.title}</b>
-                      <small>{[request.company, request.created_at ? formatDay(request.created_at) : ""].filter(Boolean).join(", ")}</small>
-                    </span>
-                    {request.status && (
-                      <Tag
-                        text={choiceLabel(choices.data?.client_request_statuses, request.status)}
-                        tone={REQUEST_STATUS_TONE[request.status]}
-                      />
-                    )}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Section>
-      </Stage>
+      <section className={kit.card} aria-label="Календарь">
+        <WeekCalendar />
+      </section>
+      <Section title="Последние заявки" description="С формы на сайте, новые сверху">
+        {latest.isPending ? (
+          <RowBones rows={3} />
+        ) : requests.length === 0 ? (
+          <p className={kit.plainEmpty}>Заявок ещё не было.</p>
+        ) : (
+          <ul className={kit.attention}>
+            {requests.map((request) => (
+              <li key={request.id ?? request.title}>
+                <Link href={`/admin/requests/${request.id}`} className={kit.attentionRow}>
+                  <span className={`${kit.rowText} ${scss.wraps}`}>
+                    <b className={scss.title}>{request.title}</b>
+                    <small>{[request.company, request.created_at ? formatDay(request.created_at) : ""].filter(Boolean).join(", ")}</small>
+                  </span>
+                  {request.status && (
+                    <Tag
+                      text={choiceLabel(choices.data?.client_request_statuses, request.status)}
+                      tone={REQUEST_STATUS_TONE[request.status]}
+                    />
+                  )}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Section>
     </>
   );
 
@@ -211,97 +195,89 @@ const AdminOverview: FC = () => {
         </p>
       )}
       <Columns aside={aside}>
-        <Stage order={0}>
-          {banner ? (
-            <Hero
-              rings
-              title={banner.title}
-              body={banner.body}
-              action={
-                banner.href && (
-                  <Link href={banner.href} className={form.button}>
-                    Открыть заявки
-                  </Link>
-                )
-              }
-            />
-          ) : fresh.isError || reviewing.isError ? (
-            <Hero rings title="Заявки не загрузились" body="Нажмите «Повторить» над баннером." />
-          ) : (
-            <HeroBones />
-          )}
-        </Stage>
-        <Stage order={1}>
-          <StatCards
-            stats={[
-              {
-                label: "Аккаунты",
-                value: users.data?.count,
-                caption: stats.data ? `${formatCount(stats.data.members_count)} на витрине` : undefined,
-                href: "/admin/users",
-              },
-              {
-                label: "Команды",
-                value: stats.data?.teams_count,
-                caption: people === undefined ? undefined : `${formatCount(people)} ${plural(people, "человек", "человека", "человек")} в командах`,
-                href: "/admin/teams",
-              },
-              {
-                label: "Проекты",
-                value: stats.data?.projects_count,
-                caption: inProgress.data ? `${formatCount(inProgress.data.count)} в работе` : undefined,
-                href: "/admin/projects",
-              },
-              {
-                label: "Компании",
-                value: stats.data?.companies_count,
-                caption: "По принятым заявкам",
-                href: "/admin/requests?status=Accepted",
-              },
-            ]}
+        {banner ? (
+          <Hero
+            rings
+            title={banner.title}
+            body={banner.body}
+            action={
+              banner.href && (
+                <Link href={banner.href} className={form.button}>
+                  Открыть заявки
+                </Link>
+              )
+            }
           />
-        </Stage>
+        ) : fresh.isError || reviewing.isError ? (
+          <Hero rings title="Заявки не загрузились" body="Нажмите «Повторить» над баннером." />
+        ) : (
+          <HeroBones />
+        )}
+        <StatCards
+          stats={[
+            {
+              label: "Аккаунты",
+              value: users.data?.count,
+              caption: stats.data ? `${formatCount(stats.data.members_count)} на витрине` : undefined,
+              href: "/admin/users",
+            },
+            {
+              label: "Команды",
+              value: stats.data?.teams_count,
+              caption: people === undefined ? undefined : `${formatCount(people)} ${plural(people, "человек", "человека", "человек")} в командах`,
+              href: "/admin/teams",
+            },
+            {
+              label: "Проекты",
+              value: stats.data?.projects_count,
+              caption: inProgress.data ? `${formatCount(inProgress.data.count)} в работе` : undefined,
+              href: "/admin/projects",
+            },
+            {
+              label: "Компании",
+              value: stats.data?.companies_count,
+              caption: "По принятым заявкам",
+              href: "/admin/requests?status=Accepted",
+            },
+          ]}
+        />
         <Pair>
-          <Stage order={2}>
-            <Section title="Тимлиды" description={leads.size > LEADS_SHOWN ? `Всего ${leads.size}` : undefined}>
-              {!teamsReady ? (
-                <RowBones rows={LEADS_SHOWN} round />
-              ) : shownLeads.length === 0 ? (
-                <p className={kit.plainEmpty}>Тимлидов пока нет. Их назначают в настройках команды.</p>
-              ) : (
-                <ul className={kit.attention}>
-                  {shownLeads.map(({ user, teams: names }) => (
-                    <li key={user.id}>
-                      <Link href={`/admin/users/${user.id}`} className={kit.attentionRow}>
-                        <RowAvatar image={user.avatar} fallback={initials(user)} />
-                        <span className={kit.rowText}>
-                          <b>{displayName(user) || "Без имени"}</b>
-                          <small>{names.length > 1 ? `${names[0]} и ещё ${names.length - 1}` : names[0]}</small>
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </Section>
-          </Stage>
-          <Stage order={3}>
-            <Section title="Требует внимания">
+          <Section title="Тимлиды" description={leads.size > LEADS_SHOWN ? `Всего ${leads.size}` : undefined}>
+            {!teamsReady ? (
+              <RowBones rows={LEADS_SHOWN} round />
+            ) : shownLeads.length === 0 ? (
+              <p className={kit.plainEmpty}>Тимлидов пока нет. Их назначают в настройках команды.</p>
+            ) : (
               <ul className={kit.attention}>
-                {attention.map((row) => (
-                  <li key={row.title}>
-                    <Link href={row.href} className={kit.attentionRow}>
+                {shownLeads.map(({ user, teams: names }) => (
+                  <li key={user.id}>
+                    <Link href={`/admin/users/${user.id}`} className={kit.attentionRow}>
+                      <RowAvatar image={user.avatar} fallback={initials(user)} />
                       <span className={kit.rowText}>
-                        <b>{row.title}</b>
-                        <small>{row.caption}</small>
+                        <b>{displayName(user) || "Без имени"}</b>
+                        <small>{names.length > 1 ? `${names[0]} и ещё ${names.length - 1}` : names[0]}</small>
                       </span>
-                      <span className={`${kit.count} ${row.count ? kit.countHot : ""}`}>{formatCount(row.count)}</span>
                     </Link>
                   </li>
                 ))}
               </ul>
-            </Section>
-          </Stage>
+            )}
+          </Section>
+          <Section title="Требует внимания">
+            <ul className={kit.attention}>
+              {attention.map((row) => (
+                <li key={row.title}>
+                  <Link href={row.href} className={kit.attentionRow}>
+                    <span className={kit.rowText}>
+                      <b>{row.title}</b>
+                      <small>{row.caption}</small>
+                    </span>
+                    <span className={`${kit.count} ${row.count ? kit.countHot : ""}`}>{formatCount(row.count)}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Section>
         </Pair>
       </Columns>
     </>

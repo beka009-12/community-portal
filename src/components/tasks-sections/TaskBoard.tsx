@@ -83,6 +83,8 @@ const TaskBoard: FC<ITaskBoardProps> = ({ projectId }) => {
       <PortalHeader
         area="account"
         title={project.data.name}
+        // The project page has the same title: a task's back link tells them apart.
+        crumb={`Доска · ${project.data.name}`}
         back={back}
         description="Доска задач. Перетащите карточку в другую колонку, чтобы сменить статус. Двигают задачу её исполнитель, тимлид и администратор; автор меняет статус на странице задачи."
         action={

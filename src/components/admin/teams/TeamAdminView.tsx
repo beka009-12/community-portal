@@ -86,7 +86,7 @@ const TeamAdminView: FC<ITeamAdminViewProps> = ({ id }) => {
       />
       <Columns aside={aside}>
         <IdentityCard
-          shape="cover"
+          shape="logo"
           image={image}
           fallback={name.charAt(0).toUpperCase()}
           body={description}

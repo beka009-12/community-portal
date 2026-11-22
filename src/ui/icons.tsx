@@ -238,3 +238,54 @@ export const RotateIcon: FC = () => (
     <path d="M20 4v5h-5" />
   </Icon>
 );
+
+export const ZoomOutIcon: FC = () => (
+  <Icon>
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20 20-4-4M8 11h6" />
+  </Icon>
+);
+
+export const ZoomInIcon: FC = () => (
+  <Icon>
+    <circle cx="11" cy="11" r="7" />
+    <path d="m20 20-4-4M8 11h6M11 8v6" />
+  </Icon>
+);
+
+// A picture with an arrow up: put another photo in its place.
+export const PhotoReplaceIcon: FC = () => (
+  <Icon>
+    <path d="M21 12v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h6" />
+    <path d="m3 16 5-5 5 5" />
+    <path d="M18 10V3M15 6l3-3 3 3" />
+  </Icon>
+);
+
+// Row-size actions on a picture: put a file up, throw it out, take that back.
+export const UploadIcon: FC = () => (
+  <Icon size={16}>
+    <path d="M12 15V4M7.5 8.5 12 4l4.5 4.5" />
+    <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+  </Icon>
+);
+
+export const TrashIcon: FC = () => (
+  <Icon size={16}>
+    <path d="M4 7h16M10 11v6M14 11v6" />
+    <path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+  </Icon>
+);
+
+export const CrossIcon: FC = () => (
+  <Icon size={16}>
+    <path d="M7 7l10 10M17 7 7 17" />
+  </Icon>
+);
+
+export const UndoIcon: FC = () => (
+  <Icon size={16}>
+    <path d="M9 14 4 9l5-5" />
+    <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" />
+  </Icon>
+);

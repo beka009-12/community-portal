@@ -78,7 +78,7 @@ const UsersAdmin: FC = () => {
               tag: userTag(user),
             };
           })}
-          empty={filtered ? "Никого не нашли. Измените поиск или фильтр." : "Пользователей пока нет."}
+          empty={filtered ? "Никого не нашли. Измените поиск или фильтр." : "Участников пока нет."}
           footer={<PortalPager page={page} count={users.data.count} onPage={setPage} />}
         />
       </div>

@@ -15,6 +15,7 @@ import {
   useTeamsMembersPartialUpdate,
   useTeamsRead,
 } from "@/src/api/generated/endpoints/teams/teams";
+import { joinTeamProjects } from "@/src/api/team-projects";
 import PortalHeader from "@/src/components/portal/PortalHeader";
 import { Columns } from "@/src/components/portal/Columns";
 import Section from "@/src/components/dashboard/Section";
@@ -126,6 +127,7 @@ const TeamSettings: FC<ITeamSettingsProps> = ({ id }) => {
             empty="В команде пока никого нет."
             onAdd={async (userId) => {
               await add.mutateAsync({ teamId, data: { user_id: userId, role: "Member" } });
+              await joinTeamProjects(queryClient, userId, data.projects ?? []);
               await refresh();
             }}
             onRemove={async (userId) => {

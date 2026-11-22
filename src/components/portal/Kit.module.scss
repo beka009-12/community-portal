@@ -31,10 +31,22 @@ $wide: 1180px;
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  max-width: 100%;
   min-height: 28px;
   font-size: 13px;
   font-weight: 600;
   color: var(--muted);
+
+  svg {
+    flex: none;
+  }
+}
+
+// A long project or task name stays on one line.
+.crumbLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .crumbChip {
@@ -45,8 +57,12 @@ $wide: 1180px;
   color: var(--on-accent);
 }
 
-a.crumb:hover {
-  color: var(--text);
+a.crumb {
+  @media (hover: hover) {
+    &:hover {
+      color: var(--text);
+    }
+  }
 }
 
 .title {
@@ -108,6 +124,39 @@ a.crumb:hover {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 0 16px;
+}
+
+// The page comes in block by block (stage-enter): the main column from the
+// top, the aside a beat behind it. A pair's cards take a beat each and the
+// pair itself stays put. Columns marks itself data-staged, so the shell
+// doesn't move the whole of it as well.
+@include stage-keyframes;
+
+.column > *,
+.pair > * {
+  @include stage-enter;
+}
+
+.column > * {
+  --stage: 6;
+}
+
+.column > .pair {
+  animation: none;
+}
+
+@for $i from 1 through 5 {
+  .column > :nth-child(#{$i}) {
+    --stage: #{$i};
+  }
+
+  .column + .column > :nth-child(#{$i}) {
+    --stage: #{$i + 1};
+  }
+}
+
+.pair > :nth-child(2) {
+  --stage-step: 1;
 }
 
 /* Banner */
@@ -242,6 +291,44 @@ $identity-inset: 10px;
   }
 }
 
+// A cover floats: a description longer than it goes on under it, across the
+// whole card, instead of leaving a gap below the picture. The float's bottom
+// margin is the card's bottom inset when the text is the shorter one.
+.identityFlow {
+  display: flow-root;
+  padding-block-end: 0;
+
+  > .identityMedia {
+    float: inline-start;
+    margin-inline-end: 24px;
+    margin-block-end: $identity-inset;
+  }
+
+  > .identityText {
+    display: block;
+    padding: 18px 18px 28px;
+
+    > * + * {
+      margin-block-start: 12px;
+    }
+  }
+
+  .identityBody {
+    max-width: none;
+  }
+
+  @media (max-width: $phone) {
+    > .identityMedia {
+      float: none;
+      margin: 0 0 6px;
+    }
+
+    > .identityText {
+      padding: 10px 10px 22px;
+    }
+  }
+}
+
 .identityMedia {
   display: grid;
   flex: none;
@@ -287,11 +374,11 @@ $identity-inset: 10px;
     background: var(--fill);
   }
 
+  // A small logo grows to the tile instead of sitting tiny in its middle.
   img {
-    width: auto;
-    height: auto;
-    max-width: 100%;
-    max-height: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
     border-radius: 8px;
   }
 
@@ -423,18 +510,24 @@ $identity-inset: 10px;
 .statHot {
   background: var(--accent-soft);
 
-  .statLink {
-  color: var(--text);
-
-  @media (hover: hover) {
-    &:hover {
-      box-shadow: var(--hover-ring);
-    }
+  .statLabel {
+    color: var(--on-tint);
   }
 }
 
-.statLabel {
-    color: var(--on-tint);
+// The whole card opens its list. Under the pointer only the number changes:
+// it takes the accent's text colour (4.5:1 on cards and on --accent-soft).
+.statLink {
+  color: var(--text);
+
+  .number {
+    transition: color 150ms ease-out;
+  }
+
+  @media (hover: hover) {
+    &:hover .number {
+      color: var(--accent-text);
+    }
   }
 }
 

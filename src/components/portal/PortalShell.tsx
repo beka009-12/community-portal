@@ -1,5 +1,6 @@
-import type { FC, ReactNode } from "react";
+import { type FC, type ReactNode, Suspense } from "react";
 import type { DashboardArea } from "@/src/components/dashboard/nav-sections";
+import BackTrailRecorder from "./BackTrailRecorder";
 import PortalRail from "./PortalRail";
 import scss from "./PortalShell.module.scss";
 
@@ -15,6 +16,9 @@ const PortalShell: FC<IPortalShellProps> = ({ area, account, children }) => (
   <div className={scss.shell}>
     <PortalRail area={area} account={account} />
     <main className={scss.content}>{children}</main>
+    <Suspense fallback={null}>
+      <BackTrailRecorder />
+    </Suspense>
   </div>
 );
 

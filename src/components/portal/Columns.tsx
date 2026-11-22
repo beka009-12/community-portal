@@ -9,7 +9,8 @@ interface IColumnsProps {
 }
 
 export const Columns: FC<IColumnsProps> = ({ aside, children }) => (
-  <div className={scss.columns}>
+  // Its blocks come in one by one (Kit.module.scss), not the whole of it.
+  <div className={scss.columns} data-staged="">
     <div className={scss.column}>{children}</div>
     <div className={scss.column}>{aside}</div>
   </div>

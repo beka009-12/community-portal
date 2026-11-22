@@ -7,6 +7,13 @@
   margin: auto;
   padding: 0;
   box-shadow: 0 32px 64px -24px var(--shadow);
+  // A long form scrolls inside; reaching its end doesn't scroll the page.
+  overscroll-behavior: contain;
+
+  // The bar stays clear of the rounded corners.
+  &::-webkit-scrollbar-track {
+    margin-block: var(--radius-card);
+  }
 
   &::backdrop {
     background: var(--scrim);
@@ -27,11 +34,17 @@
   }
 }
 
+.sm,
 .md,
 .lg {
   @media (min-width: $phone + 1) {
     width: min(var(--dialog-width), calc(100vw - 32px));
   }
+}
+
+// A photo or one short choice: room for the picture, not for a form.
+.sm {
+  --dialog-width: 520px;
 }
 
 .md {

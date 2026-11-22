@@ -16,14 +16,21 @@
 //
 // Every set was measured in both themes: text on the fill, on its hover and
 // on --accent-soft / --accent-tint at 4.5:1 or more; --accent-text at 4.5:1 on
-// white, on grey wells and on --accent-soft; --accent-mark at 3:1 on the page.
-// The steps of one set share a hue, only lightness and chroma change.
+// white, on grey wells and on --accent-soft; --accent-mark at 3:1 on the page,
+// on cards and on wells. The steps of one set share an OKLCH hue, only
+// lightness and chroma change.
+//
+// Light: ultramarine and raspberry are deep fills under white text (6:1 and
+// 4.6:1); orange, amber and lime are light fills under ink, held deep enough
+// to show on a white card (2.1:1 and up; amber and lime were 1.7 and 1.5 to
+// 1 and melted into it, 2026-11-22).
+//
+// Dark (2026-11-22): every accent is a luminous fill, OKLCH L 0.72–0.82 at
+// 86–96% of its hue's reach, under ink of its own hue, as Material's dark
+// tones do. Deep fills under white read at 3.2:1 on the cards and looked
+// black there; these read at 6.4:1 and up. Hover goes lighter.
 $accents: (
-  // Ultramarine #324FF0 (OKLCH 268°) is deep: white text on it reads at 6:1.
-  // On the dark theme it is a step lighter so a fill still stands off the
-  // surfaces (3.2:1); hover goes back to the light fill, since lighter would
-  // drop white below 4.5:1. Its fill reads at 3.2:1 on --surface, so dots and
-  // rings take a lighter step (5.9:1).
+  // Ultramarine, OKLCH 268°.
   "ultramarine": (
     light: (
       accent: #324ff0,
@@ -37,21 +44,17 @@ $accents: (
       accent-mark: #324ff0,
     ),
     dark: (
-      accent: #3b5cea,
-      accent-hover: #324ff0,
-      accent-text: #a2b6ea,
-      accent-soft: #202a47,
-      accent-tint: #2c3b64,
-      on-tint: #dee8ff,
-      on-accent: #ffffff,
-      on-accent-2: #ecf2ff,
-      accent-mark: #7694e9,
+      accent: #7fa0fc,
+      accent-hover: #96b2fc,
+      accent-text: #9eb6f2,
+      accent-soft: #1d253d,
+      accent-tint: #263359,
+      on-tint: #dfe8fd,
+      on-accent: #0e172f,
+      on-accent-2: #1d2a56,
+      accent-mark: #7fa0fc,
     ),
   ),
-  // Orange, amber and lime are light fills, so they take ink text (7.4:1 and
-  // up), and hover goes darker on the light theme. --accent-text and
-  // --accent-mark are the same hue taken deep enough to read on white.
-
   // Orange, OKLCH 52°. 23° from --danger: destructive actions keep their
   // red and their wording.
   "orange": (
@@ -67,48 +70,45 @@ $accents: (
       accent-mark: #ca6616,
     ),
     dark: (
-      accent: #ee9052,
-      accent-hover: #f1a77a,
-      accent-text: #ee9d6b,
-      accent-soft: #3f2412,
-      accent-tint: #5a3117,
-      on-tint: #fce2d3,
-      on-accent: #0b1015,
-      on-accent-2: #4d2f1d,
-      accent-mark: #ee9052,
+      accent: #fb8d40,
+      accent-hover: #fca671,
+      accent-text: #f4af86,
+      accent-soft: #382011,
+      accent-tint: #512a0f,
+      on-tint: #f9e3d6,
+      on-accent: #2a1002,
+      on-accent-2: #4b2000,
+      accent-mark: #fb8d40,
     ),
   ),
   // Amber, OKLCH 82°.
   "amber": (
     light: (
-      accent: #fbbb27,
-      accent-hover: #ebaf24,
+      accent: #e5a919,
+      accent-hover: #d9a017,
       accent-text: #7b5b17,
       accent-soft: #fbf2e3,
       accent-tint: #f4e0be,
       on-tint: #473f30,
       on-accent: #0f1720,
-      on-accent-2: #534427,
+      on-accent-2: #4d3a13,
       accent-mark: #a67a16,
     ),
     dark: (
-      accent: #e7b553,
-      accent-hover: #f4c66e,
-      accent-text: #d6a952,
-      accent-soft: #38290a,
-      accent-tint: #4f3906,
-      on-tint: #f4e6ce,
-      on-accent: #0b1015,
-      on-accent-2: #534427,
-      accent-mark: #e7b553,
+      accent: #f7b826,
+      accent-hover: #fdcc6f,
+      accent-text: #f8d28d,
+      accent-soft: #312409,
+      accent-tint: #473100,
+      on-tint: #f2e6d2,
+      on-accent: #221600,
+      on-accent-2: #3d2a00,
+      accent-mark: #f7b826,
     ),
   ),
-  // Raspberry, OKLCH 355°. Mid-light like ultramarine, so it takes white
-  // text: ink measured 5.4:1 but read at APCA Lc 43, white reads at Lc 76
-  // once the fill is a step deeper (#F24E9C → #D52E83, 4.6:1). That leaves
-  // no room for a tinted second line, so --on-accent-2 is white too. Dark:
-  // a fill of the same lightness (3.7:1 on --surface), hover a step deeper;
-  // dots and rings keep the lighter #E4609B (5.3:1).
+  // Raspberry, OKLCH 355°. On light, ink measured 5.4:1 but read at APCA
+  // Lc 43, white reads at Lc 76 on the deeper #D52E83 (4.6:1), which leaves
+  // no room for a tinted second line, so --on-accent-2 is white too.
   "raspberry": (
     light: (
       accent: #d52e83,
@@ -122,40 +122,119 @@ $accents: (
       accent-mark: #d52e83,
     ),
     dark: (
-      accent: #c64481,
-      accent-hover: #bc3a78,
-      accent-text: #ef96b8,
-      accent-soft: #3f202d,
-      accent-tint: #592c3f,
-      on-tint: #fcdfe9,
-      on-accent: #ffffff,
-      on-accent-2: #ffffff,
-      accent-mark: #e4609b,
+      accent: #fb69ab,
+      accent-hover: #fc8ab9,
+      accent-text: #f397bb,
+      accent-soft: #381d27,
+      accent-tint: #512537,
+      on-tint: #f9e0e9,
+      on-accent: #290d19,
+      on-accent-2: #4b1930,
+      accent-mark: #fb69ab,
     ),
   ),
-  // Lime, OKLCH 128°. 22° from --success: «готово» keeps its label.
+  // Lime, OKLCH 128°. 22° from --success: «готово» keeps its label. Dark
+  // takes 86% of the hue's reach: at 95% it turned acid.
   "lime": (
     light: (
-      accent: #ace84c,
-      accent-hover: #a2d947,
+      accent: #8ac318,
+      accent-hover: #83b916,
       accent-text: #4b6917,
       accent-soft: #eff7e7,
       accent-tint: #d9eac7,
       on-tint: #3b4431,
       on-accent: #0f1720,
-      on-accent-2: #44562d,
+      on-accent-2: #324419,
       accent-mark: #648e16,
     ),
     dark: (
-      accent: #a2cf63,
-      accent-hover: #b0e16c,
-      accent-text: #92be51,
-      accent-soft: #243014,
-      accent-tint: #324419,
-      on-tint: #e1edd4,
-      on-accent: #0b1015,
-      on-accent-2: #3e4e28,
-      accent-mark: #a2cf63,
+      accent: #a1da45,
+      accent-hover: #afeb4b,
+      accent-text: #b7ec6b,
+      accent-soft: #202b12,
+      accent-tint: #2b3c10,
+      on-tint: #e2ecd7,
+      on-accent: #111c02,
+      on-accent-2: #223500,
+      accent-mark: #a1da45,
+    ),
+  ),
+  // Teal, OKLCH 192°. 42° from --success, so «готово» stays its own green.
+  // A light fill under ink, as orange, amber and lime (2026-11-22).
+  "teal": (
+    light: (
+      accent: #1abcb8,
+      accent-hover: #18b1ae,
+      accent-text: #1c716f,
+      accent-soft: #e5f8f7,
+      accent-tint: #bdeeeb,
+      on-tint: #1d4543,
+      on-accent: #0f1720,
+      on-accent-2: #003b3a,
+      accent-mark: #1a928f,
+    ),
+    dark: (
+      accent: #3ed7d2,
+      accent-hover: #44e9e4,
+      accent-text: #69e9e4,
+      accent-soft: #022d2c,
+      accent-tint: #003e3d,
+      on-tint: #d2efed,
+      on-accent: #001d1d,
+      on-accent-2: #003634,
+      accent-mark: #3ed7d2,
+    ),
+  ),
+  // Sky, OKLCH 235°: 33° off ultramarine, a light fill under ink where
+  // ultramarine is deep under white, so the two blues never pass for one.
+  "sky": (
+    light: (
+      accent: #19aeef,
+      accent-hover: #17a4e2,
+      accent-text: #1b6b92,
+      accent-soft: #e8f6ff,
+      accent-tint: #c5e9ff,
+      on-tint: #244151,
+      on-accent: #0f1720,
+      on-accent-2: #0b374d,
+      accent-mark: #198abe,
+    ),
+    dark: (
+      accent: #52c1fb,
+      accent-hover: #81cffc,
+      accent-text: #94d0f4,
+      accent-soft: #0c2a39,
+      accent-tint: #003a54,
+      on-tint: #d6ecf9,
+      on-accent: #001b2a,
+      on-accent-2: #003249,
+      accent-mark: #52c1fb,
+    ),
+  ),
+  // Violet, OKLCH 305°, between ultramarine and raspberry. Deep under white
+  // on light (6.1:1 on cards), like ultramarine.
+  "violet": (
+    light: (
+      accent: #911ae0,
+      accent-hover: #8216ca,
+      accent-text: #841fcc,
+      accent-soft: #f6f0ff,
+      accent-tint: #eadbfe,
+      on-tint: #482f62,
+      on-accent: #ffffff,
+      on-accent-2: #f0e7fc,
+      accent-mark: #911ae0,
+    ),
+    dark: (
+      accent: #be84fb,
+      accent-hover: #c99cfb,
+      accent-text: #c8a5f2,
+      accent-soft: #2c2138,
+      accent-tint: #3e2b52,
+      on-tint: #ece3f8,
+      on-accent: #1e122a,
+      on-accent-2: #37214d,
+      accent-mark: #be84fb,
     ),
   ),
 );
@@ -328,6 +407,38 @@ body {
   font-family: var(--font-body);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+}
+
+// One scrollbar for the page, dialogs, dropdowns and wide tables: a thin pill
+// in the theme's line colour on no track, instead of the system grey bar.
+// Chrome and Safari draw the WebKit one (a standard scrollbar-color would
+// switch it off in Chrome), Firefox the standard thin one.
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+// The transparent border keeps the pill off the edges: 6px wide.
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: var(--line-strong) padding-box;
+
+  &:hover {
+    background-color: var(--muted);
+  }
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
 }
 
 .container {

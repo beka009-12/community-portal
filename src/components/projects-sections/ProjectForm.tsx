@@ -1,6 +1,6 @@
 "use client";
 
-import { type FC, useRef } from "react";
+import { type FC, useRef, useState } from "react";
 import Image from "next/image";
 import { useQueryClient } from "@tanstack/react-query";
 import { enumOptions, useChoices } from "@/src/api/choices";
@@ -13,17 +13,21 @@ import {
 import { getTeamsReadQueryKey } from "@/src/api/generated/endpoints/teams/teams";
 import { type ProjectDetail, ProjectDetailStatus } from "@/src/api/generated/models";
 import { createProject, uploadProjectImage } from "@/src/api/projects";
+import { bringTeamIn } from "@/src/api/team-projects";
 import { useAllTeams } from "@/src/api/teams";
 import items from "@/src/components/resume-sections/ResumeItems.module.scss";
 import { mediaUrl } from "@/src/lib/media";
+import { categoryOptions } from "@/src/lib/project-categories";
 import { IMAGE_ACCEPT, type ParseResult } from "@/src/lib/validation/form";
 import {
   ADMIN_PROJECT_FIELDS,
   parseAdminProject,
   parseProject,
+  PROJECT_DESCRIPTION_MAX,
   PROJECT_FIELDS,
   type ProjectValues,
 } from "@/src/lib/validation/project";
+import CharCount from "@/src/ui/form/CharCount";
 import Field from "@/src/ui/form/Field";
 import FormActions from "@/src/ui/form/FormActions";
 import { useDialogForm } from "@/src/ui/form/use-dialog-form";
@@ -81,6 +85,7 @@ const ProjectForm: FC<IProjectFormProps> = ({ project, withTeam = false, onDone 
   const queryClient = useQueryClient();
   const update = useProjectsPartialUpdate();
   const savedId = useRef<number | undefined>(undefined);
+  const [descriptionLength, setDescriptionLength] = useState(project?.description?.length ?? 0);
   const parse = (formData: FormData): ParseResult<ProjectValues> =>
     withTeam ? parseAdminProject(formData) : parseProject(formData);
 
@@ -96,6 +101,10 @@ const ProjectForm: FC<IProjectFormProps> = ({ project, withTeam = false, onDone 
         if (image) await uploadProjectImage(project.id, image);
         savedId.current = project.id;
       }
+      // A new team brings its people into the project.
+      if (withTeam && savedId.current !== undefined && data.team_id && data.team_id !== project?.team?.id) {
+        await bringTeamIn(queryClient, savedId.current, data.team_id);
+      }
       // Team pages list their projects: the old team's and the new one's.
       const teamIds = [project?.team?.id, data.team_id].filter((teamId): teamId is number => typeof teamId === "number");
       await Promise.all(teamIds.map((teamId) => queryClient.invalidateQueries({ queryKey: getTeamsReadQueryKey(String(teamId)) })));
@@ -109,6 +118,8 @@ const ProjectForm: FC<IProjectFormProps> = ({ project, withTeam = false, onDone 
     ],
   });
   const cover = mediaUrl(project?.image);
+  const description = control("description");
+  const descriptionCount = `${description.id}-count`;
 
   return (
     <form ref={ref} className={scss.grid} onSubmit={handleSubmit} noValidate>
@@ -123,8 +134,13 @@ const ProjectForm: FC<IProjectFormProps> = ({ project, withTeam = false, onDone 
           options={enumOptions(ProjectDetailStatus, choices.data?.project_statuses)}
         />
       </Field>
-      <Field label="Категория" htmlFor={id("category")} required error={errors.category} hint="Например, Web, Mobile, LMS">
-        <input {...control("category")} defaultValue={project?.category} />
+      <Field label="Категория" htmlFor={id("category")} required error={errors.category}>
+        <Select
+          {...control("category")}
+          defaultValue={project?.category ?? ""}
+          placeholder="Выберите категорию"
+          options={categoryOptions(project?.category)}
+        />
       </Field>
       {withTeam && (
         <Field label="Команда" htmlFor={id("team_id")} error={errors.team_id} full>
@@ -132,7 +148,15 @@ const ProjectForm: FC<IProjectFormProps> = ({ project, withTeam = false, onDone 
         </Field>
       )}
       <Field label="Описание" htmlFor={id("description")} required error={errors.description} full>
-        <textarea {...control("description")} rows={6} defaultValue={project?.description} />
+        <textarea
+          {...description}
+          aria-describedby={[description["aria-describedby"], descriptionCount].filter(Boolean).join(" ")}
+          rows={6}
+          maxLength={PROJECT_DESCRIPTION_MAX}
+          defaultValue={project?.description}
+          onChange={(event) => setDescriptionLength(event.target.value.length)}
+        />
+        <CharCount id={descriptionCount} length={descriptionLength} max={PROJECT_DESCRIPTION_MAX} />
       </Field>
       <Field label="Демо" htmlFor={id("demo_url")} error={errors.demo_url}>
         <input {...control("demo_url")} type="url" placeholder="https://…" spellCheck={false} defaultValue={project?.demo_url ?? ""} />
