@@ -510,18 +510,24 @@ $identity-inset: 10px;
 .statHot {
   background: var(--accent-soft);
 
-  .statLink {
-  color: var(--text);
-
-  @media (hover: hover) {
-    &:hover {
-      box-shadow: var(--hover-ring);
-    }
+  .statLabel {
+    color: var(--on-tint);
   }
 }
 
-.statLabel {
-    color: var(--on-tint);
+// The whole card opens its list. Under the pointer only the number changes:
+// it takes the accent's text colour (4.5:1 on cards and on --accent-soft).
+.statLink {
+  color: var(--text);
+
+  .number {
+    transition: color 150ms ease-out;
+  }
+
+  @media (hover: hover) {
+    &:hover .number {
+      color: var(--accent-text);
+    }
   }
 }
 
