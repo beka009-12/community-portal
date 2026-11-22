@@ -8,3 +8,6 @@ export const uploadAvatar = (file: File): Promise<Me> => {
   data.append("avatar", file);
   return customInstance<Me>({ url: "/me/", method: "PATCH", data });
 };
+
+// Back to the initials, like the résumé file's removal.
+export const removeAvatar = (): Promise<Me> => customInstance<Me>({ url: "/me/", method: "PATCH", data: { avatar: null } });
