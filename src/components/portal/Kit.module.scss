@@ -126,6 +126,39 @@ a.crumb {
   gap: 0 16px;
 }
 
+// The page comes in block by block (stage-enter): the main column from the
+// top, the aside a beat behind it. A pair's cards take a beat each and the
+// pair itself stays put. Columns marks itself data-staged, so the shell
+// doesn't move the whole of it as well.
+@include stage-keyframes;
+
+.column > *,
+.pair > * {
+  @include stage-enter;
+}
+
+.column > * {
+  --stage: 6;
+}
+
+.column > .pair {
+  animation: none;
+}
+
+@for $i from 1 through 5 {
+  .column > :nth-child(#{$i}) {
+    --stage: #{$i};
+  }
+
+  .column + .column > :nth-child(#{$i}) {
+    --stage: #{$i + 1};
+  }
+}
+
+.pair > :nth-child(2) {
+  --stage-step: 1;
+}
+
 /* Banner */
 
 .hero {

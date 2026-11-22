@@ -279,3 +279,21 @@ $shorter: 599px;
     padding: 4px 0 60px;
   }
 }
+
+// Every page comes in from its header down (stage-enter in _portal.scss).
+// A page on Columns stages its own blocks, so its wrapper stays put.
+@include stage-keyframes;
+
+.content > :not([data-staged], :has([data-staged])) {
+  @include stage-enter;
+}
+
+.content > * {
+  --stage: 3;
+}
+
+@for $i from 1 through 3 {
+  .content > :nth-child(#{$i}) {
+    --stage: #{$i - 1};
+  }
+}

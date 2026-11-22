@@ -1,41 +1,5 @@
 @use "../../../styles/portal" as *;
 
-// The page comes in once, block by block: the banner first, then what's
-// under it and beside it. Without motion the blocks only fade in.
-
-@keyframes enter {
-  from {
-    opacity: 0;
-    filter: blur(4px);
-    translate: 0 12px;
-  }
-}
-
-@keyframes fade {
-  from {
-    opacity: 0;
-  }
-}
-
-// A block fills its stage, so the two cards of a pair match in height.
-.stage {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  animation: fade 300ms ease-out both;
-  animation-delay: calc(var(--order, 0) * 70ms);
-
-  @media (prefers-reduced-motion: no-preference) {
-    animation-name: enter;
-    animation-duration: 450ms;
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  > * {
-    flex: 1 1 auto;
-  }
-}
-
 // A request's title wraps instead of hiding behind its status.
 .wraps .title {
   white-space: normal;
