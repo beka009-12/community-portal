@@ -47,16 +47,23 @@ const Dialog: FC<IDialogProps> = ({ open, title, onClose, confirmDiscard = true,
       ref={ref}
       className={`${scss.Dialog} ${size ? scss[size] : ""}`}
       aria-labelledby={titleId}
-      onInput={() => {
-        touched.current = true;
+      onInput={(event) => {
+        // Typing in a nested dialog isn't a draft of this one.
+        if (event.target instanceof Element && event.target.closest("dialog") === ref.current) touched.current = true;
       }}
+      // React bubbles cancel/close through the component tree (the native
+      // events don't bubble), so a nested dialog closing would close this
+      // one too: react only to our own <dialog>.
       onCancel={(event) => {
+        if (event.target !== event.currentTarget) return;
         // Esc: decide here instead of letting the browser close it.
         event.preventDefault();
         requestClose();
       }}
       // Keeps `open` in sync if the browser closes it anyway.
-      onClose={onClose}
+      onClose={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
       onClick={(event) => {
         // A click on the backdrop lands on the <dialog> itself.
         if (event.target === ref.current) requestClose();
