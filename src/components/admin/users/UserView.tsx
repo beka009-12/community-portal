@@ -34,12 +34,12 @@ const UserView: FC<IUserViewProps> = ({ id }) => {
   const choices = useChoices();
   const [editing, setEditing] = useState(false);
 
-  const back = { href: "/admin/users", label: "Пользователи" };
-  if (user.isPending) return (<><PortalHeader area="admin" title="Пользователь" back={back} /><FormSkeleton rows={4} /></>);
+  const back = { href: "/admin/users", label: "Участники" };
+  if (user.isPending) return (<><PortalHeader area="admin" title="Участник" back={back} /><FormSkeleton rows={4} /></>);
   if (user.isError) {
     return (
       <>
-        <PortalHeader area="admin" title="Пользователь" back={back} />
+        <PortalHeader area="admin" title="Участник" back={back} />
         {isNotFound(user.error) ? (
           <Missing text="Такого пользователя нет: возможно, его удалили." backHref="/admin/users" backLabel="К списку" />
         ) : (

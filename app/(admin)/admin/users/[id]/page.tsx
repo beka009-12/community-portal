@@ -6,7 +6,7 @@ import { parseId } from "@/src/lib/membership";
 import { FormSkeleton } from "@/src/ui/form/LoadState";
 
 export const metadata: Metadata = {
-  title: "Пользователь — Motion Community",
+  title: "Участник — Motion Community",
 };
 
 type Props = PageProps<"/admin/users/[id]">;
