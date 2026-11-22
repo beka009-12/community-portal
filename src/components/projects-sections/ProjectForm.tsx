@@ -13,6 +13,7 @@ import {
 import { getTeamsReadQueryKey } from "@/src/api/generated/endpoints/teams/teams";
 import { type ProjectDetail, ProjectDetailStatus } from "@/src/api/generated/models";
 import { createProject, uploadProjectImage } from "@/src/api/projects";
+import { bringTeamIn } from "@/src/api/team-projects";
 import { useAllTeams } from "@/src/api/teams";
 import items from "@/src/components/resume-sections/ResumeItems.module.scss";
 import { mediaUrl } from "@/src/lib/media";
@@ -95,6 +96,10 @@ const ProjectForm: FC<IProjectFormProps> = ({ project, withTeam = false, onDone 
         await update.mutateAsync({ id: project.id, data });
         if (image) await uploadProjectImage(project.id, image);
         savedId.current = project.id;
+      }
+      // A new team brings its people into the project.
+      if (withTeam && savedId.current !== undefined && data.team_id && data.team_id !== project?.team?.id) {
+        await bringTeamIn(queryClient, savedId.current, data.team_id);
       }
       // Team pages list their projects: the old team's and the new one's.
       const teamIds = [project?.team?.id, data.team_id].filter((teamId): teamId is number => typeof teamId === "number");

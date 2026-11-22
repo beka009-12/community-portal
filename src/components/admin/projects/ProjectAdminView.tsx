@@ -26,6 +26,7 @@ import Tag from "@/src/components/portal/Tag";
 import kit from "@/src/components/portal/Kit.module.scss";
 import Section from "@/src/components/dashboard/Section";
 import MemberRoster from "@/src/components/membership/MemberRoster";
+import TeamCatchUp from "@/src/components/membership/TeamCatchUp";
 import Missing from "@/src/components/membership/Missing";
 import ProjectForm from "@/src/components/projects-sections/ProjectForm";
 import ProjectProgress from "@/src/components/projects-sections/ProjectProgress";
@@ -160,6 +161,14 @@ const ProjectAdminView: FC<IProjectAdminViewProps> = ({ id }) => {
             </button>
           }
         >
+          <TeamCatchUp
+            projectId={id}
+            teamId={teamId}
+            teamName={data.team?.name}
+            members={members}
+            keepLeads
+            onAdded={refresh}
+          />
           <MemberCards
             members={members}
             meId={me.data?.id}
