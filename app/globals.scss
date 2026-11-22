@@ -333,6 +333,11 @@ $accents: (
   // than its neighbours.
   --label-bg: 0.92 0.036;
   --label-ink: 0.45 0.075;
+  // A project's dot (my tasks: the filter and the rows), in the hue its name
+  // gets. One mid step for both themes: it sits on dark pills and on the
+  // light chosen one (2.8:1 at worst, 4.2:1 on a dark pill), always beside
+  // the name, so it marks the project without carrying it alone.
+  --label-dot: 0.64 0.15;
 
   // What a field, row or chip is filled with depends on what it sits on:
   // white on the grey page, grey inside a white card (%card in
