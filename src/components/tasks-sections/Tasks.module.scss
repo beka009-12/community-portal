@@ -359,13 +359,76 @@
   overflow-wrap: anywhere;
 }
 
-/* My tasks: a row per task, across projects */
+/* Task glyphs */
 
-// The head and every row share these columns, so they line up without a
-// table: status, task, type, priority, due date, chevron.
-$mine-columns: 20px minmax(0, 1fr) 112px 148px 120px 18px;
-$mine-gap: 16px;
+// Type and project plates take a label hue (src/lib/tasks.ts), so they share
+// the labels' contrast in both themes.
+.typeGlyph,
+.projectAvatar {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: oklch(var(--label-bg) var(--label-hue));
+  color: oklch(var(--label-ink) var(--label-hue));
+}
+
+.projectAvatar {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+img.projectAvatar {
+  object-fit: cover;
+  outline: 1px solid var(--image-edge);
+  outline-offset: -1px;
+}
+
+// A board column as a plate: the pie plus its name. «To do» stays neutral,
+// work in progress takes the accent, review waits in amber, done is green.
+.lozenge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  // 2px less on the pie's side: the ring looks wider than its box.
+  padding: 1px 10px 1px 8px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+  color: var(--text-2);
+
+  svg {
+    flex: none;
+  }
+
+  &[data-status="In_progress"] {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+
+  &[data-status="Review"] {
+    background: oklch(var(--label-bg) 85);
+    color: oklch(var(--label-ink) 85);
+  }
+
+  &[data-status="Done"] {
+    background: oklch(var(--label-bg) 145);
+    color: oklch(var(--label-ink) 145);
+  }
+}
+
+/* My tasks: a tracker-style table, across projects */
+
 $mine-inset: 14px;
+$mine-cell: 12px;
+$mine-tile: 20px;
 
 .mine {
   @extend %card;
@@ -374,121 +437,165 @@ $mine-inset: 14px;
   padding: 8px;
 }
 
-.mineHead {
-  display: grid;
-  grid-template-columns: $mine-columns;
-  gap: $mine-gap;
-  padding: 10px $mine-inset 6px;
-  font-size: 13px;
-  color: var(--muted);
+// Fixed columns, the title takes the rest. The widths hold the longest
+// Russian value of each column with its padding (box-sizing: border-box).
+.mineTable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
 
-  // Over the title, past the status column.
-  span:first-child {
-    grid-column: 2;
+  th,
+  td {
+    padding: 12px $mine-cell;
+    text-align: start;
+    vertical-align: top;
   }
-}
 
-.mineRows {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  th:first-child,
+  td:first-child {
+    padding-inline-start: $mine-inset;
+  }
 
-  // A hairline from the title's edge, so the status pies keep a clean
-  // gutter. The hovered row's ring is its own edge: no lines around it.
-  li + li::before {
-    content: "";
-    display: block;
-    height: 1px;
-    margin: 0 $mine-inset 0 calc($mine-inset + 20px + $mine-gap);
-    background: var(--line);
+  th:last-child,
+  td:last-child {
+    padding-inline-end: $mine-inset;
+  }
+
+  th {
+    padding-block: 10px 8px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 20px;
+    white-space: nowrap;
+    color: var(--muted);
+  }
+
+  td {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--text-2);
+  }
+
+  // The box the title's link stretches over: see .mineLink.
+  tbody tr {
+    position: relative;
+  }
+
+  // Hairlines between rows. The hovered row's ring is its own edge.
+  tbody tr + tr td {
+    border-top: 1px solid var(--line);
   }
 
   @media (hover: hover) {
-    li:hover::before,
-    li:hover + li::before {
-      opacity: 0;
+    tbody tr:hover td,
+    tbody tr:hover + tr td {
+      border-top-color: transparent;
     }
   }
 }
 
-// Top-aligned like a table: every column starts on the title's line.
-.mineRow {
-  display: grid;
-  grid-template-columns: $mine-columns;
-  align-items: start;
-  gap: $mine-gap;
-  padding: 14px $mine-inset;
-  border-radius: var(--radius-item);
+.mineTypeCol {
+  width: 132px;
+}
+
+.mineProjectCol {
+  width: 176px;
+}
+
+.mineStatusCol {
+  width: 156px;
+}
+
+.minePriorityCol {
+  width: 140px;
+}
+
+.mineDueCol {
+  width: 112px;
+}
+
+.mineType {
+  > span {
+    vertical-align: top;
+  }
+
+  .mineTypeName {
+    margin-inline-start: 8px;
+  }
+}
+
+.mineLink {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 20px;
+  overflow-wrap: anywhere;
   color: var(--text);
   text-decoration: none;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+
+  // Stretched over the row (the nearest positioned box): the whole row opens
+  // the task, and the ring and focus mark the row, not just the title.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-item);
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible::after {
+    outline: 2px solid var(--accent-text);
+  }
 
   @media (hover: hover) {
-    &:hover {
+    tr:hover > td > &::after {
       box-shadow: var(--hover-ring);
     }
   }
 }
 
-.mineStatus,
-.mineChevron {
-  display: grid;
-  place-items: center;
-  height: 20px;
-}
-
-.mineStatus {
-  color: var(--text-2);
-
-  [data-status="In_progress"] > &,
-  [data-status="Review"] > & {
-    color: var(--accent-mark);
-  }
-
-  [data-status="Done"] > & {
-    color: var(--muted);
-  }
-}
-
-.mineChevron {
-  color: var(--muted);
-}
-
-.mineMain {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-
-  b {
-    display: -webkit-box;
-    overflow: hidden;
-    font-size: 15px;
-    font-weight: 650;
-    line-height: 20px;
-    overflow-wrap: anywhere;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-  }
-}
-
+// Under the title: the labels, and the project once its column is gone.
 .mineWhere {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 10px;
+  margin-top: 6px;
   font-size: 13px;
   line-height: 20px;
   color: var(--muted);
+
+  &:not(:has(.labels)) {
+    display: none;
+  }
 }
 
-// The cells take the row's columns; a narrow card stacks them in a line.
-.mineFacts {
-  display: contents;
+.mineWhereProject {
+  display: none;
+  align-items: center;
+  gap: 6px;
+}
 
-  > span {
-    font-size: 14px;
-    line-height: 20px;
-    color: var(--text-2);
+// Avatar and name in one line; a long name ends in an ellipsis, and the
+// project filter above the table spells it out in full.
+.mineProjectName {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+
+  > span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 
@@ -507,20 +614,19 @@ $mine-inset: 14px;
 }
 
 .mineDue {
-  display: flex;
-  flex-direction: column;
   font-variant-numeric: tabular-nums;
 
-  [data-status="Done"] > .mineFacts > & {
-    color: var(--muted);
+  small {
+    display: block;
+    font-size: 13px;
   }
 
-  small {
-    font-size: 13px;
+  .mineTable tr[data-status="Done"] > & {
+    color: var(--muted);
   }
 }
 
-.mineFacts > .mineLate {
+.mineTable td.mineLate {
   font-weight: 600;
   color: var(--danger);
 }
@@ -540,31 +646,98 @@ $mine-inset: 14px;
   }
 }
 
-@container mine (max-width: 720px) {
-  .mineHead {
+// Read out, not shown. A mixin: Sass can't @extend from inside @container.
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// Too narrow for every column: the type keeps its tile, and the project
+// moves under the title, next to the labels.
+@container mine (max-width: 1039px) {
+  .mineTypeCol {
+    width: calc($mine-inset + $mine-tile + $mine-cell);
+  }
+
+  .mineTypeName {
+    @include visually-hidden;
+  }
+
+  .mineTable .mineProjectCol,
+  .mineTable .mineProject {
     display: none;
   }
 
-  .mineRow {
-    grid-template-columns: 20px minmax(0, 1fr) 18px;
-    row-gap: 10px;
-    padding: 14px 12px;
-  }
-
-  .mineFacts {
+  .mineTable .mineWhere:has(.mineWhereProject) {
     display: flex;
-    flex-wrap: wrap;
-    grid-row: 2;
-    grid-column: 2;
-    gap: 4px 16px;
   }
 
-  .mineDue {
-    flex-direction: row;
-    gap: 6px;
+  .mineWhereProject {
+    display: inline-flex;
+  }
+}
+
+// A card per task: the type tile in the gutter, the title on its own line,
+// then the column, priority and due date in one wrapping line.
+@container mine (max-width: 719px) {
+  .mineTable {
+    display: block;
+
+    thead {
+      @include visually-hidden;
+    }
+
+    tbody {
+      display: block;
+    }
+
+    tbody tr {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+      padding: 14px 12px 14px calc(12px + $mine-tile + $mine-cell);
+    }
+
+    td,
+    td:first-child,
+    td:last-child {
+      display: block;
+      padding: 0;
+    }
+
+    tbody tr + tr td {
+      border-top: 0;
+    }
+
+    tbody tr + tr {
+      border-top: 1px solid var(--line);
+    }
+
+    @media (hover: hover) {
+      tbody tr:hover,
+      tbody tr:hover + tr {
+        border-top-color: transparent;
+      }
+    }
+
+    .mineType {
+      position: absolute;
+      inset-block-start: 14px;
+      inset-inline-start: 12px;
+    }
   }
 
-  .mineRows li + li::before {
-    margin: 0 12px 0 calc(12px + 20px + $mine-gap);
+  .mineTitle {
+    flex: 1 0 100%;
+  }
+
+  .mineDue small {
+    display: inline;
+    margin-inline-start: 6px;
   }
 }
