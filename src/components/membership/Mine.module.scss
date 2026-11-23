@@ -153,9 +153,10 @@ $inset: 10px;
 
 /* Projects: cover cards, the status on the picture */
 
+// Six across at most, like the admin's covers (Kit.module.scss).
 .projects {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(320px, calc((100% - 80px) / 6))), 1fr));
   gap: 16px;
   margin: 0 0 16px;
   padding: 0;

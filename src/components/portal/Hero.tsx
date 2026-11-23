@@ -69,12 +69,15 @@ interface IIdentityCardProps {
   body: string | null | undefined;
   // In place of an empty body, muted.
   empty?: string;
+  // A small muted line about the record itself (e.g. whether a person is on
+  // the showcase), not part of its description.
+  note?: string;
 }
 
 // What a project, team or person is, on top of their page: their own
 // picture and description on a plain card. The accent stays for the
 // page's one action and for the dashboards' banners.
-export const IdentityCard: FC<IIdentityCardProps> = ({ shape, image, fallback, tags, title, body, empty }) => {
+export const IdentityCard: FC<IIdentityCardProps> = ({ shape, image, fallback, tags, title, body, empty, note }) => {
   const src = mediaUrl(image);
   const text = body?.trim() ? body : empty;
   return (
@@ -86,6 +89,7 @@ export const IdentityCard: FC<IIdentityCardProps> = ({ shape, image, fallback, t
         {tags && <div className={scss.identityTags}>{tags}</div>}
         {title && <h2 className={scss.identityTitle}>{title}</h2>}
         {text && <p className={`${scss.identityBody} ${text === body ? "" : scss.identityEmpty}`}>{text}</p>}
+        {note && <p className={scss.identityNote}>{note}</p>}
       </div>
     </section>
   );

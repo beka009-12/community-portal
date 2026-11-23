@@ -131,24 +131,6 @@
   color: var(--on-accent-2);
 }
 
-.skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  max-width: 640px;
-  margin-top: 4px;
-  list-style: none;
-}
-
-// Outlined, so the text keeps the fill's own contrast.
-.skill {
-  padding: 3px 11px;
-  border-radius: 999px;
-  box-shadow: inset 0 0 0 1.5px var(--on-accent-2);
-  font-size: 14px;
-  font-weight: 500;
-}
-
 // Solid dot: on the showcase now; a ring: not yet.
 .status {
   display: inline-flex;

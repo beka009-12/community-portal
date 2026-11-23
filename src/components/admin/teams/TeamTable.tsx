@@ -62,7 +62,6 @@ const TeamRow: FC<ITeamTableRow> = ({ team, detail, loading }) => {
   );
   const count = detail ? people.length : team.members_count ?? 0;
   const projects = detail?.projects ?? [];
-  const active = projects.filter((project) => project.status === "In_progress").length;
 
   return (
     <Link href={`/admin/teams/${team.id}`} className={scss.row}>
@@ -110,7 +109,6 @@ const TeamRow: FC<ITeamTableRow> = ({ team, detail, loading }) => {
           ) : (
             <span className={scss.value}>
               <b className={scss.number}>{projects.length}</b>
-              {active > 0 && <Tag text={`${active} в работе`} tone="quiet" />}
             </span>
           ))
         )}

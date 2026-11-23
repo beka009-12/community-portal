@@ -16,7 +16,7 @@ import { useListParams } from "@/src/components/admin/use-list-params";
 import PortalPager from "@/src/components/portal/PortalPager";
 import { FilterPills, PillSearch, SelectPill, Toolbar } from "@/src/components/portal/Toolbar";
 import { FormSkeleton } from "@/src/ui/form/LoadState";
-import MyTaskRows, { ProjectAvatar } from "./MyTaskRows";
+import MyTaskRows, { ProjectDot } from "./MyTaskRows";
 import { StatusGlyph } from "./TaskGlyphs";
 
 const FILTERS = ["project", "status", "priority", "type", "label"] as const;
@@ -83,7 +83,6 @@ const MyTasks: FC = () => {
     : (mine.data?.results ?? []);
   // Before me/ answers, the rows themselves tell whether there's more than one.
   const showProject = !scoped && (pickProject || new Set(tasks.map((task) => task.project?.id)).size > 1);
-  const images = new Map(projects.map((project) => [project.id, project.image]));
   const filtered = Boolean(values.status || values.priority || values.type || values.label);
   const current = values.status === "" ? ALL : (STATUSES.find((status) => status === values.status) ?? null);
 
@@ -104,7 +103,6 @@ const MyTasks: FC = () => {
           tasks={tasks}
           empty={empty()}
           showProject={showProject}
-          images={images}
           footer={<PortalPager page={page} count={list.data.count} onPage={setPage} />}
         />
       </div>
@@ -124,7 +122,7 @@ const MyTasks: FC = () => {
                 value: String(project.id),
                 label: project.name,
                 count: projectCounts[index]?.data?.count,
-                icon: <ProjectAvatar name={project.name} image={project.image} />,
+                icon: <ProjectDot name={project.name} />,
               })),
             ]}
             onChange={(project) => set({ project: project === ALL ? "" : project })}

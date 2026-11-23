@@ -20,32 +20,24 @@ import scss from "./ProfileHero.module.scss";
 
 // What the public card still lacks, in the order a visitor notices it.
 // Only a list: the photo is changed by the avatar, the rest in the cards
-// below and on the résumé page, so no second set of buttons here.
+// below, so no second set of buttons here. The résumé has its own page.
 function gapsOf(me: Me): string[] {
   const gaps: string[] = [];
   if (!me.avatar) gaps.push("фото");
   if (!me.first_name || !me.last_name) gaps.push("имя");
   if (!me.skills) gaps.push("навыки");
   if (!me.bio) gaps.push("о себе");
-  if (!me.work?.length) gaps.push("опыт работы в резюме");
   return gaps;
 }
 
-// The API's rule: a member is on the showcase once a name, bio or skills are filled.
-function visibilityOf(me: Me): { live: boolean; text: string } {
-  if (me.role === "Admin") return { live: false, text: "Аккаунт администратора на витрине не показывается" };
+// The API's rule: a member is on the showcase once a name, bio or skills are
+// filled. What exactly is missing, the gaps card beside it says. An admin is
+// never shown: the page's description says so (profile/page.tsx).
+function visibilityOf(me: Me): { live: boolean; text: string } | null {
+  if (me.role === "Admin") return null;
   if (me.status === "Active") return { live: true, text: "Виден на витрине" };
-  return { live: false, text: "Не виден на витрине: заполните имя, «о себе» или навыки" };
+  return { live: false, text: "Заполните профиль" };
 }
-
-const SKILLS_SHOWN = 8;
-
-// "React, TypeScript, …" as the showcase lists them.
-const skillsOf = (skills: string | undefined): string[] =>
-  (skills ?? "")
-    .split(",")
-    .map((skill) => skill.trim())
-    .filter(Boolean);
 
 interface ICardProps {
   me: Me;
@@ -61,10 +53,8 @@ const Card: FC<ICardProps> = ({ me }) => {
   const [source, setSource] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const src = mediaUrl(me.avatar);
-  const { live, text } = visibilityOf(me);
+  const visibility = visibilityOf(me);
   const gaps = me.role === "Admin" ? [] : gapsOf(me);
-  const skills = skillsOf(me.skills);
-  const moreSkills = skills.length - SKILLS_SHOWN;
 
   useEffect(() => {
     if (!source) return;
@@ -155,20 +145,12 @@ const Card: FC<ICardProps> = ({ me }) => {
       <div className={scss.identity}>
         <h1 className={scss.name}>{displayName(me)}</h1>
         <p className={scss.position}>{choiceLabel(choices.data?.positions, me.position) || "Направление не выбрано"}</p>
-        {skills.length > 0 && (
-          <ul className={scss.skills} aria-label="Навыки">
-            {skills.slice(0, SKILLS_SHOWN).map((skill) => (
-              <li key={skill} className={scss.skill}>
-                {skill}
-              </li>
-            ))}
-            {moreSkills > 0 && <li className={scss.skill}>ещё {moreSkills}</li>}
-          </ul>
+        {visibility && (
+          <p className={scss.status} data-live={visibility.live}>
+            <span className={scss.dot} aria-hidden="true" />
+            {visibility.text}
+          </p>
         )}
-        <p className={scss.status} data-live={live}>
-          <span className={scss.dot} aria-hidden="true" />
-          {text}
-        </p>
         {error && !dialogOpen && (
           <p role="alert" className={scss.error}>
             {error}

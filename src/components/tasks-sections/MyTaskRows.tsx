@@ -1,41 +1,30 @@
 "use client";
 
 import type { FC, ReactNode } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { choiceLabel, useChoices } from "@/src/api/choices";
 import type { MyTask } from "@/src/api/generated/models";
-import { mediaUrl } from "@/src/lib/media";
 import { formatDayShort } from "@/src/lib/resume-format";
 import { isOverdue, taskHref } from "@/src/lib/tasks";
 import { PriorityGlyph, StatusGlyph, TypeGlyph } from "./TaskGlyphs";
 import TaskLabels, { labelStyle } from "./TaskLabels";
 import scss from "./Tasks.module.scss";
 
-interface IProjectAvatarProps {
+interface IProjectDotProps {
   name: string;
-  image?: string | null;
 }
 
-// The project's cover, or its first letter on a plate of the label hue its
-// name gets, so a project keeps one colour in the filter and in the rows.
-export const ProjectAvatar: FC<IProjectAvatarProps> = ({ name, image }) => {
-  const src = mediaUrl(image);
-  if (src) return <Image src={src} alt="" width={20} height={20} unoptimized className={scss.projectAvatar} />;
-  return (
-    <span className={scss.projectAvatar} style={labelStyle(name)} aria-hidden="true">
-      {name.trim().charAt(0).toUpperCase()}
-    </span>
-  );
-};
+// A project as a dot in the hue its name gets, the same in the filter and in
+// the rows. No cover: a photo at this size was a smudge (user, 2026-11-22).
+export const ProjectDot: FC<IProjectDotProps> = ({ name }) => (
+  <span className={scss.projectDot} style={labelStyle(name)} aria-hidden="true" />
+);
 
 interface IMyTaskRowsProps {
   tasks: MyTask[];
   empty: string;
   // Off when every row is from one project: the column would repeat it.
   showProject: boolean;
-  // Project covers by id, from GET me/.
-  images?: ReadonlyMap<number, string | undefined>;
   // Under the table, inside the card: the pager.
   footer?: ReactNode;
 }
@@ -45,7 +34,7 @@ interface IMyTaskRowsProps {
 // opens the task and the labels stay plain text inside it. The roles are
 // explicit: a narrow card re-flows the cells, and some readers drop table
 // semantics once `display` changes.
-const MyTaskRows: FC<IMyTaskRowsProps> = ({ tasks, empty, showProject, images, footer }) => {
+const MyTaskRows: FC<IMyTaskRowsProps> = ({ tasks, empty, showProject, footer }) => {
   const choices = useChoices();
   return (
     <div className={scss.mine}>
@@ -81,9 +70,7 @@ const MyTaskRows: FC<IMyTaskRowsProps> = ({ tasks, empty, showProject, images, f
             {tasks.map((task) => {
               const late = isOverdue(task.due_date, task.status);
               const project = task.project;
-              const avatar = project && (
-                <ProjectAvatar name={project.name} image={project.id === undefined ? null : images?.get(project.id)} />
-              );
+              const avatar = project && <ProjectDot name={project.name} />;
               return (
                 <tr key={task.id ?? task.title} role="row" data-status={task.status}>
                   <td role="cell" className={scss.mineType}>

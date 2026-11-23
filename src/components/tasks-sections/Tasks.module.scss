@@ -361,10 +361,9 @@
 
 /* Task glyphs */
 
-// Type and project plates take a label hue (src/lib/tasks.ts), so they share
-// the labels' contrast in both themes.
-.typeGlyph,
-.projectAvatar {
+// A type's plate takes a label hue (src/lib/tasks.ts), so it shares the
+// labels' contrast in both themes.
+.typeGlyph {
   display: inline-grid;
   flex: none;
   place-items: center;
@@ -375,16 +374,14 @@
   color: oklch(var(--label-ink) var(--label-hue));
 }
 
-.projectAvatar {
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1;
-}
-
-img.projectAvatar {
-  object-fit: cover;
-  outline: 1px solid var(--image-edge);
-  outline-offset: -1px;
+// A project's dot, in the hue its name gets: the same in the filter and in
+// the rows.
+.projectDot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: oklch(var(--label-dot) var(--label-hue));
 }
 
 // A board column as a plate: the pie plus its name. «To do» stays neutral,

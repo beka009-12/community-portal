@@ -30,9 +30,6 @@ const PortalPager: FC<IPortalPagerProps> = ({ page, count, onPage, bare = false 
 
   return (
     <nav className={`${scss.pager} ${bare ? scss.pagerBare : ""}`} aria-label="Страницы списка">
-      <span>
-        {from}–{to} из {count.toLocaleString("ru-RU")}
-      </span>
       <ul className={scss.pages}>
         {slotsFor(page, pages).map((slot, index) =>
           slot === "gap" ? (
@@ -54,6 +51,9 @@ const PortalPager: FC<IPortalPagerProps> = ({ page, count, onPage, bare = false 
           ),
         )}
       </ul>
+      <span>
+        {from}–{to} из {count.toLocaleString("ru-RU")}
+      </span>
     </nav>
   );
 };
