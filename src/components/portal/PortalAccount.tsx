@@ -5,7 +5,6 @@ import SettingRow from "@/src/components/dashboard/SettingRow";
 import type { DashboardArea } from "@/src/components/dashboard/nav-sections";
 import { getMe } from "@/src/server/api/me";
 import { requireRole } from "@/src/server/auth/dal";
-import form from "@/src/ui/form/form.module.scss";
 import { AdminIcon, LogoutIcon, ProfileIcon } from "@/src/ui/icons";
 import ThemeSwitcher from "@/src/ui/ThemeSwitcher";
 import AreaToast from "./AreaToast";
@@ -69,32 +68,5 @@ export const PhoneThemeRow: FC = () => (
     </SettingRow>
   </div>
 );
-
-// What the rail holds on a wider screen, as rows of the profile page's
-// «Аккаунт» card on a phone: the admin for an admin, the logout.
-export const PhoneAccountRows = async () => {
-  const session = await requireRole();
-
-  return (
-    <div className={scss.phoneRows}>
-      {session.role === "Admin" && (
-        <SettingRow title="Админка" description="Заявки, пользователи, команды и проекты.">
-          <Link href="/admin" className={`${form.button} ${form.buttonGhost}`}>
-            <AdminIcon />
-            Открыть админку
-          </Link>
-        </SettingRow>
-      )}
-      <SettingRow title="Выход" description="На этом устройстве понадобится войти заново.">
-        <form action={logout}>
-          <button type="submit" className={`${form.button} ${form.buttonGhost}`}>
-            <LogoutIcon />
-            Выйти
-          </button>
-        </form>
-      </SettingRow>
-    </div>
-  );
-};
 
 export default PortalAccount;

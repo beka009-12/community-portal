@@ -1,12 +1,12 @@
-import { type FC, Suspense } from "react";
+import type { FC } from "react";
 import DeleteAccount from "./account-sections/DeleteAccount";
+import LogoutButton from "./account-sections/LogoutButton";
 import PasswordForm from "./account-sections/PasswordForm";
 import ProfileForm from "./account-sections/ProfileForm";
 import ProfileHero from "./account-sections/ProfileHero";
 import ProfileLinks from "./account-sections/ProfileLinks";
 import Section from "./dashboard/Section";
 import { Columns } from "./portal/Columns";
-import { PhoneAccountRows } from "./portal/PortalAccount";
 import SettingRow from "./dashboard/SettingRow";
 import scss from "./Account.module.scss";
 
@@ -22,13 +22,14 @@ const Account: FC = () => {
           <>
             <ProfileLinks />
             <Section title="Аккаунт">
-              <SettingRow title="Пароль" description="Для смены нужен текущий пароль. После смены войдите заново.">
+              {/* Titles and buttons only: what each one does is said in its dialog. */}
+              <SettingRow title="Пароль">
                 <PasswordForm />
               </SettingRow>
-              <Suspense fallback={null}>
-                <PhoneAccountRows />
-              </Suspense>
-              <SettingRow title="Удаление аккаунта" description="Профиль пропадёт с витрины, из команд и проектов. Восстановить его нельзя.">
+              <SettingRow title="Выход">
+                <LogoutButton />
+              </SettingRow>
+              <SettingRow title="Удаление аккаунта">
                 <DeleteAccount />
               </SettingRow>
             </Section>
