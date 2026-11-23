@@ -1,16 +1,31 @@
-// Two cards side by side where they fit, one under the other on a phone;
-// the logout under both.
-.Settings {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
-  align-items: start;
-  gap: 16px;
+// Theme and colour in one card, a gap between them instead of a line.
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 
-  > section {
-    margin: 0;
+  & + & {
+    margin-top: 12px;
   }
 }
 
+.groupHead {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.groupTitle {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.groupText {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
 .leave {
-  grid-column: 1 / -1;
+  display: flex;
 }

@@ -256,7 +256,24 @@ $accents: (
   }
 }
 
-@mixin dark-tokens {
+// The page, its cards and its text. Apart from the rest of a theme, so a
+// sample of the other theme can carry them (see the end of the tokens).
+@mixin light-neutrals {
+  --bg: #eef1f5;
+  --surface: #ffffff;
+  // Wells inside a white card: fields, rows, chips.
+  --surface-2: #f2f4f7;
+  --surface-3: #e7ebf0;
+  --text: #0f1720;
+  --text-2: #3b4552;
+  --muted: #5f6977;
+  // Only for lines that carry meaning (the résumé timeline, meters): cards
+  // and fields have no borders.
+  --line: #e3e7ed;
+  --line-strong: #cfd5dd;
+}
+
+@mixin dark-neutrals {
   --bg: #0d1116;
   --surface: #161b22;
   --surface-2: #1f262f;
@@ -266,6 +283,10 @@ $accents: (
   --muted: #95a0ad;
   --line: #2a323c;
   --line-strong: #3a434e;
+}
+
+@mixin dark-tokens {
+  @include dark-neutrals;
 
   @include accent-tokens("ultramarine", dark);
 
@@ -290,18 +311,7 @@ $accents: (
 }
 
 :root {
-  --bg: #eef1f5;
-  --surface: #ffffff;
-  // Wells inside a white card: fields, rows, chips.
-  --surface-2: #f2f4f7;
-  --surface-3: #e7ebf0;
-  --text: #0f1720;
-  --text-2: #3b4552;
-  --muted: #5f6977;
-  // Only for lines that carry meaning (the résumé timeline, meters): cards
-  // and fields have no borders.
-  --line: #e3e7ed;
-  --line-strong: #cfd5dd;
+  @include light-neutrals;
 
   @include accent-tokens("ultramarine", light);
   // A quiet control (pill, row, card, ghost button) under the pointer: a
@@ -391,6 +401,29 @@ $accents: (
     }
   }
 
+  // The member's colour in both theme samples.
+  :root[data-accent="#{$name}"] {
+    [data-theme-sample="light"] {
+      @include accent-tokens($name, light);
+    }
+
+    [data-theme-sample="dark"] {
+      @include accent-tokens($name, dark);
+    }
+  }
+}
+
+// A small picture of each theme in Настройки (ThemeCards), whichever theme
+// the page itself is in. Only the plain tokens: --fill and the like resolve
+// on <html>, in the page's theme.
+[data-theme-sample="light"] {
+  @include light-neutrals;
+  @include accent-tokens("ultramarine", light);
+}
+
+[data-theme-sample="dark"] {
+  @include dark-neutrals;
+  @include accent-tokens("ultramarine", dark);
 }
 
 * {
