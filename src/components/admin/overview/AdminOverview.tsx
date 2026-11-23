@@ -151,7 +151,8 @@ const AdminOverview: FC = () => {
 
   const aside = (
     <>
-      <Section title="Последние заявки" description="С формы на сайте, новые сверху">
+      {/* A phone opens the requests from its top bar. */}
+      <Section title="Последние заявки" description="С формы на сайте, новые сверху" className={scss.wideOnly}>
         {latest.isPending ? (
           <RowBones rows={3} />
         ) : requests.length === 0 ? (

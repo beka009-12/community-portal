@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { UserCreateRole } from "@/src/api/generated/models";
-import { optionalEmail, optionalText, parseForm } from "./form";
+import { parseForm } from "./form";
 
 const ROLES = Object.values(UserCreateRole) as [UserCreateRole, ...UserCreateRole[]];
 
@@ -20,20 +20,7 @@ const role = z.enum(ROLES, "Выберите роль");
 // POST users/: just the way in; the member fills in the profile.
 const userCreateSchema = z.object({ username, password, role });
 
-// PATCH users/{id}/. No role on your own account: it comes disabled, so the
-// form doesn't send it.
-const userAccountSchema = z.object({
-  username,
-  first_name: optionalText(150),
-  last_name: optionalText(150),
-  email: optionalEmail(),
-  role: role.optional(),
-});
-
 export type UserCreateValues = z.infer<typeof userCreateSchema>;
-export type UserAccountValues = z.infer<typeof userAccountSchema>;
 export const USER_CREATE_FIELDS = ["username", "password", "role"] as const;
-export const USER_ACCOUNT_FIELDS = ["username", "first_name", "last_name", "email", "role"] as const;
 
 export const parseUserCreate = (formData: FormData) => parseForm(userCreateSchema, formData);
-export const parseUserAccount = (formData: FormData) => parseForm(userAccountSchema, formData);

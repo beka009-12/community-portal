@@ -1,6 +1,6 @@
 "use client";
 
-import { type FC, useState } from "react";
+import type { FC } from "react";
 import Link from "next/link";
 import { choiceLabel, useChoices } from "@/src/api/choices";
 import { isNotFound } from "@/src/api/errors";
@@ -16,13 +16,9 @@ import Section from "@/src/components/dashboard/Section";
 import Missing from "@/src/components/membership/Missing";
 import { displayName, initials } from "@/src/lib/people";
 import { formatDay } from "@/src/lib/resume-format";
-import Dialog from "@/src/ui/Dialog";
 import { FormSkeleton, LoadError } from "@/src/ui/form/LoadState";
 import form from "@/src/ui/form/form.module.scss";
-import { PencilIcon } from "@/src/ui/icons";
 import UserAccess from "./UserAccess";
-import UserAccountForm from "./UserAccountForm";
-import UserDelete from "./UserDelete";
 
 interface IUserViewProps {
   id: number;
@@ -32,7 +28,6 @@ const UserView: FC<IUserViewProps> = ({ id }) => {
   const user = useUsersRead(id);
   const me = useMeRead();
   const choices = useChoices();
-  const [editing, setEditing] = useState(false);
 
   const back = { href: "/admin/users", label: "Участники" };
   if (user.isPending) return (<><PortalHeader area="admin" title="Участник" back={back} /><FormSkeleton rows={4} /></>);
@@ -97,18 +92,9 @@ const UserView: FC<IUserViewProps> = ({ id }) => {
                   : "Появится на витрине, когда заполнит имя, «о себе» или навыки."
           }
         />
-        <Section
-          title="Аккаунт"
-          description="Профиль, резюме и витрину участник заполняет сам в кабинете."
-          action={
-            data.id !== undefined && (
-              <button type="button" className={`${form.smallButton} ${form.smallText}`} onClick={() => setEditing(true)}>
-                <PencilIcon />
-                Изменить
-              </button>
-            )
-          }
-        >
+        {/* Read-only: the admin blocks, deletes or resets the password
+            (in «Доступ»), the member fills in the rest (user, 2026-11-23). */}
+        <Section title="Аккаунт" description="Профиль, резюме и витрину участник заполняет сам в кабинете.">
           <Facts
             facts={[
               { label: "Логин", value: data.username },
@@ -118,13 +104,6 @@ const UserView: FC<IUserViewProps> = ({ id }) => {
               ...(data.created_at ? [{ label: "Создан", value: formatDay(data.created_at) }] : []),
             ]}
           />
-          {data.id !== undefined && (
-            <Dialog open={editing} title="Аккаунт" onClose={() => setEditing(false)}>
-              <UserAccountForm user={{ ...data, id: data.id }} self={self} onDone={() => setEditing(false)} />
-              {/* Until GET me/ answers it's unknown whose account this is. */}
-              {me.data && !self && <UserDelete id={data.id} />}
-            </Dialog>
-          )}
         </Section>
       </Columns>
     </>

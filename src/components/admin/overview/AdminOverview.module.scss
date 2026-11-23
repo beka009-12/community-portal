@@ -47,3 +47,11 @@
     gap: 8px;
   }
 }
+
+// Not on a phone: the requests have their icon in the top bar. On the
+// element too, so it outweighs the card's own display.
+section.wideOnly {
+  @media (max-width: $nav - 1) {
+    display: none;
+  }
+}
