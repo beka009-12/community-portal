@@ -39,6 +39,72 @@
   }
 }
 
+/* Picking people to add: ticks in a list, one button under it */
+
+// Scrolls on its own, so the button under it stays in the dialog. The next
+// row peeks past the edge: there's more below. The padding keeps the focus
+// ring and the hover ring inside the scrolling box.
+.pickList {
+  max-height: min(400px, 45dvh);
+  margin: -4px;
+  padding: 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.pickRow {
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: var(--hover-ring);
+    }
+  }
+
+  // The checkbox itself is hidden: its focus ring goes on the row.
+  &:has(:focus-visible) {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 2px;
+  }
+
+  &[data-checked="true"] {
+    background: var(--accent-soft);
+  }
+
+  &:has(:disabled) {
+    cursor: progress;
+  }
+}
+
+.pickInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// An empty ring, filled with a tick once picked: the state never rests on
+// the row's tint alone.
+.check {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--line-strong);
+  color: var(--on-accent);
+
+  .pickRow[data-checked="true"] & {
+    background: var(--accent);
+    box-shadow: none;
+  }
+}
+
 // Opens the row's page or dialog: the only cue on a row that has no button.
 .chevron {
   flex: none;
