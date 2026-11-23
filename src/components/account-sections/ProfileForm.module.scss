@@ -25,26 +25,55 @@
   }
 }
 
+// Inverse colours (light on the dark theme, dark on the light one), so it
+// never reads as one more card under the cards it floats over. As wide as
+// its words and buttons, under the middle of the form.
 .saveBarActive {
-  --fill: var(--surface-2);
+  --fill: color-mix(in oklab, var(--on-inverse) 14%, var(--inverse));
+  --text: var(--on-inverse);
   position: sticky;
   bottom: max(16px, env(safe-area-inset-bottom));
   z-index: 5;
-  margin-bottom: 16px;
-  padding: 12px 12px 12px 20px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 16px;
+  padding: 8px 8px 8px 20px;
+  border-radius: 999px;
+  background: var(--inverse);
+  color: var(--on-inverse);
+  box-shadow:
+    0 2px 6px -2px var(--shadow),
+    0 20px 40px -12px var(--shadow);
 
   > [role="status"]:not(:empty) {
     margin-bottom: 0;
   }
-  border-radius: 20px;
-  background: var(--surface);
-  box-shadow: 0 16px 40px -16px var(--shadow);
-  animation: rise 0.2s ease;
 
+  .status {
+    color: var(--on-inverse-2);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: rise 0.2s ease-out both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: fade 0.2s ease-out both;
+  }
+
+  // Words over the buttons when both don't fit: a card, not a pill.
   @media (max-width: $phone) {
     bottom: max(8px, env(safe-area-inset-bottom));
+    width: 100%;
     padding: 12px;
+    border-radius: 24px;
   }
+}
+
+// While it floats, a field reached by Tab or by typing scrolls up clear of
+// it instead of ending under it.
+:root:has(.saveBarActive) {
+  scroll-padding-bottom: 104px;
 }
 
 .status {
@@ -62,5 +91,11 @@
   from {
     opacity: 0;
     transform: translateY(8px);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
   }
 }
