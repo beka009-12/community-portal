@@ -15,8 +15,11 @@
 }
 
 // Straight on the page on a phone: its title over the content, no card.
+// What it holds sits on the grey page, so it takes the page's white fills.
 .phoneBare {
   @media (max-width: $nav - 1) {
+    --fill: var(--surface);
+    --fill-alt: var(--surface-2);
     gap: 12px;
     padding: 0 4px;
     border-radius: 0;
