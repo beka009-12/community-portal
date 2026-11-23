@@ -20,7 +20,6 @@ import Hero, { HeroBones } from "@/src/components/portal/Hero";
 import SplitBar, { type BarTone } from "@/src/components/portal/SplitBar";
 import { formatCount } from "@/src/components/portal/StatCards";
 import { RowAvatar } from "@/src/components/portal/PortalRows";
-import WeekCalendar from "@/src/components/portal/WeekCalendar";
 import kit from "@/src/components/portal/Kit.module.scss";
 import { displayName } from "@/src/lib/people";
 import { plural } from "@/src/lib/plural";
@@ -88,15 +87,12 @@ const NoteBones: FC = () => (
 );
 
 // Before GET me/ answers: the page's own blocks, grey where their content
-// goes. The calendar needs no data, so it's the real one.
+// goes.
 const HomeSkeleton: FC = () => (
   <div aria-busy="true" aria-label="Загрузка">
     <Columns
       aside={
         <>
-          <section className={kit.card} aria-label="Календарь">
-            <WeekCalendar />
-          </section>
           <Section title={COPY.teams}>
             <ul className={kit.teams} aria-hidden="true">
               {WIDTHS.slice(0, 2).map((width) => (
@@ -279,9 +275,6 @@ const AccountHome: FC = () => {
 
   const aside = (
     <>
-      <section className={kit.card} aria-label="Календарь">
-        <WeekCalendar marks={openTasks.map((task) => task.due_date)} marksNote="Точка: в этот день срок вашей задачи." />
-      </section>
       <Section title={COPY.teams}>
         {teams.length === 0 ? (
           <p className={kit.plainEmpty}>Вас пока не добавили в команду. Команды собирает администратор.</p>
