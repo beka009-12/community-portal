@@ -55,16 +55,6 @@ const OPTIONS: IOption[] = [
     label: "Тёмная",
     icon: <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" />,
   },
-  {
-    value: "system",
-    label: "Системная",
-    icon: (
-      <>
-        <rect x="3" y="4" width="18" height="12" rx="2" />
-        <path d="M8 20h8M12 16v4" />
-      </>
-    ),
-  },
 ];
 
 interface IThemeSwitcherProps {
@@ -110,17 +100,16 @@ const ThemeSwitcher: FC<IThemeSwitcherProps> = ({ compact = false }) => {
   );
 };
 
-const NEXT_THEME: Record<Theme, Theme> = { light: "dark", dark: "system", system: "light" };
+const NEXT_THEME: Record<Theme, Theme> = { light: "dark", dark: "light" };
 
 // «Включить тёмную тему»: the adjective agrees with «тему».
-const THEME_ACCUSATIVE: Record<Theme, string> = { light: "светлую", dark: "тёмную", system: "системную" };
+const THEME_ACCUSATIVE: Record<Theme, string> = { light: "светлую", dark: "тёмную" };
 
 interface IThemeToggleProps {
   className: string;
 }
 
-// One button for a narrow rail: light → dark → system, the icon shows the
-// current one.
+// One button for a narrow rail: light ⇄ dark, the icon shows the current one.
 export const ThemeToggle: FC<IThemeToggleProps> = ({ className }) => {
   const current = useSyncExternalStore(subscribe, readTheme, readServerTheme) ?? "light";
   const option = OPTIONS.find((item) => item.value === current) ?? OPTIONS[0];

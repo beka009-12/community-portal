@@ -364,12 +364,6 @@ $accents: (
   @include dark-tokens;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root[data-theme="system"] {
-    @include dark-tokens;
-  }
-}
-
 // The picked accent on <html>, and on any element marked with one (the
 // swatches of AccentPicker show each set in the current theme).
 @each $name, $themes in $accents {
@@ -384,14 +378,6 @@ $accents: (
     }
   }
 
-  @media (prefers-color-scheme: dark) {
-    :root[data-theme="system"] {
-      &[data-accent="#{$name}"],
-      [data-accent="#{$name}"] {
-        @include accent-tokens($name, dark);
-      }
-    }
-  }
 }
 
 * {
