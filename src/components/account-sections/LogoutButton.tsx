@@ -27,8 +27,14 @@ const LogoutButton: FC = () => {
         <LogoutIcon />
         Выйти
       </button>
-      <Dialog open={open} title="Выйти из аккаунта?" size="sm" confirmDiscard={false} onClose={() => setOpen(false)}>
-        <p className={form.hint}>На этом устройстве нужно будет войти заново.</p>
+      <Dialog
+        open={open}
+        title="Выйти из аккаунта?"
+        description="На этом устройстве нужно будет войти заново."
+        size="sm"
+        confirmDiscard={false}
+        onClose={() => setOpen(false)}
+      >
         <form action={logout} className={form.actions} data-actions>
           <button type="button" className={`${form.button} ${form.buttonGhost}`} onClick={() => setOpen(false)}>
             Отмена

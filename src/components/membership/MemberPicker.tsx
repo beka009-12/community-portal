@@ -164,7 +164,7 @@ const MemberPicker: FC<IMemberPickerProps> = ({ excludeIds, everyone = false, on
       )}
       {more && <p className={form.hint}>Показаны первые совпадения. Уточните поиск, если нужного нет.</p>}
 
-      <div className={form.actions}>
+      <div className={form.actions} data-actions>
         {error && (
           <p role="alert" className={form.alert}>
             {error}

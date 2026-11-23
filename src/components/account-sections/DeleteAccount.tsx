@@ -53,8 +53,14 @@ const DeleteAccount: FC = () => {
       >
         Удалить аккаунт
       </button>
-      <Dialog open={open} title="Удалить аккаунт?" size="sm" confirmDiscard={false} onClose={close}>
-        <p className={scss.hint}>Профиль пропадёт с витрины, из команд и проектов. Восстановить его нельзя.</p>
+      <Dialog
+        open={open}
+        title="Удалить аккаунт?"
+        description="Профиль пропадёт с витрины, из команд и проектов. Восстановить его нельзя."
+        size="sm"
+        confirmDiscard={false}
+        onClose={close}
+      >
         <div className={scss.actions} data-actions>
           {error && (
             <p role="alert" className={scss.alert}>

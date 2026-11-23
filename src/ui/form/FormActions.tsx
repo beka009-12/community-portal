@@ -31,7 +31,7 @@ const FormActions: FC<IFormActionsProps> = ({ submitLabel, pending, error, done,
   );
 
   return (
-    <div className={`${scss.actions} ${align === "start" ? scss.actionsStart : ""}`}>
+    <div className={`${scss.actions} ${align === "start" ? scss.actionsStart : ""}`} data-actions>
       {error && !pending && (
         <p role="alert" className={scss.alert}>
           {error}

@@ -28,7 +28,7 @@ const UserCreate: FC = () => {
         {created ? (
           <div className={form.stack}>
             <Credentials username={created.username} password={created.password} />
-            <div className={form.actions}>
+            <div className={form.actions} data-actions>
               {created.id !== undefined && (
                 <Link href={`/admin/users/${created.id}`} className={`${form.button} ${form.buttonGhost}`} onClick={close}>
                   Открыть карточку

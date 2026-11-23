@@ -61,9 +61,13 @@ const PasswordForm: FC = () => {
       <button type="button" className={`${scss.button} ${scss.buttonGhost}`} onClick={() => setOpen(true)}>
         Сменить пароль
       </button>
-      <Dialog open={open} title="Смена пароля" onClose={close}>
+      <Dialog
+        open={open}
+        title="Смена пароля"
+        description="Нужен текущий пароль. После смены придётся войти заново."
+        onClose={close}
+      >
         <form className={scss.stack} onSubmit={handleSubmit} noValidate>
-          <p className={scss.hint}>Нужен текущий пароль. После смены придётся войти заново.</p>
           {/* Tells password managers whose password this is; never sent to the API. */}
           <input type="text" name="username" autoComplete="username" defaultValue={me.data?.username} hidden readOnly />
           <Field label="Текущий пароль" htmlFor="password-old_password" required error={errors.old_password}>
