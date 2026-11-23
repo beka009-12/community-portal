@@ -780,9 +780,11 @@ $identity-inset: 10px;
 
 /* Covers: projects and teams */
 
+// Six across at most (five 16px gaps): on a wide screen the cards grow
+// instead of shrinking into a seventh, eighth… column.
 .covers {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(max(240px, calc((100% - 80px) / 6)), 1fr));
   gap: 16px;
   margin-bottom: 16px;
   list-style: none;
@@ -859,6 +861,12 @@ $identity-inset: 10px;
 
 /* Facts: label and value rows in a card */
 
+// The block's own width decides, not the screen's: the same facts sit in
+// the narrow right column and in the main one.
+.factsBox {
+  container-type: inline-size;
+}
+
 .facts {
   display: flex;
   flex-direction: column;
@@ -897,6 +905,31 @@ $identity-inset: 10px;
 
     &:hover {
       text-decoration: underline;
+    }
+  }
+}
+
+// A wide main column would put a label 1000px+ from its value: the pairs
+// flow into columns instead, the label over the value.
+@container (min-width: 1000px) {
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px 32px;
+
+    > div {
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 4px;
+      padding: 0;
+    }
+
+    > div + div {
+      border-top: 0;
+    }
+
+    dd {
+      text-align: start;
     }
   }
 }
