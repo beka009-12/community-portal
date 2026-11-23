@@ -9,7 +9,7 @@ import type { Education } from './education';
 import type { Language } from './language';
 import type { MemberProject } from './memberProject';
 import type { MemberTeam } from './memberTeam';
-import type { MePosition } from './mePosition';
+import type { MePositionsItem } from './mePositionsItem';
 import type { MeRole } from './meRole';
 import type { MeStatus } from './meStatus';
 import type { WorkExperience } from './workExperience';
@@ -23,7 +23,9 @@ export interface Me {
   /** @nullable */
   readonly avatar?: string | null;
   bio?: string;
-  position?: MePosition;
+  /** @minLength 1 */
+  readonly position?: string;
+  positions?: MePositionsItem[];
   skills?: string;
   /**
      * @maxLength 200

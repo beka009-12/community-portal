@@ -73,6 +73,7 @@ const UsersAdmin: FC = () => {
               href: `/admin/users/${user.id}`,
               title: name,
               subtitle: `@${user.username}`,
+              image: user.avatar,
               fallback: initials(user),
               meta: choiceLabel(choices.data?.roles, user.role),
               tag: userTag(user),

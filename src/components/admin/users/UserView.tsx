@@ -71,7 +71,7 @@ const UserView: FC<IUserViewProps> = ({ id }) => {
       <Columns aside={aside}>
         <IdentityCard
           shape="avatar"
-          image={null}
+          image={data.avatar}
           fallback={initials(data)}
           tags={
             <>

@@ -2,7 +2,7 @@
 
 import { type FC, type KeyboardEvent, useEffect, useState } from "react";
 import { keepPreviousData } from "@tanstack/react-query";
-import { choiceLabel, useChoices } from "@/src/api/choices";
+import { positionLabels, useChoices } from "@/src/api/choices";
 import { toFormFailure } from "@/src/api/errors";
 import { useMembersList } from "@/src/api/generated/endpoints/members/members";
 import { useUsersList } from "@/src/api/generated/endpoints/users/users";
@@ -30,6 +30,7 @@ interface ICandidate {
   username?: string;
   avatar?: string | null;
   position?: string;
+  positions?: string[];
 }
 
 // A lead searches members/, which lists filled-in profiles only, so a member
@@ -151,7 +152,7 @@ const MemberPicker: FC<IMemberPickerProps> = ({ excludeIds, everyone = false, on
                   <Avatar image={member.avatar} fallback={initials(member)} />
                   <span className={scss.text}>
                     <span className={scss.name}>{displayName(member)}</span>
-                    <span className={scss.meta}>{choiceLabel(choices.data?.positions, member.position) || member.username}</span>
+                    <span className={scss.meta}>{positionLabels(choices.data?.positions, member) || member.username}</span>
                   </span>
                   <span className={scss.check} aria-hidden="true">
                     {checked && <CheckIcon />}

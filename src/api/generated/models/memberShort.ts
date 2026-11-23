@@ -4,7 +4,7 @@
  * Motion Community API
  * OpenAPI spec version: v1
  */
-import type { MemberShortPosition } from './memberShortPosition';
+import type { MemberShortPositionsItem } from './memberShortPositionsItem';
 
 export interface MemberShort {
   readonly id?: number;
@@ -12,7 +12,9 @@ export interface MemberShort {
   first_name?: string;
   /** @maxLength 150 */
   last_name?: string;
-  position?: MemberShortPosition;
+  /** @minLength 1 */
+  readonly position?: string;
+  positions?: MemberShortPositionsItem[];
   /** @nullable */
   readonly avatar?: string | null;
 }

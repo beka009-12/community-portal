@@ -3,25 +3,28 @@
 import { type FC, type FormEvent, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
-import { enumOptions, useChoices } from "@/src/api/choices";
 import { toFormFailure, type FormFailure } from "@/src/api/errors";
 import { getMeReadQueryKey, useMePartialUpdate, useMeRead } from "@/src/api/generated/endpoints/me/me";
-import { type Me, MePosition } from "@/src/api/generated/models";
+import type { Me } from "@/src/api/generated/models";
 import Section from "@/src/components/dashboard/Section";
 import { PROFILE_FIELDS, parseProfile, type ProfileValues } from "@/src/lib/validation/account";
 import Field from "@/src/ui/form/Field";
 import { UndoIcon } from "@/src/ui/icons";
 import { FormSkeleton, LoadError } from "@/src/ui/form/LoadState";
 import form from "@/src/ui/form/form.module.scss";
-import Select from "@/src/ui/Select";
+import PositionsField from "./PositionsField";
 import scss from "./ProfileForm.module.scss";
 import SkillsField from "./SkillsField";
 
-type ProfileField = keyof ProfileValues;
+// Positions are a list: PositionsField keeps its own state.
+type ProfileField = Exclude<keyof ProfileValues, "positions">;
 
 const NO_ERRORS: FormFailure = { fieldErrors: {} };
 
 const initialValue = (me: Me, name: ProfileField): string => me[name] ?? "";
+
+// A reply cached from before the API had `positions` still has `position`.
+const savedPositions = (me: Me): string[] => (me.positions?.length ? me.positions : me.position ? [me.position] : []);
 
 interface IProfileFieldsProps {
   me: Me;
@@ -30,7 +33,6 @@ interface IProfileFieldsProps {
 const ProfileFields: FC<IProfileFieldsProps> = ({ me }) => {
   const router = useRouter();
   const queryClient = useQueryClient();
-  const choices = useChoices();
   const update = useMePartialUpdate();
   const [failure, setFailure] = useState<FormFailure>(NO_ERRORS);
   const [dirty, setDirty] = useState(false);
@@ -118,14 +120,8 @@ const ProfileFields: FC<IProfileFieldsProps> = ({ me }) => {
           <Field label="Фамилия" htmlFor="profile-last_name" required error={errors.last_name}>
             <input {...control("last_name")} autoComplete="family-name" />
           </Field>
-          <Field label="Направление" htmlFor="profile-position" required error={errors.position}>
-            <Select
-              {...control("position")}
-              placeholder="Выберите направление"
-              options={enumOptions(MePosition, choices.data?.positions)}
-            />
-          </Field>
-          <Field label="Email" htmlFor="profile-email" error={errors.email}>
+          <PositionsField defaultValue={savedPositions(me)} error={errors.positions} />
+          <Field label="Email" htmlFor="profile-email" error={errors.email} full>
             <input {...control("email")} type="email" autoComplete="email" spellCheck={false} />
           </Field>
         </div>

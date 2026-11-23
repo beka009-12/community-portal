@@ -3,6 +3,7 @@
 import { type FC, type ReactNode, useSyncExternalStore } from "react";
 import { THEME_STORAGE_KEY, isTheme, type Theme } from "@/src/lib/theme";
 import { withoutTransitions } from "@/src/lib/without-transitions";
+import { CheckIcon } from "./icons";
 import scss from "./ThemeSwitcher.module.scss";
 
 const CHANGE_EVENT = "mc-theme-change";
@@ -98,6 +99,73 @@ const ThemeSwitcher: FC<IThemeSwitcherProps> = ({ compact = false, wide = false 
           <span className={scss.label}>{option.label}</span>
         </button>
       ))}
+    </div>
+  );
+};
+
+// Settings: each theme as a small picture of the portal, in the member's
+// colour, so the choice is seen before it's made.
+export const ThemeCards: FC = () => {
+  const current = useSyncExternalStore(subscribe, readTheme, readServerTheme);
+
+  return (
+    <div className={scss.cards} role="group" aria-label="Тема оформления">
+      {OPTIONS.map((option) => {
+        const pressed = current === option.value;
+        return (
+          <button
+            key={option.value}
+            type="button"
+            className={scss.card}
+            aria-pressed={pressed}
+            onClick={() => applyTheme(option.value)}
+          >
+            <span className={scss.sample} data-theme-sample={option.value} aria-hidden="true">
+              <span className={scss.sampleRail}>
+                <i />
+                <i />
+                <i />
+              </span>
+              <span className={scss.sampleMain}>
+                <span className={scss.sampleTitle} />
+                <span className={scss.sampleCards}>
+                  <span className={scss.sampleCard}>
+                    <b />
+                    <b />
+                    <span className={scss.sampleButton} />
+                  </span>
+                  <span className={scss.sampleCard}>
+                    <b />
+                    <b />
+                    <span className={scss.sampleDot} />
+                  </span>
+                </span>
+              </span>
+            </span>
+            <span className={scss.cardName}>
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                {option.icon}
+              </svg>
+              {option.label}
+              {pressed && (
+                <span className={scss.cardCheck}>
+                  <CheckIcon />
+                </span>
+              )}
+            </span>
+          </button>
+        );
+      })}
     </div>
   );
 };
