@@ -49,7 +49,7 @@ const CertificateForm: FC<ICertificateFormProps> = ({ row, onDone }) => {
         <div className={items.fileField}>
           {currentImage && (
             <a href={currentImage} target="_blank" rel="noreferrer" className={items.currentImage} aria-label="Открыть текущее фото">
-              <Image src={currentImage} alt="" width={64} height={48} unoptimized />
+              <Image src={currentImage} alt="" width={64} height={48} />
             </a>
           )}
           <input {...control("image")} type="file" accept={IMAGE_ACCEPT} />

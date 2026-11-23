@@ -43,7 +43,7 @@ const MemberCards: FC<IMemberCardsProps> = ({ members, meId, empty, href }) => {
         const body = (
           <>
             <span className={`${scss.avatar} ${scss.cardAvatar}`} aria-hidden="true">
-              {src ? <Image src={src} alt="" width={96} height={96} unoptimized /> : initials(user)}
+              {src ? <Image src={src} alt="" width={96} height={96} /> : initials(user)}
             </span>
             <span className={scss.text}>
               <span className={`${scss.cardName} ${name ? "" : scss.nameless}`}>

@@ -37,7 +37,7 @@ const FaceStack: FC<IFaceStackProps> = ({ faces, shown = 4 }) => {
         // Each face lies over the next one, so the initials stay whole.
         return (
           <span key={face.key} className={scss.face} style={{ zIndex: shown - index }}>
-            {src ? <Image src={src} alt="" width={36} height={36} unoptimized /> : face.initials}
+            {src ? <Image src={src} alt="" width={36} height={36} /> : face.initials}
           </span>
         );
       })}

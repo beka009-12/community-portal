@@ -39,7 +39,7 @@ export const RowAvatar: FC<IRowAvatarProps> = ({ image, fallback, square }) => {
   const src = mediaUrl(image);
   return (
     <span className={`${scss.avatar} ${square ? scss.avatarSquare : ""}`} aria-hidden="true">
-      {src ? <Image src={src} alt="" width={44} height={44} unoptimized /> : fallback}
+      {src ? <Image src={src} alt="" width={44} height={44} /> : fallback}
     </span>
   );
 };

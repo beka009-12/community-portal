@@ -34,7 +34,7 @@ const Face: FC<{ user: Person }> = ({ user }) => {
   const src = mediaUrl(user.avatar);
   return (
     <span className={scss.face} aria-hidden="true">
-      {src ? <Image src={src} alt="" width={64} height={64} unoptimized /> : initials(user)}
+      {src ? <Image src={src} alt="" width={64} height={64} /> : initials(user)}
     </span>
   );
 };
@@ -67,7 +67,7 @@ const TeamRow: FC<ITeamTableRow> = ({ team, detail, loading }) => {
     <Link href={`/admin/teams/${team.id}`} className={scss.row}>
       <span className={scss.team}>
         <span className={scss.logo} aria-hidden="true">
-          {logo ? <Image src={logo} alt="" width={104} height={104} unoptimized /> : team.name.charAt(0).toUpperCase()}
+          {logo ? <Image src={logo} alt="" width={52} height={52} /> : team.name.charAt(0).toUpperCase()}
         </span>
         <span className={scss.teamText}>
           <b className={scss.name}>{team.name}</b>

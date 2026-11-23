@@ -16,7 +16,7 @@ const TopBarFace = async () => {
   const src = mediaUrl(me?.avatar);
   return (
     <span className={scss.face} aria-hidden="true">
-      {src ? <Image src={src} alt="" width={72} height={72} unoptimized /> : me ? initials(me) : null}
+      {src ? <Image src={src} alt="" width={36} height={36} /> : me ? initials(me) : null}
     </span>
   );
 };
