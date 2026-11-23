@@ -14,6 +14,16 @@
   }
 }
 
+// Straight on the page on a phone: its title over the content, no card.
+.phoneBare {
+  @media (max-width: $nav - 1) {
+    gap: 12px;
+    padding: 0 4px;
+    border-radius: 0;
+    background: none;
+  }
+}
+
 // The action stays beside the title even on a phone; the description
 // wraps under the title instead.
 .head {

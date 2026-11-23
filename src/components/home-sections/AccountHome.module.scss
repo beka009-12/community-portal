@@ -43,6 +43,10 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
   gap: 12px;
+
+  @media (max-width: $nav - 1) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .round {
@@ -75,4 +79,12 @@
 // A placeholder: no hover, nothing to click.
 .ghost {
   pointer-events: none;
+}
+
+// Not on a phone: the notifications have the bell in its top bar. On the
+// element too, so it outweighs the card's own display whatever loads first.
+section.wideOnly {
+  @media (max-width: $nav - 1) {
+    display: none;
+  }
 }
