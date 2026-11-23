@@ -1,6 +1,5 @@
 @use "../../styles/portal" as *;
 
-$split: 960px;
 // Below these heights the rail can't hold all its items: first smaller
 // steps, then it stops sticking and scrolls with the page.
 $short: 739px;
@@ -17,7 +16,7 @@ $shorter: 599px;
   background: var(--bg);
   color: var(--text);
 
-  @media (min-width: $split) {
+  @media (min-width: $nav) {
     flex-direction: row;
     align-items: flex-start;
     gap: 20px;
@@ -25,7 +24,8 @@ $shorter: 599px;
   }
 }
 
-/* Rail: icons only, the label shows on hover or focus. A bar on phones. */
+/* Rail: icons only, the label shows on hover or focus. From $nav up; a
+   phone gets the top bar and the bottom menu instead (MobileNav). */
 
 .rail {
   --fill: var(--surface-2);
@@ -37,16 +37,16 @@ $shorter: 599px;
   position: sticky;
   top: 0;
   z-index: 10;
-  display: flex;
+  display: none;
   align-items: center;
   gap: 2px;
   padding: 8px 12px;
   background: var(--surface);
-  overflow-x: auto;
 
-  @media (min-width: $split) {
+  @media (min-width: $nav) {
     --item: 48px;
     --item-gap: 10px;
+    display: flex;
     top: 20px;
     flex: 0 0 76px;
     flex-direction: column;
@@ -57,14 +57,14 @@ $shorter: 599px;
     overflow: visible;
   }
 
-  @media (min-width: $split) and (max-height: $short) {
+  @media (min-width: $nav) and (max-height: $short) {
     --item: 40px;
     --item-gap: 6px;
     gap: 6px;
     padding: 14px 0;
   }
 
-  @media (min-width: $split) and (max-height: $shorter) {
+  @media (min-width: $nav) and (max-height: $shorter) {
     position: static;
     height: auto;
   }
@@ -75,8 +75,6 @@ $shorter: 599px;
   }
 }
 
-// On a phone the page's own «Motion · админка» line names it: the bar keeps
-// its room for the sections.
 .logo {
   display: none;
   flex: none;
@@ -84,11 +82,11 @@ $shorter: 599px;
   width: 48px;
   height: 44px;
 
-  @media (min-width: $split) {
+  @media (min-width: $nav) {
     display: grid;
   }
 
-  @media (min-width: $split) and (max-height: $short) {
+  @media (min-width: $nav) and (max-height: $short) {
     height: 40px;
   }
 
@@ -103,7 +101,7 @@ $shorter: 599px;
   flex: none;
   background: var(--line);
 
-  @media (min-width: $split) {
+  @media (min-width: $nav) {
     display: block;
     width: 28px;
     height: 1px;
@@ -117,7 +115,7 @@ $shorter: 599px;
   gap: var(--item-gap);
   list-style: none;
 
-  @media (min-width: $split) {
+  @media (min-width: $nav) {
     flex-direction: column;
   }
 }
@@ -142,7 +140,7 @@ $shorter: 599px;
   transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 
-  @media (min-width: $split) {
+  @media (min-width: $nav) {
     translate: 0 calc(var(--active) * (var(--item) + var(--item-gap)));
   }
 }
@@ -175,7 +173,7 @@ $shorter: 599px;
     outline-offset: 2px;
   }
 
-  @media (min-width: $split) {
+  @media (min-width: $nav) {
     // The label, beside the icon. Appears at once: no hover animations.
     // The transparent left border bridges the gap, so the pointer can
     // move onto the label without losing it (WCAG 1.4.13).
@@ -221,22 +219,6 @@ $shorter: 599px;
   transition: color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.phoneHidden {
-  @media (max-width: $split - 1) {
-    display: none;
-  }
-}
-
-// Rows of the profile and settings pages that the rail holds on wider
-// screens.
-.phoneRows {
-  display: contents;
-
-  @media (min-width: $split) {
-    display: none;
-  }
-}
-
 .badge {
   position: absolute;
   top: 2px;
@@ -272,9 +254,10 @@ $shorter: 599px;
   flex: 1;
   width: 100%;
   min-width: 0;
-  padding: 20px 16px 64px;
+  // Clear of the bottom menu on a phone.
+  padding: 20px 16px calc(var(--bottom-nav) + 32px);
 
-  @media (min-width: $split) {
+  @media (min-width: $nav) {
     padding: 4px 0 60px;
   }
 }

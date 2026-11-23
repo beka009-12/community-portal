@@ -60,14 +60,16 @@ const OPTIONS: IOption[] = [
 interface IThemeSwitcherProps {
   // Icons only, at any width: for narrow spots like the cabinet sidebar.
   compact?: boolean;
+  // The whole width, words shown at every width.
+  wide?: boolean;
 }
 
-const ThemeSwitcher: FC<IThemeSwitcherProps> = ({ compact = false }) => {
+const ThemeSwitcher: FC<IThemeSwitcherProps> = ({ compact = false, wide = false }) => {
   const current = useSyncExternalStore(subscribe, readTheme, readServerTheme);
 
   return (
     <div
-      className={`${scss.switcher} ${compact ? scss.compact : ""}`}
+      className={`${scss.switcher} ${compact ? scss.compact : ""} ${wide ? scss.wide : ""}`}
       role="group"
       aria-label="Тема оформления"
     >

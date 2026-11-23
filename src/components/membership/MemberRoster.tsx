@@ -175,12 +175,15 @@ const MemberRoster: FC<IMemberRosterProps> = ({
       />
 
       {selected?.user && selectedUserId !== undefined && (
-        <Dialog open title={displayName(selected.user)} onClose={close} confirmDiscard={false}>
-          <p className={form.hint}>
-            {[choiceLabel(choices.data?.positions, selected.user.position), choiceLabel(choices.data?.member_roles, selected.role)]
-              .filter(Boolean)
-              .join(" · ")}
-          </p>
+        <Dialog
+          open
+          title={displayName(selected.user)}
+          description={[choiceLabel(choices.data?.positions, selected.user.position), choiceLabel(choices.data?.member_roles, selected.role)]
+            .filter(Boolean)
+            .join(" · ")}
+          onClose={close}
+          confirmDiscard={false}
+        >
           {onRoleChange && (
             <div>
               <RoleToggle

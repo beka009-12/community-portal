@@ -1,0 +1,139 @@
+@use "../../styles/portal" as *;
+
+// Clear of the top bar, the bottom menu and, while it floats, the
+// profile's save bar (--top-bar, --bottom-nav, --save-bar in globals).
+.switcher {
+  position: fixed;
+  z-index: 30;
+  display: none;
+
+  @media (max-width: $nav - 1) {
+    display: block;
+  }
+
+  &[data-corner^="top"] {
+    top: calc(var(--top-bar) + 16px);
+  }
+
+  &[data-corner^="bottom"] {
+    bottom: calc(var(--bottom-nav) + var(--save-bar) + 16px);
+    transition: bottom 0.2s ease-out;
+  }
+
+  &[data-corner$="left"] {
+    left: calc(16px + env(safe-area-inset-left));
+  }
+
+  &[data-corner$="right"] {
+    right: calc(16px + env(safe-area-inset-right));
+  }
+}
+
+// Follows the finger: no easing behind it.
+.dragging {
+  transition: none;
+
+  .button {
+    cursor: grabbing;
+    scale: 1.06;
+  }
+}
+
+.button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--inverse);
+  color: var(--on-inverse);
+  box-shadow:
+    0 2px 6px -2px var(--shadow),
+    0 12px 28px -10px var(--shadow);
+  cursor: pointer;
+  // The page doesn't scroll under a drag.
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline-offset: 3px;
+  }
+}
+
+// Opens toward the middle of the screen: up from a bottom corner, down from
+// a top one, lined up with the button's own side.
+.menu {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 220px;
+  padding: 6px;
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 20px 40px -12px var(--shadow);
+  list-style: none;
+
+  [data-corner^="bottom"] > & {
+    bottom: calc(100% + 10px);
+  }
+
+  [data-corner^="top"] > & {
+    top: calc(100% + 10px);
+  }
+
+  [data-corner$="left"] > & {
+    left: 0;
+  }
+
+  [data-corner$="right"] > & {
+    right: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: open 0.15s ease-out;
+  }
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 16px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+
+  > svg {
+    flex: none;
+    color: var(--text-2);
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--surface-2);
+    }
+  }
+
+  &[aria-current="page"] > svg:last-child {
+    color: var(--accent-text);
+  }
+}
+
+.optionLabel {
+  flex: 1;
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}

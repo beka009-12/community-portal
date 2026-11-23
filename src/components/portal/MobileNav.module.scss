@@ -1,0 +1,278 @@
+@use "../../styles/portal" as *;
+
+// The phone frame (spec 2026-11-23): a bar on top, a menu at the bottom.
+// Their heights are --top-bar and --bottom-nav (app/globals.scss), which
+// the content, the save bar and the admin's switcher keep clear of.
+
+/* Top bar: the logo, then the counted link and the avatar */
+
+.topBar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--top-bar);
+  padding: env(safe-area-inset-top) 12px 0 16px;
+  background: var(--surface);
+  box-shadow: 0 1px 0 var(--line);
+
+  @media (min-width: $nav) {
+    display: none;
+  }
+}
+
+.brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-right: auto;
+  color: var(--text);
+  text-decoration: none;
+
+  svg {
+    width: auto;
+    height: 26px;
+  }
+}
+
+.areaChip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.round {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--text-2);
+  -webkit-tap-highlight-color: transparent;
+
+  @media (hover: hover) {
+    &:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+  }
+
+  // The page it opens is the one on screen.
+  &[aria-current="page"] {
+    background: var(--inverse);
+    color: var(--on-inverse);
+  }
+}
+
+// The avatar sits in the same 44px target; the current page rings it.
+.face {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--on-tint);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &:has(img) {
+    outline: 1px solid var(--image-edge);
+    outline-offset: -1px;
+  }
+
+  .round[aria-current="page"] & {
+    box-shadow:
+      0 0 0 2px var(--surface),
+      0 0 0 4px var(--text);
+  }
+}
+
+.roundFace[aria-current="page"] {
+  background: transparent;
+}
+
+.badge {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  min-height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--surface);
+  color: var(--on-accent);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bottom menu: four sections and the menu button, each an icon over a word */
+
+.bottomNav {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  height: var(--bottom-nav);
+  padding: 0 4px env(safe-area-inset-bottom);
+  background: var(--surface);
+  box-shadow:
+    0 -1px 0 var(--line),
+    0 -8px 24px -16px var(--shadow);
+
+  @media (min-width: $nav) {
+    display: none;
+  }
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  background: none;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline-offset: -4px;
+    border-radius: 16px;
+  }
+}
+
+.tabLabel {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tabIcon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 32px;
+  border-radius: 999px;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+
+  @media (hover: hover) {
+    .tab:hover & {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+  }
+}
+
+// The current section: filled like every chosen pill in the cabinet, and
+// said in words too (aria-current, the weight).
+.tabActive {
+  color: var(--text);
+  font-weight: 600;
+
+  .tabIcon,
+  &:hover .tabIcon {
+    background: var(--inverse);
+    color: var(--on-inverse);
+  }
+}
+
+/* The menu sheet (PhoneMenu): the sections that didn't fit, then the theme */
+
+.menuList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+}
+
+.menuRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 60px;
+  padding: 8px 14px 8px 8px;
+  border-radius: var(--radius-item);
+  background: var(--fill);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+
+  > svg {
+    flex: none;
+    color: var(--muted);
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: var(--hover-ring);
+    }
+  }
+
+  &[aria-current="page"] .menuIcon {
+    background: var(--inverse);
+    color: var(--on-inverse);
+  }
+}
+
+.menuIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--fill-alt);
+  color: var(--text-2);
+}
+
+.menuLabel {
+  flex: 1;
+  min-width: 0;
+}
+
+.menuTheme {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.menuHeading {
+  font-size: 15px;
+  font-weight: 650;
+}

@@ -1,16 +1,58 @@
-// Eight colours don't fit one line on a narrow screen: they wrap inside
-// the switcher's well.
+// The width the cells get decides the rows: eight 44px cells and their
+// gaps need 408px.
+.frame {
+  container-type: inline-size;
+}
+
 .picker {
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+
+  @container (min-width: 408px) {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+// Picked like the theme beside it: the white cell lifted out of the well.
+.option {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 52px;
+  border-radius: 16px;
+  background: var(--fill);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: var(--hover-ring);
+    }
+  }
+
+  &[aria-pressed="true"] {
+    background: var(--fill-alt);
+    box-shadow: 0 1px 3px rgba(15, 23, 32, 0.12);
+  }
 }
 
 .swatch {
   display: grid;
-  flex: none;
   place-items: center;
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   background: var(--accent);
   color: var(--on-accent);
+}
+
+.label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

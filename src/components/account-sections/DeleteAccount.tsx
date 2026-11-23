@@ -4,30 +4,36 @@ import { type FC, useState, useTransition } from "react";
 import { logout } from "@/src/actions/auth";
 import { toFormFailure } from "@/src/api/errors";
 import { useMeDelete, useMeRead } from "@/src/api/generated/endpoints/me/me";
+import Dialog from "@/src/ui/Dialog";
 import scss from "@/src/ui/form/form.module.scss";
 
-// Two-step inline confirm instead of a modal: the second click is the
-// commitment, and "Отмена" sits right next to it.
+// Asks in a dialog, which says what goes with the account: the row itself
+// is a title and a button (spec 2026-11-23).
 const DeleteAccount: FC = () => {
   const me = useMeRead();
   const remove = useMeDelete();
-  const [asking, setAsking] = useState(false);
+  const [open, setOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [leaving, startLeaving] = useTransition();
   const busy = remove.isPending || leaving;
 
   // The admin account keeps the whole cabinet running: it isn't removed from here.
   if (me.data?.role === "Admin") {
-    return <p className={scss.hint}>Аккаунт администратора нельзя удалить из кабинета.</p>;
+    return <p className={scss.hint}>Аккаунт администратора удалить нельзя.</p>;
   }
+
+  const close = () => {
+    if (busy) return;
+    setOpen(false);
+    setError(null);
+  };
 
   const confirm = async () => {
     setError(null);
     try {
       await remove.mutateAsync();
     } catch (failure) {
-      setError(toFormFailure(failure, []).message ?? null);
-      setAsking(false);
+      setError(toFormFailure(failure, []).message ?? "Не удалось удалить аккаунт. Попробуйте ещё раз.");
       return;
     }
     // The account is gone: drop the session cookies and leave the cabinet.
@@ -37,14 +43,33 @@ const DeleteAccount: FC = () => {
   };
 
   return (
-    <div className={scss.stack}>
-      {error && (
-        <p role="alert" className={scss.alert}>
-          {error}
-        </p>
-      )}
-      {asking ? (
-        <div className={scss.confirm}>
+    <>
+      <button
+        type="button"
+        className={`${scss.button} ${scss.buttonDanger}`}
+        disabled={me.isPending}
+        aria-haspopup="dialog"
+        onClick={() => setOpen(true)}
+      >
+        Удалить аккаунт
+      </button>
+      <Dialog
+        open={open}
+        title="Удалить аккаунт?"
+        description="Профиль пропадёт с витрины, из команд и проектов. Восстановить его нельзя."
+        size="sm"
+        confirmDiscard={false}
+        onClose={close}
+      >
+        <div className={scss.actions} data-actions>
+          {error && (
+            <p role="alert" className={scss.alert}>
+              {error}
+            </p>
+          )}
+          <button type="button" className={`${scss.button} ${scss.buttonGhost}`} disabled={busy} onClick={close}>
+            Отмена
+          </button>
           <button
             type="button"
             className={`${scss.button} ${scss.buttonDangerSolid}`}
@@ -52,25 +77,11 @@ const DeleteAccount: FC = () => {
             aria-busy={busy}
             onClick={() => void confirm()}
           >
-            {busy ? "Удаляем…" : "Да, удалить навсегда"}
-          </button>
-          <button type="button" className={`${scss.button} ${scss.buttonGhost}`} disabled={busy} onClick={() => setAsking(false)}>
-            Отмена
+            {busy ? "Удаляем…" : "Удалить навсегда"}
           </button>
         </div>
-      ) : (
-        <div className={scss.confirm}>
-          <button
-            type="button"
-            className={`${scss.button} ${scss.buttonDanger}`}
-            disabled={me.isPending}
-            onClick={() => setAsking(true)}
-          >
-            Удалить аккаунт
-          </button>
-        </div>
-      )}
-    </div>
+      </Dialog>
+    </>
   );
 };
 

@@ -103,6 +103,14 @@ export const AdminIcon: FC = () => (
   </Icon>
 );
 
+// Two ways: the admin's switch between the admin and the cabinet.
+export const SwapIcon: FC = () => (
+  <Icon>
+    <path d="M4 8h14M14 4l4 4-4 4" />
+    <path d="M20 16H6M10 12l-4 4 4 4" />
+  </Icon>
+);
+
 export const LogoutIcon: FC = () => (
   <Icon>
     <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" />

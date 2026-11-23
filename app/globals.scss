@@ -305,16 +305,29 @@ $accents: (
 
   @include accent-tokens("ultramarine", light);
   // A quiet control (pill, row, card, ghost button) under the pointer: a
-  // ring in the accent, the fill stays. A tint on hover melted into the
-  // white, and tags in the same tint melted into it (user, 2026-10-28).
-  // --accent-mark, not --accent: it holds 3:1 on white and grey in every set.
-  // Declared once: var() resolves on <html>, where theme and accent live.
-  --hover-ring: inset 0 0 0 2px var(--accent-mark);
+  // ring, the fill stays. A tint on hover melted into the white (user,
+  // 2026-10-28). Neutral, not the member's colour: black on the light
+  // theme, white on the dark one (user, 2026-11-23). Declared once: var()
+  // resolves on <html>, where the theme lives.
+  --hover-ring: inset 0 0 0 2px var(--text);
 
   // The contrasting block: dark on the light theme, light on the dark one.
   --inverse: #0f1720;
   --on-inverse: #ffffff;
   --on-inverse-2: #c9cfd7;
+
+  // What the phone frame covers at the screen's edges (PortalShell): the
+  // content, the save bar, the toast and the admin's switcher keep clear of
+  // it. --save-bar grows while the profile's save bar floats.
+  --top-bar: 0px;
+  --bottom-nav: 0px;
+  --save-bar: 0px;
+
+  // $nav - 1 in src/styles/_portal.scss (this file doesn't load it).
+  @media (max-width: 767px) {
+    --top-bar: calc(56px + env(safe-area-inset-top));
+    --bottom-nav: calc(64px + env(safe-area-inset-bottom));
+  }
 
   --success: #1f7a3f;
   --danger: #c8281e;
@@ -398,6 +411,9 @@ body {
   font-family: var(--font-body);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  // viewport-fit=cover (app/layout.tsx) lets the page under a phone's notch:
+  // sideways, in landscape, the content keeps clear of it. Zero elsewhere.
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
 }
 
 // One scrollbar for the page, dialogs, dropdowns and wide tables: a thin pill

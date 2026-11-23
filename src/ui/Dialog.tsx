@@ -7,6 +7,9 @@ import scss from "./Dialog.module.scss";
 interface IDialogProps {
   open: boolean;
   title: string;
+  // One or two sentences under the title: what the dialog is about, what
+  // confirming does.
+  description?: string;
   onClose: () => void;
   // Off for dialogs whose inputs aren't drafts, like a search box.
   confirmDiscard?: boolean;
@@ -20,12 +23,17 @@ const DISCARD_QUESTION = "Закрыть без сохранения? Введё
 // Native <dialog> + showModal(): focus trap, Esc and the top layer for free.
 // `open` is the source of truth; the children mount only while it's open,
 // so every opening starts with a clean form.
-const Dialog: FC<IDialogProps> = ({ open, title, onClose, confirmDiscard = true, size, children }) => {
+// Every dialog looks the same (spec 2026-11-23): the title and the close
+// button, an optional description, the content, and its actions last
+// (FormActions, or a block marked data-actions), pinned to the bottom of
+// a phone's sheet.
+const Dialog: FC<IDialogProps> = ({ open, title, description, onClose, confirmDiscard = true, size, children }) => {
   const ref = useRef<HTMLDialogElement>(null);
   // Something was typed since opening: a stray Esc or backdrop click
   // asks before throwing it away. A save closes through `open` instead.
   const touched = useRef(false);
   const titleId = useId();
+  const descriptionId = useId();
 
   useEffect(() => {
     const dialog = ref.current;
@@ -47,6 +55,7 @@ const Dialog: FC<IDialogProps> = ({ open, title, onClose, confirmDiscard = true,
       ref={ref}
       className={`${scss.Dialog} ${size ? scss[size] : ""}`}
       aria-labelledby={titleId}
+      aria-describedby={description ? descriptionId : undefined}
       onInput={(event) => {
         // Typing in a nested dialog isn't a draft of this one.
         if (event.target instanceof Element && event.target.closest("dialog") === ref.current) touched.current = true;
@@ -78,6 +87,11 @@ const Dialog: FC<IDialogProps> = ({ open, title, onClose, confirmDiscard = true,
             <CloseIcon />
           </button>
         </header>
+        {description && (
+          <p id={descriptionId} className={scss.description}>
+            {description}
+          </p>
+        )}
         {open && children}
       </div>
     </dialog>

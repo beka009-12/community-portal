@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 const page = () => {
   return (
     <>
-      <PortalHeader area="account" title="Настройки" description="Как портал выглядит у вас." />
+      <PortalHeader area="account" title="Настройки" description="Как портал выглядит у вас. Видно только вам и только в этом браузере." />
       <Settings />
     </>
   );

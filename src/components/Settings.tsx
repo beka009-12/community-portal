@@ -1,20 +1,25 @@
 import type { FC } from "react";
 import AccentPicker from "@/src/ui/AccentPicker";
+import ThemeSwitcher from "@/src/ui/ThemeSwitcher";
+import LogoutButton from "./account-sections/LogoutButton";
 import Section from "./dashboard/Section";
-import SettingRow from "./dashboard/SettingRow";
-import { PhoneThemeRow } from "./portal/PortalAccount";
+import scss from "./Settings.module.scss";
 
 // Kept in the browser, like the theme: it follows the device, not the
-// account, and nobody else sees it. The public site keeps its own colour.
-const Settings: FC = () => {
-  return (
-    <Section title="Оформление" description="Видно только вам и только в этом браузере.">
-      <PhoneThemeRow />
-      <SettingRow title="Цвет портала" description="Кнопки, ссылки, отметки и счётчики.">
-        <AccentPicker />
-      </SettingRow>
+// account, and nobody else sees it (the page's description says so). The
+// public site keeps its own colour. Shared by the cabinet and the admin.
+const Settings: FC = () => (
+  <div className={scss.Settings}>
+    <Section title="Тема">
+      <ThemeSwitcher wide />
     </Section>
-  );
-};
+    <Section title="Цвет портала" description="Кнопки, ссылки, отметки и счётчики.">
+      <AccentPicker />
+    </Section>
+    <div className={scss.leave}>
+      <LogoutButton />
+    </div>
+  </div>
+);
 
 export default Settings;

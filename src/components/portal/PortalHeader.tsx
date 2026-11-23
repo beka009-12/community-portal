@@ -18,7 +18,7 @@ interface IPortalHeaderProps {
 
 const PortalHeader: FC<IPortalHeaderProps> = ({ title, area, back, crumb, description, action }) => {
   const chip = (
-    <span className={scss.crumb}>
+    <span className={`${scss.crumb} ${scss.crumbArea}`}>
       Motion <span className={scss.crumbChip}>{NAV_SECTIONS[area].label}</span>
     </span>
   );

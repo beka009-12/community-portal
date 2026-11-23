@@ -94,14 +94,18 @@ interface IActiveRailLinksProps {
   homeHref: string;
 }
 
-// Reads the URL, so it suspends while Next prerenders the frame; the plain
-// links stand in meanwhile.
-const ActiveRailLinks: FC<IActiveRailLinksProps> = ({ links, homeHref }) => {
+// Whether a link is the current section: the area's home only on itself,
+// any other section on its own pages too. Reads the URL, so a component
+// using it suspends while Next prerenders the frame.
+export const useActiveHref = (homeHref: string): ((href: string) => boolean) => {
   const pathname = usePathname();
-  const isActive = (href: string) =>
-    href === homeHref ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
-  return <RailLinks links={links} isActive={isActive} />;
+  return (href: string) => (href === homeHref ? pathname === href : pathname === href || pathname.startsWith(`${href}/`));
 };
+
+// The plain links stand in while it suspends.
+const ActiveRailLinks: FC<IActiveRailLinksProps> = ({ links, homeHref }) => (
+  <RailLinks links={links} isActive={useActiveHref(homeHref)} />
+);
 
 // WCAG 1.4.13: Esc hides the label under the pointer or focus without
 // moving either; the next item reached shows its own again.
@@ -160,8 +164,7 @@ const PortalRail: FC<IPortalRailProps> = ({ area, account }) => {
       </Suspense>
       <span className={scss.spacer} />
       <div className={scss.group}>
-        {/* On a phone the theme lives on the settings page, the logout on the profile page. */}
-        <ThemeToggle className={`${scss.item} ${scss.phoneHidden}`} />
+        <ThemeToggle className={scss.item} />
         {account}
       </div>
     </nav>
