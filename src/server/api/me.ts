@@ -11,6 +11,8 @@ const meSummarySchema = z.object({
   username: z.string(),
   first_name: z.string(),
   last_name: z.string(),
+  // The phone's top bar shows it (TopBarFace).
+  avatar: z.string().nullable().optional(),
   // With just one, the cabinet's list sends the member straight to it.
   teams: z.array(z.object({ id: z.number() })).optional(),
   projects: z.array(z.object({ id: z.number() })).optional(),
