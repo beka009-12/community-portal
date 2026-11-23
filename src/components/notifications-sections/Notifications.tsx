@@ -28,6 +28,7 @@ import { FormSkeleton } from "@/src/ui/form/LoadState";
 import form from "@/src/ui/form/form.module.scss";
 import NotificationSummary, { type NotificationItem, TypedAvatar, useNow, verbOf } from "./NotificationSummary";
 import summary from "./NotificationSummary.module.scss";
+import { BellIcon } from "@/src/ui/icons";
 import scss from "./Notifications.module.scss";
 
 const FILTERS = ["unread", "type", "n"] as const;
@@ -235,11 +236,17 @@ const Notifications: FC = () => {
     }
     if (items.length === 0) {
       return (
-        <p className={`${kit.card} ${kit.plainEmpty}`}>
-          {shown === "all"
-            ? "Уведомлений пока нет. Они приходят, когда вас назначают на задачу, комментируют её или упоминают вас."
-            : "Здесь пусто. Посмотрите все уведомления."}
-        </p>
+        // A phone: the whole free height, the bell over the words.
+        <div className={`${kit.card} ${scss.empty}`}>
+          <span className={scss.emptyIcon} aria-hidden="true">
+            <BellIcon />
+          </span>
+          <p className={kit.plainEmpty}>
+            {shown === "all"
+              ? "Уведомлений пока нет. Они приходят, когда вас назначают на задачу, комментируют её или упоминают вас."
+              : "Здесь пусто. Посмотрите все уведомления."}
+          </p>
+        </div>
       );
     }
     return (
