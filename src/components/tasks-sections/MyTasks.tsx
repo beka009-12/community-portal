@@ -17,6 +17,7 @@ import PortalPager from "@/src/components/portal/PortalPager";
 import { FilterPills, PillSearch, SelectPill, Toolbar } from "@/src/components/portal/Toolbar";
 import { FormSkeleton } from "@/src/ui/form/LoadState";
 import MyTaskRows, { ProjectDot } from "./MyTaskRows";
+import scss from "./Tasks.module.scss";
 import { StatusGlyph } from "./TaskGlyphs";
 
 const FILTERS = ["project", "status", "priority", "type", "label"] as const;
@@ -111,7 +112,7 @@ const MyTasks: FC = () => {
 
   return (
     <>
-      <Toolbar stacked>
+      <Toolbar stacked className={scss.myFilters}>
         {pickProject && projects.length <= PROJECT_PILLS_MAX && (
           <FilterPills
             label="Проект"
@@ -128,8 +129,10 @@ const MyTasks: FC = () => {
             onChange={(project) => set({ project: project === ALL ? "" : project })}
           />
         )}
+        {/* A phone has the column as a select in the row below instead. */}
         <FilterPills
           label="Колонка доски"
+          className={scss.statusPills}
           value={current}
           options={[
             { value: ALL, label: "Все", count: counts[0] },
@@ -152,20 +155,31 @@ const MyTasks: FC = () => {
           />
         )}
         <PillSearch label="Метка" placeholder="Метка, например backend" value={values.label} onSearch={(label) => set({ label })} />
-        <SelectPill
-          label="Приоритет"
-          value={values.priority}
-          allLabel="Любой приоритет"
-          options={enumOptions(MyTaskPriority, choices.data?.task_priorities)}
-          onChange={(priority) => set({ priority })}
-        />
-        <SelectPill
-          label="Тип"
-          value={values.type}
-          allLabel="Все типы"
-          options={enumOptions(MyTaskType, choices.data?.task_types)}
-          onChange={(type) => set({ type })}
-        />
+        {/* One row that scrolls sideways on a phone, before the search. */}
+        <div className={scss.selects}>
+          <SelectPill
+            label="Колонка доски"
+            className={scss.statusSelect}
+            value={values.status}
+            allLabel="Все колонки"
+            options={enumOptions(MyTaskStatus, choices.data?.task_statuses)}
+            onChange={(status) => set({ status })}
+          />
+          <SelectPill
+            label="Приоритет"
+            value={values.priority}
+            allLabel="Любой приоритет"
+            options={enumOptions(MyTaskPriority, choices.data?.task_priorities)}
+            onChange={(priority) => set({ priority })}
+          />
+          <SelectPill
+            label="Тип"
+            value={values.type}
+            allLabel="Все типы"
+            options={enumOptions(MyTaskType, choices.data?.task_types)}
+            onChange={(type) => set({ type })}
+          />
+        </div>
       </Toolbar>
       {table()}
     </>
