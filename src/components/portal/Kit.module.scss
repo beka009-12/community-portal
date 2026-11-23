@@ -456,6 +456,14 @@ $identity-inset: 10px;
   color: var(--muted);
 }
 
+.identityNote {
+  max-width: 60ch;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
 /* Tags: a pill of text on a card, a banner or a cover */
 
 .tag {

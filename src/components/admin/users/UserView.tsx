@@ -6,7 +6,7 @@ import { choiceLabel, useChoices } from "@/src/api/choices";
 import { isNotFound } from "@/src/api/errors";
 import { useMeRead } from "@/src/api/generated/endpoints/me/me";
 import { useUsersRead } from "@/src/api/generated/endpoints/users/users";
-import { UserDetailStatus } from "@/src/api/generated/models";
+import { UserDetailRole, UserDetailStatus } from "@/src/api/generated/models";
 import PortalHeader from "@/src/components/portal/PortalHeader";
 import { Columns } from "@/src/components/portal/Columns";
 import Facts from "@/src/components/portal/Facts";
@@ -52,7 +52,9 @@ const UserView: FC<IUserViewProps> = ({ id }) => {
   const data = user.data;
   const name = `${data.first_name ?? ""} ${data.last_name ?? ""}`.trim();
   const blocked = data.is_active === false;
-  const filled = data.status === UserDetailStatus.Active;
+  const admin = data.role === UserDetailRole.Admin;
+  // The API's rule: a filled-in member is on the showcase; an admin never is.
+  const listed = !admin && data.status === UserDetailStatus.Active;
   // Until GET me/ answers it's unknown whose account this is: the block and
   // delete buttons wait, so the admin never sees them on their own page.
   const self = me.data?.id === id;
@@ -79,17 +81,20 @@ const UserView: FC<IUserViewProps> = ({ id }) => {
           tags={
             <>
               {data.role && <Tag text={choiceLabel(choices.data?.roles, data.role)} tone="quiet" />}
+              <Tag text={listed ? "На витрине" : "Не на витрине"} tone={listed ? "accent" : "quiet"} />
               {blocked && <Tag text="Заблокирован" tone="danger" />}
-              {!filled && <Tag text="Профиль не заполнен" tone="quiet" />}
             </>
           }
           title={`@${data.username}`}
-          body={
+          body={null}
+          note={
             blocked
               ? "Войти не может. Профиль, команды и проекты сохранены."
-              : filled
-                ? "Профиль заполнен: участник виден на витрине и в поиске тимлидов."
-                : "Профиль пуст: участника не видно на витрине и в поиске тимлидов, пока он его не заполнит."
+              : admin
+                ? "Аккаунты администраторов на витрине не показываются."
+                : listed
+                  ? "Виден на витрине и в поиске тимлидов."
+                  : "Появится на витрине, когда заполнит имя, «о себе» или навыки."
           }
         />
         <Section
