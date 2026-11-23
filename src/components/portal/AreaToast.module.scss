@@ -44,8 +44,9 @@
   padding: 0 16px;
   pointer-events: none;
 
-  @media (max-width: $phone) {
-    bottom: max(12px, env(safe-area-inset-bottom));
+  // Over a phone's bottom menu and, while it floats, the save bar.
+  @media (max-width: $nav - 1) {
+    bottom: calc(var(--bottom-nav) + var(--save-bar) + 12px);
   }
 }
 
