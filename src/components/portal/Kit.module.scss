@@ -9,6 +9,9 @@ $wide: 1180px;
 /* Header */
 
 .header {
+  // Over the blocks under it: the calendar opens down across them.
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -86,6 +89,33 @@ a.crumb {
   max-width: 62ch;
   font-size: 15px;
   color: var(--muted);
+}
+
+// The title and what sits beside it: the calendar pill keeps to the right
+// on a phone too.
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  width: 100%;
+}
+
+// A header's action the phone already has elsewhere (the bottom menu):
+// a wrapper that hides it there, and the empty actions row with it.
+.wideOnly {
+  display: contents;
+
+  @media (max-width: $nav - 1) {
+    display: none;
+  }
+}
+
+.actions:has(> .wideOnly:only-child) {
+  @media (max-width: $nav - 1) {
+    display: none;
+  }
 }
 
 .actions {
@@ -513,6 +543,17 @@ $identity-inset: 10px;
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: 16px;
   margin-bottom: 16px;
+
+  // Two by two on a phone, not four full-width cards one under another; an
+  // odd last one takes the whole row.
+  @media (max-width: $nav - 1) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+
+    > :last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
 }
 
 .stat {
@@ -521,6 +562,16 @@ $identity-inset: 10px;
   flex-direction: column;
   gap: 10px;
   padding: 20px 24px;
+
+  @media (max-width: $nav - 1) {
+    gap: 6px;
+    padding: 14px 16px;
+    border-radius: 20px;
+
+    .number {
+      font-size: 28px;
+    }
+  }
 }
 
 .statHot {
@@ -833,6 +884,67 @@ $identity-inset: 10px;
   margin-bottom: 0;
 }
 
+// A phone: one row, a card and the edge of the next, snapping card by card,
+// edge to edge of the screen. The dots under it are CoverCarousel's.
+.coversCarousel {
+  @media (max-width: $nav - 1) {
+    display: flex;
+    gap: 12px;
+    margin: 0 -16px 8px;
+    padding: 0 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 16px;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    > li {
+      flex: 0 0 80%;
+      scroll-snap-align: start;
+    }
+  }
+}
+
+.dots {
+  display: none;
+
+  @media (max-width: $nav - 1) {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+// A 24px target around a small dot; the current one stretches into a pill.
+.dot {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--line-strong);
+    transition:
+      width 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  &[aria-current="true"]::before {
+    width: 20px;
+    background: var(--text);
+  }
+}
+
 .cover {
   display: flex;
   flex-direction: column;
@@ -1030,6 +1142,11 @@ $identity-inset: 10px;
   gap: 12px;
   list-style: none;
 
+  // Four columns on a phone: two by two, never three and one.
+  @media (max-width: $nav - 1) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   li {
     display: flex;
     flex-direction: column;
@@ -1142,7 +1259,7 @@ $identity-inset: 10px;
   color: var(--on-accent);
 }
 
-/* Week calendar */
+/* A plain card */
 
 .card {
   @extend %card;
@@ -1153,54 +1270,6 @@ $identity-inset: 10px;
   padding: 22px 20px;
 }
 
-.calendarTitle {
-  padding: 0 4px;
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-.week {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 4px;
-  list-style: none;
-}
-
-.day {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 0;
-  border-radius: 20px;
-}
-
-.dayLabel {
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--muted);
-}
-
-.dayNumber {
-  min-height: 1.5em;
-  font-size: 16px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.today {
-  background: var(--inverse);
-
-  .dayLabel {
-    color: var(--on-inverse-2);
-  }
-
-  .dayNumber {
-    color: var(--on-inverse);
-  }
-}
-
 .srOnly {
   position: absolute;
   width: 1px;
@@ -1208,23 +1277,6 @@ $identity-inset: 10px;
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-
-.dayMark {
-  width: 6px;
-  height: 6px;
-  margin-top: -4px;
-  border-radius: 3px;
-}
-
-.dayMarked {
-  background: var(--accent-mark);
-}
-
-.calendarNote {
-  padding: 0 4px;
-  font-size: 12px;
-  color: var(--muted);
 }
 
 /* Late: a due date that has passed */

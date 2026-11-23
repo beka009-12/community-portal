@@ -20,11 +20,9 @@ import Hero, { HeroBones } from "@/src/components/portal/Hero";
 import SplitBar, { type BarTone } from "@/src/components/portal/SplitBar";
 import { formatCount } from "@/src/components/portal/StatCards";
 import { RowAvatar } from "@/src/components/portal/PortalRows";
-import WeekCalendar from "@/src/components/portal/WeekCalendar";
 import kit from "@/src/components/portal/Kit.module.scss";
 import { displayName } from "@/src/lib/people";
 import { plural } from "@/src/lib/plural";
-import { formatDay } from "@/src/lib/resume-format";
 import { boardHref, isOverdue, taskHref } from "@/src/lib/tasks";
 import { formatAgo } from "@/src/lib/time-ago";
 import { LoadError } from "@/src/ui/form/LoadState";
@@ -44,7 +42,7 @@ const NOTES_SHOWN = 3;
 // while the data loads.
 const COPY = {
   tasks: { title: "Мои задачи", description: "Где вы исполнитель, по колонкам досок всех ваших проектов." },
-  projects: { title: "Мои проекты", description: "Карточка открывает доску задач проекта." },
+  projects: { title: "Мои проекты" },
   teams: "Мои команды",
   notes: "Уведомления",
 };
@@ -88,15 +86,12 @@ const NoteBones: FC = () => (
 );
 
 // Before GET me/ answers: the page's own blocks, grey where their content
-// goes. The calendar needs no data, so it's the real one.
+// goes.
 const HomeSkeleton: FC = () => (
   <div aria-busy="true" aria-label="Загрузка">
     <Columns
       aside={
         <>
-          <section className={kit.card} aria-label="Календарь">
-            <WeekCalendar />
-          </section>
           <Section title={COPY.teams}>
             <ul className={kit.teams} aria-hidden="true">
               {WIDTHS.slice(0, 2).map((width) => (
@@ -107,7 +102,7 @@ const HomeSkeleton: FC = () => (
               ))}
             </ul>
           </Section>
-          <Section title={COPY.notes}>
+          <Section title={COPY.notes} className={scss.wideOnly}>
             <NoteBones />
           </Section>
         </>
@@ -119,7 +114,7 @@ const HomeSkeleton: FC = () => (
           <TaskBones />
         </div>
       </Section>
-      <Section {...COPY.projects}>
+      <Section {...COPY.projects} phoneBare>
         <ul className={kit.covers} aria-hidden="true">
           {WIDTHS.map((width) => (
             <li key={width} className={`${kit.cover} ${scss.ghost}`}>
@@ -224,10 +219,6 @@ const AccountHome: FC = () => {
     .flatMap((query) => query.data?.results ?? [])
     .filter((task): task is OpenTask => task.id !== undefined && typeof task.due_date === "string");
   const overdue = openTasks.filter((task) => isOverdue(task.due_date, task.status));
-  const upcoming = openTasks
-    .filter((task) => !isOverdue(task.due_date, task.status))
-    .map((task) => task.due_date)
-    .sort()[0];
 
   const profileEmpty = me.data.status === MeStatus.Inactive;
   const banner = () => {
@@ -251,24 +242,12 @@ const AccountHome: FC = () => {
         <Hero rings title="Открытых задач нет" body="Задачи назначают на доске проекта: как только вас назначат, они появятся здесь." />
       );
     }
-    const parts = [
-      todo > 0 ? `${todo} к выполнению` : "",
-      inProgress > 0 ? `${inProgress} в работе` : "",
-      review > 0 ? `${review} на проверке` : "",
-    ].filter(Boolean);
-    const late = overdue[0];
-    const body = [
-      `${parts.join(", ")}.`,
-      late ? `Просрочена «${late.title}»${late.project ? ` в ${late.project.name}` : ""}: срок был ${formatDay(late.due_date)}.` : "",
-      upcoming ? `Ближайший срок: ${formatDay(upcoming)}.` : "",
-    ]
-      .filter(Boolean)
-      .join(" ");
+    // The title alone: the columns are in «Мои задачи» right under it, the
+    // due dates in the calendar by the page title (user, 2026-11-23).
     return (
       <Hero
         rings
         title={`${open} ${plural(open, "задача ждёт", "задачи ждут", "задач ждут")} вас${overdue.length > 0 ? `, ${overdue.length} ${plural(overdue.length, "просрочена", "просрочены", "просрочено")}` : ""}`}
-        body={body}
       />
     );
   };
@@ -279,9 +258,6 @@ const AccountHome: FC = () => {
 
   const aside = (
     <>
-      <section className={kit.card} aria-label="Календарь">
-        <WeekCalendar marks={openTasks.map((task) => task.due_date)} marksNote="Точка: в этот день срок вашей задачи." />
-      </section>
       <Section title={COPY.teams}>
         {teams.length === 0 ? (
           <p className={kit.plainEmpty}>Вас пока не добавили в команду. Команды собирает администратор.</p>
@@ -298,8 +274,10 @@ const AccountHome: FC = () => {
           </ul>
         )}
       </Section>
+      {/* A phone has the bell in its top bar. */}
       <Section
         title={COPY.notes}
+        className={scss.wideOnly}
         action={
           <Link href="/account/notifications" className={kit.cardLink}>
             Все
@@ -352,8 +330,9 @@ const AccountHome: FC = () => {
           </>
         )}
       </Section>
-      <Section {...COPY.projects}>
+      <Section {...COPY.projects} phoneBare>
         <CoverGrid
+          carousel
           empty="Вас пока не добавили ни в один проект. В проекты добавляют тимлиды и администратор."
           items={projects.map((project) => ({
             key: project.id,

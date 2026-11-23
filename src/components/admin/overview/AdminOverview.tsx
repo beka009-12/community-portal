@@ -24,7 +24,6 @@ import Hero, { HeroBones } from "@/src/components/portal/Hero";
 import { RowAvatar } from "@/src/components/portal/PortalRows";
 import StatCards, { formatCount } from "@/src/components/portal/StatCards";
 import Tag from "@/src/components/portal/Tag";
-import WeekCalendar from "@/src/components/portal/WeekCalendar";
 import kit from "@/src/components/portal/Kit.module.scss";
 import { displayName, initials } from "@/src/lib/people";
 import { plural } from "@/src/lib/plural";
@@ -152,10 +151,8 @@ const AdminOverview: FC = () => {
 
   const aside = (
     <>
-      <section className={kit.card} aria-label="Календарь">
-        <WeekCalendar />
-      </section>
-      <Section title="Последние заявки" description="С формы на сайте, новые сверху">
+      {/* A phone opens the requests from its top bar. */}
+      <Section title="Последние заявки" description="С формы на сайте, новые сверху" className={scss.wideOnly}>
         {latest.isPending ? (
           <RowBones rows={3} />
         ) : requests.length === 0 ? (

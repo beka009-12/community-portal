@@ -2,6 +2,7 @@
 
 import { type ChangeEvent, type FC, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { choiceLabel, useChoices } from "@/src/api/choices";
 import { toFormFailure } from "@/src/api/errors";
@@ -45,6 +46,7 @@ interface ICardProps {
 
 const Card: FC<ICardProps> = ({ me }) => {
   const queryClient = useQueryClient();
+  const router = useRouter();
   const choices = useChoices();
   const upload = useMutation({ mutationFn: uploadAvatar });
   const [error, setError] = useState<string | null>(null);
@@ -95,6 +97,8 @@ const Card: FC<ICardProps> = ({ me }) => {
     setError(null);
     try {
       queryClient.setQueryData(getMeReadQueryKey(), await upload.mutateAsync(file));
+      // The phone's top bar draws the avatar on the server.
+      router.refresh();
       closeDialog();
     } catch (failure) {
       const { message, fieldErrors } = toFormFailure(failure, ["avatar"]);
@@ -105,6 +109,7 @@ const Card: FC<ICardProps> = ({ me }) => {
   const deleteAvatar = async () => {
     try {
       queryClient.setQueryData(getMeReadQueryKey(), await removeAvatar());
+      router.refresh();
       closeDialog();
     } catch (failure) {
       throw new Error(toFormFailure(failure, []).message ?? "Не удалось удалить фото. Попробуйте ещё раз.");

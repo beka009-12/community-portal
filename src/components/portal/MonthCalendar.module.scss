@@ -1,0 +1,165 @@
+@use "../../styles/portal" as *;
+
+.MonthCalendar {
+  position: relative;
+  flex: none;
+}
+
+// Today, in a pill beside the title.
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px 0 16px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  > svg:last-child {
+    color: var(--muted);
+    transition: rotate 0.2s ease;
+  }
+
+  &[aria-expanded="true"] > svg:last-child {
+    rotate: 180deg;
+  }
+
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      box-shadow: var(--hover-ring);
+    }
+  }
+
+  &:disabled {
+    cursor: default;
+    color: var(--muted);
+  }
+}
+
+// Under the pill, its right edges lined up; never wider than the screen.
+.panel {
+  @extend %card;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(320px, calc(100vw - 32px));
+  padding: 16px;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 24px 48px -16px var(--shadow);
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: open 0.15s ease-out;
+  }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.month {
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--fill);
+  color: var(--text-2);
+  cursor: pointer;
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--text);
+      box-shadow: var(--hover-ring);
+    }
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  row-gap: 2px;
+  list-style: none;
+}
+
+.weekday {
+  padding: 4px 0 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  text-align: center;
+}
+
+.day {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 40px;
+}
+
+.number {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.today .number {
+  background: var(--inverse);
+  color: var(--on-inverse);
+  font-weight: 700;
+}
+
+// A due date: a dot under the number, also on today's dark circle.
+.mark {
+  position: absolute;
+  bottom: 1px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.note {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}

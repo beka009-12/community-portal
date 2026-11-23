@@ -73,7 +73,7 @@ export const NAV_SECTIONS: Record<DashboardArea, DashboardSection> = {
     homeHref: "/admin",
     navLabel: "Разделы админки",
     links: [
-      { href: "/admin", label: "Обзор", icon: <OverviewIcon /> },
+      { href: "/admin", label: "Главная", icon: <OverviewIcon /> },
       { href: "/admin/users", label: "Участники", icon: <MembersIcon /> },
       { href: "/admin/teams", label: "Команды", icon: <TeamsIcon /> },
       { href: "/admin/projects", label: "Проекты", icon: <ProjectsIcon /> },

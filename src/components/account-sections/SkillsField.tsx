@@ -19,6 +19,9 @@ interface ISkillsFieldProps {
 
 // Chips and a text field in one box, the popular skills below it. The form
 // gets them comma-joined in a hidden input, a half-typed one included.
+// About two or three rows of the popular skills before «Показать все».
+const PRESETS_SHOWN = 12;
+
 const SkillsField: FC<ISkillsFieldProps> = ({
   id,
   name,
@@ -30,6 +33,7 @@ const SkillsField: FC<ISkillsFieldProps> = ({
 }) => {
   const [skills, setSkills] = useState(() => parseSkills(defaultValue));
   const [draft, setDraft] = useState("");
+  const [showAll, setShowAll] = useState(false);
   const hiddenRef = useRef<HTMLInputElement>(null);
 
   // A new default, e.g. after a save, replaces the edits.
@@ -83,6 +87,10 @@ const SkillsField: FC<ISkillsFieldProps> = ({
 
   const typed = draft.trim().toLocaleLowerCase();
   const offered = SKILL_PRESETS.filter((skill) => !hasSkill(skills, skill) && skill.toLocaleLowerCase().includes(typed));
+  // A few rows of the most popular; the rest on request. While something is
+  // typed, every match shows: the list is already narrowed.
+  const folded = !typed && !showAll && offered.length > PRESETS_SHOWN;
+  const shown = folded ? offered.slice(0, PRESETS_SHOWN) : offered;
 
   return (
     <div className={scss.SkillsField}>
@@ -135,8 +143,8 @@ const SkillsField: FC<ISkillsFieldProps> = ({
           <span id={`${id}-offered`} className={scss.offeredTitle}>
             Популярные
           </span>
-          <ul className={scss.list} aria-labelledby={`${id}-offered`}>
-            {offered.map((skill) => (
+          <ul id={`${id}-presets`} className={scss.list} aria-labelledby={`${id}-offered`}>
+            {shown.map((skill) => (
               <li key={skill}>
                 <button type="button" className={scss.preset} aria-label={`Добавить навык ${skill}`} onClick={() => add(skill)}>
                   + {skill}
@@ -144,6 +152,17 @@ const SkillsField: FC<ISkillsFieldProps> = ({
               </li>
             ))}
           </ul>
+          {!typed && offered.length > PRESETS_SHOWN && (
+            <button
+              type="button"
+              className={scss.more}
+              aria-expanded={showAll}
+              aria-controls={`${id}-presets`}
+              onClick={() => setShowAll((value) => !value)}
+            >
+              {showAll ? "Свернуть" : `Показать все (${offered.length})`}
+            </button>
+          )}
         </div>
       )}
     </div>

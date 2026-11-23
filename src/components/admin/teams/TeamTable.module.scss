@@ -348,3 +348,67 @@ $wide: 1200px;
 .ghost {
   pointer-events: none;
 }
+
+/* A phone: a compact card (user, 2026-11-23). The logo, the name, and the
+   people as a count with their faces under it; the lead and the projects
+   are on the team's page. */
+
+@media (max-width: $nav - 1) {
+  .row {
+    grid-template-columns: 52px minmax(0, 1fr) 18px;
+    grid-template-areas:
+      "logo name chevron"
+      "logo people chevron";
+    align-items: center;
+    gap: 4px 14px;
+    padding: 12px 14px 12px 12px;
+  }
+
+  .team {
+    display: contents;
+  }
+
+  .logo {
+    grid-area: logo;
+  }
+
+  .teamText {
+    grid-area: name;
+    align-self: end;
+  }
+
+  .about,
+  .lead,
+  .projects,
+  .people .label {
+    display: none;
+  }
+
+  .people {
+    grid-area: people;
+    align-self: start;
+  }
+
+  .people .value {
+    gap: 4px;
+  }
+
+  .people .number {
+    font-size: 14px;
+  }
+
+  // The count says what it counts here: no column name above it.
+  .people .srOnly {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .faces {
+    margin-left: 8px;
+  }
+}

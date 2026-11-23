@@ -122,3 +122,36 @@ $wide: 1180px;
 .open {
   align-self: flex-start;
 }
+
+/* Nothing to show */
+
+// On a phone it fills the screen between the filters and the bottom menu,
+// the bell over the words, instead of a small card at the top.
+div.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px 24px;
+  text-align: center;
+
+  @media (max-width: $nav - 1) {
+    min-height: calc(100dvh - var(--top-bar) - var(--bottom-nav) - 260px);
+  }
+
+  > p {
+    max-width: 36ch;
+    padding: 0;
+  }
+}
+
+.emptyIcon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--fill);
+  color: var(--muted);
+}

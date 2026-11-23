@@ -12,11 +12,13 @@ interface IPortalHeaderProps {
   // How the back link of a page opened from here names it, if not the title.
   crumb?: string;
   description?: string;
+  // Beside the title, on its line at every width (the dashboard's calendar).
+  aside?: ReactNode;
   // The screen's one main action.
   action?: ReactNode;
 }
 
-const PortalHeader: FC<IPortalHeaderProps> = ({ title, area, back, crumb, description, action }) => {
+const PortalHeader: FC<IPortalHeaderProps> = ({ title, area, back, crumb, description, aside, action }) => {
   const chip = (
     <span className={`${scss.crumb} ${scss.crumbArea}`}>
       Motion <span className={scss.crumbChip}>{NAV_SECTIONS[area].label}</span>
@@ -31,7 +33,14 @@ const PortalHeader: FC<IPortalHeaderProps> = ({ title, area, back, crumb, descri
             {chip}
           </BackCrumb>
         </Suspense>
-        <h1 className={scss.title}>{title}</h1>
+        {aside ? (
+          <div className={scss.titleRow}>
+            <h1 className={scss.title}>{title}</h1>
+            {aside}
+          </div>
+        ) : (
+          <h1 className={scss.title}>{title}</h1>
+        )}
         {description && <p className={scss.description}>{description}</p>}
       </div>
       {action && <div className={scss.actions}>{action}</div>}

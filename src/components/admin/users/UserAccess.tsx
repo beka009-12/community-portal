@@ -12,6 +12,7 @@ import { generatePassword } from "@/src/lib/password";
 import ConfirmButton from "@/src/ui/ConfirmButton";
 import form from "@/src/ui/form/form.module.scss";
 import Credentials from "./Credentials";
+import UserDelete from "./UserDelete";
 
 interface IUserAccessProps {
   user: UserDetail & { id: number };
@@ -63,7 +64,7 @@ const UserAccess: FC<IUserAccessProps> = ({ user }) => {
   return (
     <Section title="Доступ">
       <SettingRow
-        title={blocked ? "Аккаунт заблокирован" : "Блокировка"}
+        title={blocked ? "Аккаунт заблокирован" : "Блокировка и удаление"}
         description={
           blocked
             ? "Войти нельзя. Профиль, команды и проекты сохранены."
@@ -96,6 +97,7 @@ const UserAccess: FC<IUserAccessProps> = ({ user }) => {
             onConfirm={block}
           />
         )}
+        <UserDelete id={user.id} />
       </SettingRow>
       <SettingRow title="Пароль" description="Старый перестанет работать. Новый покажем один раз: передайте его участнику.">
         <ConfirmButton label="Сменить пароль" confirmLabel="Да, сменить" pendingLabel="Меняем…" tone="neutral" onConfirm={resetPassword} />

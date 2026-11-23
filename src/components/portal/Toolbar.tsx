@@ -14,11 +14,12 @@ interface IToolbarProps {
   children: ReactNode;
   // The pills take a line of their own, search and selects go under them.
   stacked?: boolean;
+  className?: string;
 }
 
 // Above a list: the filter pills first, then search and selects.
-export const Toolbar: FC<IToolbarProps> = ({ children, stacked = false }) => (
-  <div className={`${scss.toolbar} ${stacked ? scss.toolbarStacked : ""}`}>{children}</div>
+export const Toolbar: FC<IToolbarProps> = ({ children, stacked = false, className = "" }) => (
+  <div className={`${scss.toolbar} ${stacked ? scss.toolbarStacked : ""} ${className}`}>{children}</div>
 );
 
 export interface IPillOption<T extends string> {
@@ -35,6 +36,7 @@ interface IFilterPillsProps<T extends string> {
   // null: the URL holds a filter none of the pills stands for.
   value: T | null;
   onChange: (value: T) => void;
+  className?: string;
 }
 
 // Keeps the chosen pill in view when the line scrolls sideways (a phone):
@@ -59,11 +61,11 @@ const useChosenInView = (layout: string) => {
 
 // One pill on at a time, each with its count. Counts can share a query with
 // the rail's badge, so they wait for hydration (see useHydrated).
-export function FilterPills<T extends string>({ label, options, value, onChange }: IFilterPillsProps<T>) {
+export function FilterPills<T extends string>({ label, options, value, onChange, className = "" }: IFilterPillsProps<T>) {
   const hydrated = useHydrated();
   const ref = useChosenInView(`${value}:${hydrated ? options.map((option) => option.count ?? "").join() : ""}`);
   return (
-    <div ref={ref} className={scss.pills} role="group" aria-label={label}>
+    <div ref={ref} className={`${scss.pills} ${className}`} role="group" aria-label={label}>
       {options.map((option) => (
         <button
           key={option.value}
@@ -122,12 +124,13 @@ interface ISelectPillProps {
   allLabel: string;
   options: Choice[];
   onChange: (value: string) => void;
+  className?: string;
 }
 
-export const SelectPill: FC<ISelectPillProps> = ({ label, value, allLabel, options, onChange }) => (
+export const SelectPill: FC<ISelectPillProps> = ({ label, value, allLabel, options, onChange, className = "" }) => (
   <Select
     look="pill"
-    className={scss.selectPill}
+    className={`${scss.selectPill} ${className}`}
     aria-label={label}
     value={value}
     onChange={onChange}

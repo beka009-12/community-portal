@@ -7,12 +7,18 @@ interface ISectionProps {
   id?: string;
   // A secondary action for this card only, e.g. «Изменить».
   action?: ReactNode;
+  // A phone: no card around it, the content straight on the page (a carousel).
+  phoneBare?: boolean;
+  className?: string;
   children: ReactNode;
 }
 
 // A white card on the grey page: what it is on top, its content below.
-const Section: FC<ISectionProps> = ({ title, description, id, action, children }) => (
-  <section className={scss.Section} aria-labelledby={id ? `${id}-title` : undefined}>
+const Section: FC<ISectionProps> = ({ title, description, id, action, phoneBare = false, className = "", children }) => (
+  <section
+    className={`${scss.Section} ${phoneBare ? scss.phoneBare : ""} ${className}`}
+    aria-labelledby={id ? `${id}-title` : undefined}
+  >
     <header className={scss.head}>
       <div className={scss.headText}>
         <h2 id={id ? `${id}-title` : undefined} className={scss.title}>

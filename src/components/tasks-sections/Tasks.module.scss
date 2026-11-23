@@ -738,3 +738,49 @@ $mine-tile: 20px;
     margin-inline-start: 6px;
   }
 }
+
+/* My tasks' filters on a phone (spec 2026-11-23): the projects' pills, one
+   sideways row of selects (the column among them), then the search. */
+
+.myFilters > label {
+  @media (max-width: $nav - 1) {
+    order: 2;
+  }
+}
+
+div.statusPills {
+  @media (max-width: $nav - 1) {
+    display: none;
+  }
+}
+
+.selects {
+  display: contents;
+
+  @media (max-width: $nav - 1) {
+    display: flex;
+    flex: 1 1 100%;
+    order: 1;
+    gap: 8px;
+    min-width: 0;
+    margin: -4px -16px;
+    padding: 4px 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    > div {
+      flex: none;
+    }
+  }
+}
+
+div.statusSelect {
+  @media (min-width: $nav) {
+    display: none;
+  }
+}

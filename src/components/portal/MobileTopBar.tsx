@@ -1,14 +1,10 @@
 "use client";
 
-import { type FC, Suspense } from "react";
-import Image from "next/image";
+import { type FC, type ReactNode, Suspense } from "react";
 import Link from "next/link";
 import { useNewRequests } from "@/src/api/client-requests";
-import { useMeRead } from "@/src/api/generated/endpoints/me/me";
 import { useUnreadNotifications } from "@/src/api/notifications";
 import { type DashboardArea, type DashboardLink, NAV_SECTIONS } from "@/src/components/dashboard/nav-sections";
-import { mediaUrl } from "@/src/lib/media";
-import { initials } from "@/src/lib/people";
 import MotionLogo from "@/src/ui/MotionLogo";
 import { startOver } from "./back-trail";
 import { useActiveHref } from "./PortalRail";
@@ -53,22 +49,16 @@ const RequestsCorner: FC<ICornerProps> = (props) => (
   <Corner {...props} count={useNewRequests().data?.count} countLabel="новых" />
 );
 
-const Face: FC = () => {
-  const me = useMeRead();
-  const src = mediaUrl(me.data?.avatar);
-  return (
-    <span className={scss.face} aria-hidden="true">
-      {src ? <Image src={src} alt="" width={72} height={72} unoptimized /> : me.data ? initials(me.data) : null}
-    </span>
-  );
-};
-
 interface IBarProps {
   area: DashboardArea;
+  // The avatar, rendered on the server (TopBarFace).
+  face: ReactNode;
   isActive?: (href: string) => boolean;
 }
 
-const Bar: FC<IBarProps> = ({ area, isActive = () => false }) => {
+const NEVER = () => false;
+
+const Bar: FC<IBarProps> = ({ area, face, isActive = NEVER }) => {
   const { label, homeHref, phone } = NAV_SECTIONS[area];
   const CornerLink = phone.corner.badge === "new-requests" ? RequestsCorner : UnreadCorner;
   const profileActive = isActive(PROFILE_HREF);
@@ -91,24 +81,27 @@ const Bar: FC<IBarProps> = ({ area, isActive = () => false }) => {
         aria-current={profileActive ? "page" : undefined}
         onClick={startOver}
       >
-        <Face />
+        {face}
       </Link>
     </header>
   );
 };
 
-const ActiveBar: FC<IBarProps> = ({ area }) => <Bar area={area} isActive={useActiveHref(NAV_SECTIONS[area].homeHref)} />;
+const ActiveBar: FC<IBarProps> = ({ area, face }) => (
+  <Bar area={area} face={face} isActive={useActiveHref(NAV_SECTIONS[area].homeHref)} />
+);
 
 interface IMobileTopBarProps {
   area: DashboardArea;
+  face: ReactNode;
 }
 
 // A phone's top bar (below $nav): the logo home, the notifications or the
 // requests, the profile. Reads the URL, so the plain bar stands in while
 // Next prerenders the frame.
-const MobileTopBar: FC<IMobileTopBarProps> = ({ area }) => (
-  <Suspense fallback={<Bar area={area} />}>
-    <ActiveBar area={area} />
+const MobileTopBar: FC<IMobileTopBarProps> = ({ area, face }) => (
+  <Suspense fallback={<Bar area={area} face={face} />}>
+    <ActiveBar area={area} face={face} />
   </Suspense>
 );
 
