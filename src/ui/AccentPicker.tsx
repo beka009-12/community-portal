@@ -1,7 +1,15 @@
 "use client";
 
 import { type FC, useSyncExternalStore } from "react";
-import { ACCENT_STORAGE_KEY, ACCENTS, type Accent, DEFAULT_ACCENT, isAccent } from "@/src/lib/accent";
+import {
+  ACCENT_STORAGE_KEY,
+  ACCENTS,
+  type Accent,
+  DEFAULT_ACCENT,
+  FAVICON_ID,
+  faviconHref,
+  isAccent,
+} from "@/src/lib/accent";
 import { withoutTransitions } from "@/src/lib/without-transitions";
 import { CheckIcon } from "@/src/ui/icons";
 import scss from "./AccentPicker.module.scss";
@@ -29,6 +37,8 @@ function applyAccent(accent: Accent) {
     if (accent === DEFAULT_ACCENT) delete root.dataset.accent;
     else root.dataset.accent = accent;
   });
+  const favicon = document.getElementById(FAVICON_ID);
+  if (favicon instanceof HTMLLinkElement) favicon.href = faviconHref(accent);
   try {
     localStorage.setItem(ACCENT_STORAGE_KEY, accent);
   } catch {
