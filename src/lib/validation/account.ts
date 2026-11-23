@@ -1,14 +1,20 @@
 import { z } from "zod";
-import { MePosition } from "@/src/api/generated/models";
+import { MePositionsItem } from "@/src/api/generated/models";
 import { IMAGE_ACCEPT, MAX_FILE_BYTES, optionalEmail, optionalText, parseForm, requiredText } from "./form";
 
-const POSITIONS = Object.values(MePosition) as [MePosition, ...MePosition[]];
+const POSITIONS = Object.values(MePositionsItem) as [MePositionsItem, ...MePositionsItem[]];
+
+// PositionsField sends the list comma-joined, in the order picked: the first is the main one.
+const positionsSchema = z.preprocess(
+  (value) => (typeof value === "string" ? value.split(",").filter(Boolean) : value),
+  z.array(z.enum(POSITIONS, "Выберите направление из списка")).min(1, "Выберите хотя бы одно направление"),
+);
 
 // PATCH me/. username, role and status aren't fields here: the API ignores them anyway.
 const profileSchema = z.object({
   first_name: requiredText(1, 150, "Имя"),
   last_name: requiredText(1, 150, "Фамилия"),
-  position: z.enum(POSITIONS, "Выберите направление"),
+  positions: positionsSchema,
   email: optionalEmail(),
   skills: optionalText(500),
   bio: optionalText(2000),

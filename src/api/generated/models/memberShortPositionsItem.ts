@@ -5,14 +5,15 @@
  * OpenAPI spec version: v1
  */
 
-export type MemberDetailPosition = typeof MemberDetailPosition[keyof typeof MemberDetailPosition];
+export type MemberShortPositionsItem = typeof MemberShortPositionsItem[keyof typeof MemberShortPositionsItem];
 
 
-export const MemberDetailPosition = {
+export const MemberShortPositionsItem = {
   Frontend_Developer: 'Frontend_Developer',
   Backend_Developer: 'Backend_Developer',
   Fullstack_Developer: 'Fullstack_Developer',
   UI_UX_Designer: 'UI_UX_Designer',
   QA_Engineer: 'QA_Engineer',
   Mobile_Developer: 'Mobile_Developer',
+  AI_ML_Engineer: 'AI_ML_Engineer',
 } as const;

@@ -26,6 +26,16 @@ export interface Choices {
 export const choiceLabel = (choices: Choice[] | undefined, value: string | null | undefined): string =>
   value ? (choices?.find((choice) => choice.value === value)?.label ?? value.replace(/_/g, " ")) : "";
 
+interface IPositioned {
+  positions?: readonly string[];
+  position?: string;
+}
+
+// Every direction a member works in, the main one first. `position` stands in
+// for a reply cached from before the API had `positions`.
+export const positionLabels = (choices: Choice[] | undefined, { positions, position }: IPositioned): string =>
+  (positions?.length ? positions : position ? [position] : []).map((value) => choiceLabel(choices, value)).join(", ");
+
 // Options from a generated enum, labelled once choices/ arrives.
 export const enumOptions = (values: Record<string, string>, choices: Choice[] | undefined): Choice[] =>
   Object.values(values).map((value) => ({ value, label: choiceLabel(choices, value) }));

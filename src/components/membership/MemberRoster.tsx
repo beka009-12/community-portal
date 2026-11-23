@@ -1,7 +1,7 @@
 "use client";
 
 import { type FC, useState } from "react";
-import { choiceLabel, useChoices } from "@/src/api/choices";
+import { choiceLabel, positionLabels, useChoices } from "@/src/api/choices";
 import { toFormFailure } from "@/src/api/errors";
 import { canRemove, type IMembership, type MembershipRole } from "@/src/lib/membership";
 import { displayName, initials } from "@/src/lib/people";
@@ -98,7 +98,7 @@ export const MemberRows: FC<IMemberRowsProps> = ({ members, meId, empty, selecta
                 {displayName(user)}
                 {user.id === meId && <span className={scss.you}> (вы)</span>}
               </span>
-              <span className={scss.meta}>{choiceLabel(choices.data?.positions, user.position)}</span>
+              <span className={scss.meta}>{positionLabels(choices.data?.positions, user)}</span>
             </span>
             <span className={`${scss.tag} ${role === "Team_Lead" ? scss.tagLead : ""}`}>
               {choiceLabel(choices.data?.member_roles, role)}
@@ -178,7 +178,7 @@ const MemberRoster: FC<IMemberRosterProps> = ({
         <Dialog
           open
           title={displayName(selected.user)}
-          description={[choiceLabel(choices.data?.positions, selected.user.position), choiceLabel(choices.data?.member_roles, selected.role)]
+          description={[positionLabels(choices.data?.positions, selected.user), choiceLabel(choices.data?.member_roles, selected.role)]
             .filter(Boolean)
             .join(" · ")}
           onClose={close}

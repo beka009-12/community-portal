@@ -4,7 +4,7 @@ import { type ChangeEvent, type FC, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { choiceLabel, useChoices } from "@/src/api/choices";
+import { positionLabels, useChoices } from "@/src/api/choices";
 import { toFormFailure } from "@/src/api/errors";
 import { getMeReadQueryKey, useMeRead } from "@/src/api/generated/endpoints/me/me";
 import type { Me } from "@/src/api/generated/models";
@@ -149,7 +149,7 @@ const Card: FC<ICardProps> = ({ me }) => {
 
       <div className={scss.identity}>
         <h1 className={scss.name}>{displayName(me)}</h1>
-        <p className={scss.position}>{choiceLabel(choices.data?.positions, me.position) || "Направление не выбрано"}</p>
+        <p className={scss.position}>{positionLabels(choices.data?.positions, me) || "Направление не выбрано"}</p>
         {visibility && (
           <p className={scss.status} data-live={visibility.live}>
             <span className={scss.dot} aria-hidden="true" />

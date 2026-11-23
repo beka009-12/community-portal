@@ -24,6 +24,8 @@ export interface UserDetail {
   first_name?: string;
   /** @maxLength 150 */
   last_name?: string;
+  /** @nullable */
+  readonly avatar?: string | null;
   role?: UserDetailRole;
   readonly status?: UserDetailStatus;
   /** Отметьте, если пользователь должен считаться активным. Уберите эту отметку вместо удаления учётной записи. */

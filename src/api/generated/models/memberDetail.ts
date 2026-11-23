@@ -7,7 +7,7 @@
 import type { Certificate } from './certificate';
 import type { Education } from './education';
 import type { Language } from './language';
-import type { MemberDetailPosition } from './memberDetailPosition';
+import type { MemberDetailPositionsItem } from './memberDetailPositionsItem';
 import type { MemberProject } from './memberProject';
 import type { MemberTeam } from './memberTeam';
 import type { WorkExperience } from './workExperience';
@@ -21,7 +21,9 @@ export interface MemberDetail {
   /** @nullable */
   readonly avatar?: string | null;
   bio?: string;
-  position?: MemberDetailPosition;
+  /** @minLength 1 */
+  readonly position?: string;
+  positions?: MemberDetailPositionsItem[];
   skills?: string;
   /**
      * @maxLength 200

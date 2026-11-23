@@ -3,7 +3,7 @@
 import type { FC } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { choiceLabel, useChoices } from "@/src/api/choices";
+import { positionLabels, useChoices } from "@/src/api/choices";
 import type { MemberShort } from "@/src/api/generated/models";
 import type { IMembership } from "@/src/lib/membership";
 import { mediaUrl } from "@/src/lib/media";
@@ -39,7 +39,7 @@ const MemberCards: FC<IMemberCardsProps> = ({ members, meId, empty, href }) => {
         const name = displayName(user);
         const src = mediaUrl(user.avatar);
         const lead = role === "Team_Lead";
-        const position = choiceLabel(choices.data?.positions, user.position);
+        const position = positionLabels(choices.data?.positions, user);
         const body = (
           <>
             <span className={`${scss.avatar} ${scss.cardAvatar}`} aria-hidden="true">

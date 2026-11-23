@@ -20,6 +20,8 @@ export interface UserList {
   first_name?: string;
   /** @maxLength 150 */
   last_name?: string;
+  /** @nullable */
+  readonly avatar?: string | null;
   role?: UserListRole;
   status?: UserListStatus;
   /** Отметьте, если пользователь должен считаться активным. Уберите эту отметку вместо удаления учётной записи. */

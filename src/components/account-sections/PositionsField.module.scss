@@ -1,0 +1,61 @@
+// Same as a field's <label>: the group of toggles has no single control to point at.
+.label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+}
+
+// Off: a quiet pill like the popular skills. On: the picked skill's tint.
+.option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--text-2);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  &:hover {
+    box-shadow: var(--hover-ring);
+    color: var(--text);
+  }
+
+  &[aria-pressed="true"] {
+    padding-left: 10px;
+    background: var(--accent-soft);
+    color: var(--on-tint);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--focus-ring);
+  }
+
+  @media (pointer: coarse) {
+    min-height: 44px;
+  }
+}
+
+// Only when several are picked: with one, it's the main one anyway.
+.main {
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.75;
+}

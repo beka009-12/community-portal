@@ -5,14 +5,15 @@
  * OpenAPI spec version: v1
  */
 
-export type MePosition = typeof MePosition[keyof typeof MePosition];
+export type MePositionsItem = typeof MePositionsItem[keyof typeof MePositionsItem];
 
 
-export const MePosition = {
+export const MePositionsItem = {
   Frontend_Developer: 'Frontend_Developer',
   Backend_Developer: 'Backend_Developer',
   Fullstack_Developer: 'Fullstack_Developer',
   UI_UX_Designer: 'UI_UX_Designer',
   QA_Engineer: 'QA_Engineer',
   Mobile_Developer: 'Mobile_Developer',
+  AI_ML_Engineer: 'AI_ML_Engineer',
 } as const;
