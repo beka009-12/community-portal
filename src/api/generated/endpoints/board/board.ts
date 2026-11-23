@@ -127,6 +127,7 @@ export type BoardTasksListQueryResult = NonNullable<Awaited<ReturnType<typeof bo
 export type BoardTasksListQueryError = unknown
 
 
+/** @summary List tasks on board */
 export function useBoardTasksList<TData = Awaited<ReturnType<typeof boardTasksList>>, TError = unknown>(
  params: undefined |  BoardTasksListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof boardTasksList>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -137,6 +138,7 @@ export function useBoardTasksList<TData = Awaited<ReturnType<typeof boardTasksLi
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List tasks on board */
 export function useBoardTasksList<TData = Awaited<ReturnType<typeof boardTasksList>>, TError = unknown>(
  params?: BoardTasksListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof boardTasksList>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -147,14 +149,12 @@ export function useBoardTasksList<TData = Awaited<ReturnType<typeof boardTasksLi
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List tasks on board */
 export function useBoardTasksList<TData = Awaited<ReturnType<typeof boardTasksList>>, TError = unknown>(
  params?: BoardTasksListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof boardTasksList>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary List tasks on board
- */
-
+/** @summary List tasks on board */
 export function useBoardTasksList<TData = Awaited<ReturnType<typeof boardTasksList>>, TError = unknown>(
  params?: BoardTasksListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof boardTasksList>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -226,9 +226,7 @@ const {mutation: mutationOptions} = options ?
     export type BoardTasksCreateMutationError = unknown
     export type BoardTasksCreateMutationVariables = {data: NonReadonly<TaskDetail>}
 
-    /**
- * @summary Add task on board
- */
+    /** @summary Add task on board */
 export const useBoardTasksCreate = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof boardTasksCreate>>, TError,BoardTasksCreateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -286,6 +284,7 @@ export type BoardTasksLabelsListQueryResult = NonNullable<Awaited<ReturnType<typ
 export type BoardTasksLabelsListQueryError = unknown
 
 
+/** @summary List labels on board */
 export function useBoardTasksLabelsList<TData = Awaited<ReturnType<typeof boardTasksLabelsList>>, TError = unknown>(
   options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof boardTasksLabelsList>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -296,6 +295,7 @@ export function useBoardTasksLabelsList<TData = Awaited<ReturnType<typeof boardT
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List labels on board */
 export function useBoardTasksLabelsList<TData = Awaited<ReturnType<typeof boardTasksLabelsList>>, TError = unknown>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof boardTasksLabelsList>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -306,14 +306,12 @@ export function useBoardTasksLabelsList<TData = Awaited<ReturnType<typeof boardT
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List labels on board */
 export function useBoardTasksLabelsList<TData = Awaited<ReturnType<typeof boardTasksLabelsList>>, TError = unknown>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof boardTasksLabelsList>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary List labels on board
- */
-
+/** @summary List labels on board */
 export function useBoardTasksLabelsList<TData = Awaited<ReturnType<typeof boardTasksLabelsList>>, TError = unknown>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof boardTasksLabelsList>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -378,6 +376,7 @@ export type BoardTasksReadQueryResult = NonNullable<Awaited<ReturnType<typeof bo
 export type BoardTasksReadQueryError = unknown
 
 
+/** @summary Get task on board */
 export function useBoardTasksRead<TData = Awaited<ReturnType<typeof boardTasksRead>>, TError = unknown>(
  id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof boardTasksRead>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -388,6 +387,7 @@ export function useBoardTasksRead<TData = Awaited<ReturnType<typeof boardTasksRe
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get task on board */
 export function useBoardTasksRead<TData = Awaited<ReturnType<typeof boardTasksRead>>, TError = unknown>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof boardTasksRead>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -398,14 +398,12 @@ export function useBoardTasksRead<TData = Awaited<ReturnType<typeof boardTasksRe
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get task on board */
 export function useBoardTasksRead<TData = Awaited<ReturnType<typeof boardTasksRead>>, TError = unknown>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof boardTasksRead>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Get task on board
- */
-
+/** @summary Get task on board */
 export function useBoardTasksRead<TData = Awaited<ReturnType<typeof boardTasksRead>>, TError = unknown>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof boardTasksRead>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -478,9 +476,7 @@ const {mutation: mutationOptions} = options ?
     export type BoardTasksPartialUpdateMutationError = unknown
     export type BoardTasksPartialUpdateMutationVariables = {id: string;data: NonReadonly<TaskDetail>}
 
-    /**
- * @summary Update task on board
- */
+    /** @summary Update task on board */
 export const useBoardTasksPartialUpdate = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof boardTasksPartialUpdate>>, TError,BoardTasksPartialUpdateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -543,9 +539,7 @@ const {mutation: mutationOptions} = options ?
     export type BoardTasksDeleteMutationError = unknown
     export type BoardTasksDeleteMutationVariables = {id: string}
 
-    /**
- * @summary Delete task on board
- */
+    /** @summary Delete task on board */
 export const useBoardTasksDelete = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof boardTasksDelete>>, TError,BoardTasksDeleteMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -565,10 +559,13 @@ export const boardTasksAttachmentsCreate = (
  signal?: AbortSignal
 ) => {
 
-      const formData = new FormData();
+      const formData = boardTasksAttachmentsCreateBody === undefined ? undefined : (() => {
+const formData = new FormData();
 if(boardTasksAttachmentsCreateBody?.file !== undefined) {
  formData.append(`file`, boardTasksAttachmentsCreateBody.file);
  }
+return formData;
+})();
 
       return customInstance<TaskAttachment[]>(
       {url: `/board/tasks/${taskId}/attachments/`, method: 'POST',
@@ -615,9 +612,7 @@ const {mutation: mutationOptions} = options ?
     export type BoardTasksAttachmentsCreateMutationError = unknown
     export type BoardTasksAttachmentsCreateMutationVariables = {taskId: string;data?: BoardTasksAttachmentsCreateBody}
 
-    /**
- * @summary Add attachment on board
- */
+    /** @summary Add attachment on board */
 export const useBoardTasksAttachmentsCreate = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof boardTasksAttachmentsCreate>>, TError,BoardTasksAttachmentsCreateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -681,9 +676,7 @@ const {mutation: mutationOptions} = options ?
     export type BoardTasksAttachmentsDeleteMutationError = unknown
     export type BoardTasksAttachmentsDeleteMutationVariables = {taskId: string;id: string}
 
-    /**
- * @summary Delete attachment on board
- */
+    /** @summary Delete attachment on board */
 export const useBoardTasksAttachmentsDelete = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof boardTasksAttachmentsDelete>>, TError,BoardTasksAttachmentsDeleteMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -749,9 +742,7 @@ const {mutation: mutationOptions} = options ?
     export type BoardTasksCommentsCreateMutationError = unknown
     export type BoardTasksCommentsCreateMutationVariables = {taskId: string;data: NonReadonly<TaskComment>}
 
-    /**
- * @summary Add comment on board
- */
+    /** @summary Add comment on board */
 export const useBoardTasksCommentsCreate = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof boardTasksCommentsCreate>>, TError,BoardTasksCommentsCreateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -818,9 +809,7 @@ const {mutation: mutationOptions} = options ?
     export type BoardTasksCommentsPartialUpdateMutationError = unknown
     export type BoardTasksCommentsPartialUpdateMutationVariables = {taskId: string;id: string;data: NonReadonly<TaskComment>}
 
-    /**
- * @summary Update comment on board
- */
+    /** @summary Update comment on board */
 export const useBoardTasksCommentsPartialUpdate = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof boardTasksCommentsPartialUpdate>>, TError,BoardTasksCommentsPartialUpdateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -884,9 +873,7 @@ const {mutation: mutationOptions} = options ?
     export type BoardTasksCommentsDeleteMutationError = unknown
     export type BoardTasksCommentsDeleteMutationVariables = {taskId: string;id: string}
 
-    /**
- * @summary Delete comment on board
- */
+    /** @summary Delete comment on board */
 export const useBoardTasksCommentsDelete = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof boardTasksCommentsDelete>>, TError,BoardTasksCommentsDeleteMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<

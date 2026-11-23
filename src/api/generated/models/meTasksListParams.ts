@@ -6,12 +6,10 @@
  */
 
 export type MeTasksListParams = {
-status?: string;
-priority?: string;
-type?: string;
-label?: string;
-/**
- * A page number within the paginated result set.
- */
-page?: number;
+  status?: string;
+  priority?: string;
+  type?: string;
+  label?: string;
+  /** A page number within the paginated result set. */
+  page?: number;
 };

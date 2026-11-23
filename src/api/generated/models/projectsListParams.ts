@@ -6,19 +6,13 @@
  */
 
 export type ProjectsListParams = {
-category?: string;
-status?: string;
-team?: string;
-/**
- * A search term.
- */
-search?: string;
-/**
- * Which field to use when ordering the results.
- */
-ordering?: string;
-/**
- * A page number within the paginated result set.
- */
-page?: number;
+  category?: string;
+  status?: string;
+  team?: string;
+  /** A search term. */
+  search?: string;
+  /** Which field to use when ordering the results. */
+  ordering?: string;
+  /** A page number within the paginated result set. */
+  page?: number;
 };

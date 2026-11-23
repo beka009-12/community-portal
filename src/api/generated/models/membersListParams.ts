@@ -6,13 +6,9 @@
  */
 
 export type MembersListParams = {
-position?: string;
-/**
- * A search term.
- */
-search?: string;
-/**
- * A page number within the paginated result set.
- */
-page?: number;
+  position?: string;
+  /** A search term. */
+  search?: string;
+  /** A page number within the paginated result set. */
+  page?: number;
 };

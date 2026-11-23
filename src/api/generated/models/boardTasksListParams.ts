@@ -6,17 +6,13 @@
  */
 
 export type BoardTasksListParams = {
-status?: string;
-priority?: string;
-type?: string;
-assignee?: string;
-label?: string;
-/**
- * A search term.
- */
-search?: string;
-/**
- * A page number within the paginated result set.
- */
-page?: number;
+  status?: string;
+  priority?: string;
+  type?: string;
+  assignee?: string;
+  label?: string;
+  /** A search term. */
+  search?: string;
+  /** A page number within the paginated result set. */
+  page?: number;
 };

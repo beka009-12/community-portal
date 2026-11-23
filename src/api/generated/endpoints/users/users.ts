@@ -125,6 +125,7 @@ export type UsersListQueryResult = NonNullable<Awaited<ReturnType<typeof usersLi
 export type UsersListQueryError = unknown
 
 
+/** @summary List users */
 export function useUsersList<TData = Awaited<ReturnType<typeof usersList>>, TError = unknown>(
  params: undefined |  UsersListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof usersList>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -135,6 +136,7 @@ export function useUsersList<TData = Awaited<ReturnType<typeof usersList>>, TErr
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List users */
 export function useUsersList<TData = Awaited<ReturnType<typeof usersList>>, TError = unknown>(
  params?: UsersListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof usersList>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -145,14 +147,12 @@ export function useUsersList<TData = Awaited<ReturnType<typeof usersList>>, TErr
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List users */
 export function useUsersList<TData = Awaited<ReturnType<typeof usersList>>, TError = unknown>(
  params?: UsersListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof usersList>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary List users
- */
-
+/** @summary List users */
 export function useUsersList<TData = Awaited<ReturnType<typeof usersList>>, TError = unknown>(
  params?: UsersListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof usersList>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -224,9 +224,7 @@ const {mutation: mutationOptions} = options ?
     export type UsersCreateMutationError = unknown
     export type UsersCreateMutationVariables = {data: NonReadonly<UserCreate>}
 
-    /**
- * @summary Add user
- */
+    /** @summary Add user */
 export const useUsersCreate = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof usersCreate>>, TError,UsersCreateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -284,6 +282,7 @@ export type UsersReadQueryResult = NonNullable<Awaited<ReturnType<typeof usersRe
 export type UsersReadQueryError = unknown
 
 
+/** @summary Get user */
 export function useUsersRead<TData = Awaited<ReturnType<typeof usersRead>>, TError = unknown>(
  id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof usersRead>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -294,6 +293,7 @@ export function useUsersRead<TData = Awaited<ReturnType<typeof usersRead>>, TErr
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get user */
 export function useUsersRead<TData = Awaited<ReturnType<typeof usersRead>>, TError = unknown>(
  id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof usersRead>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -304,14 +304,12 @@ export function useUsersRead<TData = Awaited<ReturnType<typeof usersRead>>, TErr
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get user */
 export function useUsersRead<TData = Awaited<ReturnType<typeof usersRead>>, TError = unknown>(
  id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof usersRead>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Get user
- */
-
+/** @summary Get user */
 export function useUsersRead<TData = Awaited<ReturnType<typeof usersRead>>, TError = unknown>(
  id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof usersRead>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -384,9 +382,7 @@ const {mutation: mutationOptions} = options ?
     export type UsersPartialUpdateMutationError = unknown
     export type UsersPartialUpdateMutationVariables = {id: number;data: NonReadonly<UserDetail>}
 
-    /**
- * @summary Update user
- */
+    /** @summary Update user */
 export const useUsersPartialUpdate = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof usersPartialUpdate>>, TError,UsersPartialUpdateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -449,9 +445,7 @@ const {mutation: mutationOptions} = options ?
     export type UsersDeleteMutationError = unknown
     export type UsersDeleteMutationVariables = {id: number}
 
-    /**
- * @summary Delete user
- */
+    /** @summary Delete user */
 export const useUsersDelete = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof usersDelete>>, TError,UsersDeleteMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
