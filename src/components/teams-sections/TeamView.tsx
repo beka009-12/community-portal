@@ -9,6 +9,7 @@ import {
   getTeamsReadQueryKey,
   useTeamsMembersCreate,
   useTeamsMembersDelete,
+  useTeamsMembersPartialUpdate,
   useTeamsRead,
 } from "@/src/api/generated/endpoints/teams/teams";
 import { joinTeamProjects } from "@/src/api/team-projects";
@@ -40,6 +41,7 @@ const TeamView: FC<ITeamViewProps> = ({ id }) => {
   const queryClient = useQueryClient();
   const add = useTeamsMembersCreate();
   const remove = useTeamsMembersDelete();
+  const setRole = useTeamsMembersPartialUpdate();
   const [roster, setRoster] = useState(false);
 
   // With one team the list opens it right away: no list to go back to.
@@ -61,6 +63,8 @@ const TeamView: FC<ITeamViewProps> = ({ id }) => {
   const { name, description, image, created_at: createdAt, members = [], projects = [] } = team.data;
   const role = roleIn(members, me.data?.id);
   const manage = canManageMembers(role, me.data?.role);
+  // Only the admin names leads: the API lets a lead add and remove members only.
+  const admin = me.data?.role === "Admin";
   const leads = members.filter((member) => member.role === "Team_Lead" && member.user);
   // Removing myself would change my teams in GET me/ too.
   const refresh = () =>
@@ -99,7 +103,6 @@ const TeamView: FC<ITeamViewProps> = ({ id }) => {
         />
         <Section
           title="Состав"
-          description={manage ? "Вы можете добавлять и убирать участников. Тимлидов назначает администратор." : undefined}
           action={
             manage && (
               <button type="button" className={`${form.smallButton} ${form.smallText}`} onClick={() => setRoster(true)}>
@@ -132,12 +135,21 @@ const TeamView: FC<ITeamViewProps> = ({ id }) => {
                   await remove.mutateAsync({ teamId: String(id), userId: String(userId) });
                   await refresh();
                 }}
+                onRoleChange={
+                  admin
+                    ? async (userId, nextRole) => {
+                        await setRole.mutateAsync({ teamId: String(id), userId: String(userId), data: { role: nextRole } });
+                        await refresh();
+                      }
+                    : undefined
+                }
               />
             </Dialog>
           )}
         </Section>
-        <Section title="Проекты">
+        <Section title="Проекты" phoneBare>
           <CoverGrid
+            carousel
             empty="У команды пока нет проектов."
             items={projects.map((project) => ({
               key: project.id ?? project.name,
