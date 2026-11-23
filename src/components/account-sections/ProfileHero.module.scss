@@ -27,11 +27,17 @@
     padding: 36px 40px;
   }
 
+  // A phone: the photo on the left, the name and direction beside it, what
+  // the card lacks under both (user, 2026-11-23).
   @media (max-width: $phone) {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-    padding: 24px 20px;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 20px 16px;
+    padding: 20px 16px;
     border-radius: 20px;
+
+    .gaps {
+      grid-column: 1 / -1;
+    }
   }
 }
 
@@ -83,9 +89,9 @@
   }
 
   @media (max-width: $phone) {
-    width: 96px;
-    height: 96px;
-    font-size: 30px;
+    width: 104px;
+    height: 104px;
+    font-size: 32px;
   }
 }
 
@@ -119,7 +125,7 @@
 
 .name {
   @extend %display;
-  font-size: clamp(26px, 3vw, 38px);
+  font-size: clamp(22px, 3vw, 38px);
   line-height: 1.05;
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
@@ -129,6 +135,10 @@
   font-size: 17px;
   font-weight: 500;
   color: var(--on-accent-2);
+
+  @media (max-width: $phone) {
+    font-size: 15px;
+  }
 }
 
 // Solid dot: on the showcase now; a ring: not yet.
