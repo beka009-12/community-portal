@@ -1,10 +1,17 @@
 "use client";
 
 import { type FC, useState } from "react";
+import Dialog from "./Dialog";
 import scss from "./form/form.module.scss";
 
 interface IConfirmButtonProps {
+  // The button on the page.
   label: string;
+  // The dialog's question: «Удалить задачу?».
+  title: string;
+  // What happens, in a sentence or two.
+  description?: string;
+  // The dialog's button names the action again («Удалить задачу»), never «Да».
   confirmLabel: string;
   pendingLabel?: string;
   // Red for what can't be undone; neutral for what can (block, a new password).
@@ -15,10 +22,13 @@ interface IConfirmButtonProps {
   onConfirm: () => Promise<void>;
 }
 
-// Two-step inline confirm instead of a modal: the second click is the
-// commitment, and "Отмена" sits right next to it.
+// Asks in a modal before an action that's hard to take back (user,
+// 2026-11-23: every confirmation is a modal). Inside another dialog it
+// opens on top of it; closing it leaves that one open (Dialog.tsx).
 const ConfirmButton: FC<IConfirmButtonProps> = ({
   label,
+  title,
+  description,
   confirmLabel,
   pendingLabel = "Удаляем…",
   tone = "danger",
@@ -26,64 +36,60 @@ const ConfirmButton: FC<IConfirmButtonProps> = ({
   onConfirm,
 }) => {
   const danger = tone === "danger";
-  const small = size === "small";
-  const classes = small
-    ? { idle: danger ? scss.smallDanger : "", commit: danger ? scss.smallDangerSolid : scss.smallSolid, cancel: "" }
-    : { idle: danger ? scss.buttonDanger : scss.buttonGhost, commit: danger ? scss.buttonDangerSolid : "", cancel: scss.buttonGhost };
-  const base = small ? scss.smallButton : scss.button;
-  const [asking, setAsking] = useState(false);
+  const trigger =
+    size === "small"
+      ? `${scss.smallButton} ${danger ? scss.smallDanger : ""}`
+      : `${scss.button} ${danger ? scss.buttonDanger : scss.buttonGhost}`;
+  const [open, setOpen] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const close = () => {
+    if (pending) return;
+    setOpen(false);
+    setError(null);
+  };
+
   const confirm = async () => {
     setPending(true);
+    setError(null);
     try {
       await onConfirm();
+      setOpen(false);
     } catch (failure) {
-      setError(failure instanceof Error ? failure.message : "Не удалось удалить. Попробуйте ещё раз.");
-      setAsking(false);
+      setError(failure instanceof Error ? failure.message : "Не получилось. Попробуйте ещё раз.");
     } finally {
       setPending(false);
     }
   };
 
-  if (!asking) {
-    return (
-      <span className={scss.confirm}>
-        <button
-          type="button"
-          className={`${base} ${classes.idle}`}
-          onClick={() => {
-            setError(null);
-            setAsking(true);
-          }}
-        >
-          {label}
-        </button>
-        {error && (
-          <span role="alert" className={scss.error}>
-            {error}
-          </span>
-        )}
-      </span>
-    );
-  }
-
   return (
-    <span className={scss.confirm}>
-      <button
-        type="button"
-        className={`${base} ${classes.commit}`}
-        disabled={pending}
-        aria-busy={pending}
-        onClick={() => void confirm()}
-      >
-        {pending ? pendingLabel : confirmLabel}
+    <>
+      <button type="button" className={trigger} aria-haspopup="dialog" onClick={() => setOpen(true)}>
+        {label}
       </button>
-      <button type="button" className={`${base} ${classes.cancel}`} disabled={pending} onClick={() => setAsking(false)}>
-        Отмена
-      </button>
-    </span>
+      <Dialog open={open} title={title} description={description} size="sm" confirmDiscard={false} onClose={close}>
+        <div className={scss.actions} data-actions>
+          {error && (
+            <p role="alert" className={scss.alert}>
+              {error}
+            </p>
+          )}
+          <button type="button" className={`${scss.button} ${scss.buttonGhost}`} disabled={pending} onClick={close}>
+            Отмена
+          </button>
+          <button
+            type="button"
+            className={`${scss.button} ${danger ? scss.buttonDangerSolid : ""}`}
+            disabled={pending}
+            aria-busy={pending}
+            onClick={() => void confirm()}
+          >
+            {pending ? pendingLabel : confirmLabel}
+          </button>
+        </div>
+      </Dialog>
+    </>
   );
 };
 

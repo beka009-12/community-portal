@@ -92,7 +92,13 @@ const TeamSettings: FC<ITeamSettingsProps> = ({ id }) => {
   const aside = (
     <Section title="Удаление">
       <DangerZone text="Команда пропадёт вместе с составом. Её проекты останутся, просто без команды.">
-        <ConfirmButton label="Удалить команду" confirmLabel="Да, удалить" onConfirm={removeTeam} />
+        <ConfirmButton
+          label="Удалить команду"
+          title="Удалить команду?"
+          description="Команда пропадёт вместе с составом. Её проекты останутся, просто без команды."
+          confirmLabel="Удалить команду"
+          onConfirm={removeTeam}
+        />
       </DangerZone>
     </Section>
   );

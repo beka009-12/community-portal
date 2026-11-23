@@ -357,7 +357,8 @@
   border-radius: var(--radius-item);
   background: var(--surface-2);
 
-  p {
+  // Its own sentence only: a confirm dialog opens from inside it.
+  > p {
     flex: 1 1 220px;
     font-size: 14px;
     line-height: 1.5;

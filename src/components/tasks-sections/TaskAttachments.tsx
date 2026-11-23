@@ -166,7 +166,9 @@ const AttachmentRow: FC<IAttachmentRowProps> = ({ projectId, taskId, attachment,
         <div className={items.fileActions}>
           <ConfirmButton
             label="Удалить"
-            confirmLabel="Да, удалить"
+            title="Удалить вложение?"
+            description={`«${title}» пропадёт из задачи. Восстановить нельзя.`}
+            confirmLabel="Удалить вложение"
             onConfirm={async () => {
               try {
                 await remove.mutateAsync({ projectId: String(projectId), taskId: String(taskId), id: String(attachment.id) });

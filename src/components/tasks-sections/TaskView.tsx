@@ -135,7 +135,13 @@ const TaskView: FC<ITaskViewProps> = ({ projectId, taskId }) => {
         <TaskForm projectId={projectId} members={members} task={{ ...data, id: taskId }} onDone={() => setEditing(false)} />
         {canDeleteTask(access) && (
           <DangerZone text="Задача пропадёт с доски вместе с комментариями и вложениями.">
-            <ConfirmButton label="Удалить задачу" confirmLabel="Да, удалить" onConfirm={handleDelete} />
+            <ConfirmButton
+              label="Удалить задачу"
+              title="Удалить задачу?"
+              description="Задача пропадёт с доски вместе с комментариями и вложениями. Восстановить нельзя."
+              confirmLabel="Удалить задачу"
+              onConfirm={handleDelete}
+            />
           </DangerZone>
         )}
       </Dialog>

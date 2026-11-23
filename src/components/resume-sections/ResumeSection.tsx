@@ -72,7 +72,13 @@ export default function ResumeSection<T extends IRow>({
         {editing !== undefined && renderForm(editing, close)}
         {editing && (
           <DangerZone text="Запись пропадёт из резюме и с вашей страницы на витрине.">
-            <ConfirmButton label="Удалить из резюме" confirmLabel="Да, удалить" onConfirm={() => handleRemove(editing)} />
+            <ConfirmButton
+              label="Удалить из резюме"
+              title="Удалить запись?"
+              description="Она пропадёт из резюме и с вашей страницы на витрине."
+              confirmLabel="Удалить"
+              onConfirm={() => handleRemove(editing)}
+            />
           </DangerZone>
         )}
       </Dialog>
