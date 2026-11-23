@@ -43,7 +43,12 @@ export const Timeline: FC<ITimelineProps> = ({ events, addLabel, onAdd }) => (
       <ol className={scss.timeline}>
         {events.map((event) => (
           <li key={event.key}>
-            <button type="button" className={scss.event} onClick={event.onEdit} aria-label={`Изменить: ${event.title}, ${event.place}`}>
+            <button
+              type="button"
+              className={scss.event}
+              onClick={event.onEdit}
+              aria-label={`Изменить: ${event.title}, ${event.place}`}
+            >
               <span className={scss.eventHead}>
                 <span className={scss.eventTitle}>{event.title}</span>
                 <span className={scss.eventPlace}>
@@ -52,13 +57,17 @@ export const Timeline: FC<ITimelineProps> = ({ events, addLabel, onAdd }) => (
                 </span>
                 <span className={scss.period}>
                   {event.period}
-                  {event.duration && <span className={scss.duration}> ({event.duration})</span>}
+                  {event.duration && (
+                    <span className={scss.duration}> ({event.duration})</span>
+                  )}
                 </span>
               </span>
               <span className={scss.edit} aria-hidden="true">
                 <PencilIcon />
               </span>
-              {event.text && <span className={scss.eventText}>{event.text}</span>}
+              {event.text && (
+                <span className={scss.eventText}>{event.text}</span>
+              )}
             </button>
           </li>
         ))}
@@ -86,7 +95,12 @@ export const Chips: FC<IChipsProps> = ({ chips, addLabel, onAdd }) => (
   <ul className={scss.chips}>
     {chips.map((chip) => (
       <li key={chip.key}>
-        <button type="button" className={scss.chip} onClick={chip.onEdit} aria-label={`Изменить: ${chip.label}`}>
+        <button
+          type="button"
+          className={scss.chip}
+          onClick={chip.onEdit}
+          aria-label={`Изменить: ${chip.label}`}
+        >
           {chip.icon}
           <span className={scss.chipText}>
             <span className={scss.chipLabel}>{chip.label}</span>
@@ -99,7 +113,11 @@ export const Chips: FC<IChipsProps> = ({ chips, addLabel, onAdd }) => (
       </li>
     ))}
     <li>
-      <button type="button" className={`${scss.chip} ${scss.chipAdd}`} onClick={onAdd}>
+      <button
+        type="button"
+        className={`${scss.chip} ${scss.chipAdd}`}
+        onClick={onAdd}
+      >
         <PlusIcon />
         {addLabel}
       </button>
@@ -121,30 +139,52 @@ interface ITilesProps extends IAddProps {
 }
 
 // Pictures only, all cut to 3:4: the document itself tells them apart.
-// Its name, issuer and date stay in the label and in the dialog.
+// Its name, issuer and date stay in the label and in the dialog. «Add» is
+// the last tile on a wide screen; on a phone a tall tile beside nothing
+// looked broken, so it's a full-width row under them, like education's.
 export const Tiles: FC<ITilesProps> = ({ tiles, addLabel, onAdd }) => (
-  <ul className={scss.tiles}>
-    {tiles.map((tile) => (
-      <li key={tile.key}>
+  <>
+    <ul className={scss.tiles}>
+      {tiles.map((tile) => (
+        <li key={tile.key}>
+          <button
+            type="button"
+            className={scss.tile}
+            onClick={tile.onEdit}
+            aria-label={`Изменить: ${[tile.title, ...tile.details].join(", ")}`}
+          >
+            {tile.image ? (
+              <Image
+                src={tile.image}
+                alt=""
+                width={300}
+                height={400}
+                unoptimized
+              />
+            ) : (
+              <span className={scss.tileTitle}>{tile.title}</span>
+            )}
+          </button>
+        </li>
+      ))}
+      <li className={scss.tileAddCell}>
         <button
           type="button"
-          className={scss.tile}
-          onClick={tile.onEdit}
-          aria-label={`Изменить: ${[tile.title, ...tile.details].join(", ")}`}
+          className={`${scss.tile} ${scss.tileAdd}`}
+          onClick={onAdd}
         >
-          {tile.image ? (
-            <Image src={tile.image} alt="" width={300} height={400} unoptimized />
-          ) : (
-            <span className={scss.tileTitle}>{tile.title}</span>
-          )}
+          <PlusIcon />
+          {addLabel}
         </button>
       </li>
-    ))}
-    <li>
-      <button type="button" className={`${scss.tile} ${scss.tileAdd}`} onClick={onAdd}>
-        <PlusIcon />
-        {addLabel}
-      </button>
-    </li>
-  </ul>
+    </ul>
+    <button
+      type="button"
+      className={`${form.addRow} ${scss.addRowPhone}`}
+      onClick={onAdd}
+    >
+      <PlusIcon />
+      {addLabel}
+    </button>
+  </>
 );

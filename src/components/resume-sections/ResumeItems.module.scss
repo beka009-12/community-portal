@@ -194,10 +194,30 @@
   gap: 12px;
   list-style: none;
 
-  // Two columns even on a phone.
-  @media (max-width: $phone) {
+  // Two columns on a phone, with their previews.
+  @media (max-width: $nav - 1) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
+  }
+
+  // Nothing yet: no empty grid over the add row.
+  @media (max-width: $nav - 1) {
+    &:has(> li:only-child) {
+      display: none;
+    }
+  }
+}
+
+li.tileAddCell {
+  @media (max-width: $nav - 1) {
+    display: none;
+  }
+}
+
+// The phone's «add»: a row under the tiles (Tiles).
+button.addRowPhone {
+  @media (min-width: $nav) {
+    display: none;
   }
 }
 
