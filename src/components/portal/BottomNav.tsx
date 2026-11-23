@@ -1,10 +1,11 @@
 "use client";
 
-import { type FC, Suspense } from "react";
+import { type FC, Suspense, useState } from "react";
 import Link from "next/link";
 import { type DashboardArea, NAV_SECTIONS } from "@/src/components/dashboard/nav-sections";
 import { MenuIcon } from "@/src/ui/icons";
 import { startOver } from "./back-trail";
+import PhoneMenu from "./PhoneMenu";
 import { useActiveHref } from "./PortalRail";
 import scss from "./MobileNav.module.scss";
 
@@ -13,8 +14,11 @@ interface ITabsProps {
   isActive?: (href: string) => boolean;
 }
 
-const Tabs: FC<ITabsProps> = ({ area, isActive = () => false }) => {
+const NEVER = () => false;
+
+const Tabs: FC<ITabsProps> = ({ area, isActive = NEVER }) => {
   const { navLabel, phone } = NAV_SECTIONS[area];
+  const [menuOpen, setMenuOpen] = useState(false);
   // The menu's own pages light the menu cell.
   const menuActive = phone.menu.some((link) => isActive(link.href));
 
@@ -37,12 +41,20 @@ const Tabs: FC<ITabsProps> = ({ area, isActive = () => false }) => {
           </Link>
         );
       })}
-      <button type="button" className={`${scss.tab} ${menuActive ? scss.tabActive : ""}`} aria-haspopup="dialog">
+      <button
+        type="button"
+        className={`${scss.tab} ${menuActive ? scss.tabActive : ""}`}
+        aria-haspopup="dialog"
+        aria-expanded={menuOpen}
+        aria-current={menuActive ? "page" : undefined}
+        onClick={() => setMenuOpen(true)}
+      >
         <span className={scss.tabIcon} aria-hidden="true">
           <MenuIcon />
         </span>
         <span className={scss.tabLabel}>Меню</span>
       </button>
+      <PhoneMenu area={area} open={menuOpen} onClose={() => setMenuOpen(false)} isActive={isActive} />
     </nav>
   );
 };

@@ -52,10 +52,24 @@
   white-space: nowrap;
 }
 
-// Phones show icons only; the text stays for screen readers.
+// Phones show icons only; the text stays for screen readers. The wide one
+// has the room to say it.
 .label {
   @media (max-width: $phone) {
-    @include visually-hidden;
+    .switcher:not(.wide) & {
+      @include visually-hidden;
+    }
+  }
+}
+
+// The whole width, two equal halves with their words (settings, the phone menu).
+.wide {
+  display: flex;
+  width: 100%;
+
+  .option {
+    flex: 1;
+    min-height: 44px;
   }
 }
 

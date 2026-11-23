@@ -210,3 +210,69 @@
     color: var(--on-inverse);
   }
 }
+
+/* The menu sheet (PhoneMenu): the sections that didn't fit, then the theme */
+
+.menuList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: none;
+}
+
+.menuRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 60px;
+  padding: 8px 14px 8px 8px;
+  border-radius: var(--radius-item);
+  background: var(--fill);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+
+  > svg {
+    flex: none;
+    color: var(--muted);
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: var(--hover-ring);
+    }
+  }
+
+  &[aria-current="page"] .menuIcon {
+    background: var(--inverse);
+    color: var(--on-inverse);
+  }
+}
+
+.menuIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--fill-alt);
+  color: var(--text-2);
+}
+
+.menuLabel {
+  flex: 1;
+  min-width: 0;
+}
+
+.menuTheme {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.menuHeading {
+  font-size: 15px;
+  font-weight: 650;
+}
