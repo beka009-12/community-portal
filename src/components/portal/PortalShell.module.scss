@@ -219,16 +219,6 @@ $shorter: 599px;
   transition: color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-// Rows of the profile and settings pages that the rail holds on wider
-// screens.
-.phoneRows {
-  display: contents;
-
-  @media (min-width: $nav) {
-    display: none;
-  }
-}
-
 .badge {
   position: absolute;
   top: 2px;

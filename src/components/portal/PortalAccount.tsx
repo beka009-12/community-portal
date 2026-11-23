@@ -1,12 +1,10 @@
 import type { FC } from "react";
 import Link from "next/link";
 import { logout } from "@/src/actions/auth";
-import SettingRow from "@/src/components/dashboard/SettingRow";
 import type { DashboardArea } from "@/src/components/dashboard/nav-sections";
 import { getMe } from "@/src/server/api/me";
 import { requireRole } from "@/src/server/auth/dal";
 import { AdminIcon, LogoutIcon, ProfileIcon } from "@/src/ui/icons";
-import ThemeSwitcher from "@/src/ui/ThemeSwitcher";
 import AreaSwitcher from "./AreaSwitcher";
 import AreaToast from "./AreaToast";
 import scss from "./PortalShell.module.scss";
@@ -64,15 +62,6 @@ export const PortalAccountSkeleton: FC = () => (
     <span className={scss.skeleton} aria-hidden="true" />
     <span className={scss.skeleton} aria-hidden="true" />
   </>
-);
-
-// The rail's theme button, as a row of the settings page on a phone.
-export const PhoneThemeRow: FC = () => (
-  <div className={scss.phoneRows}>
-    <SettingRow title="Тема">
-      <ThemeSwitcher />
-    </SettingRow>
-  </div>
 );
 
 export default PortalAccount;

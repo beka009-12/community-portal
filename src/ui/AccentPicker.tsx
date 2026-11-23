@@ -13,7 +13,6 @@ import {
 import { withoutTransitions } from "@/src/lib/without-transitions";
 import { CheckIcon } from "@/src/ui/icons";
 import scss from "./AccentPicker.module.scss";
-import switcher from "./ThemeSwitcher.module.scss";
 
 const CHANGE_EVENT = "mc-accent-change";
 
@@ -58,27 +57,32 @@ const LABELS: Record<Accent, string> = {
   sky: "Голубой",
 };
 
-// Looks like the theme switcher beside it. Each swatch carries its own
-// data-accent, so it shows that colour as the current theme would.
+// Eight even cells: one row where they fit, 4×2 where they don't, never a
+// last colour alone on a line. Each swatch carries its own data-accent, so
+// it shows that colour as the current theme would; the names are for
+// screen readers and the pointer's tooltip.
 const AccentPicker: FC = () => {
   const current = useSyncExternalStore(subscribe, readAccent, readServerAccent);
 
   return (
-    <div className={`${switcher.switcher} ${scss.picker}`} role="group" aria-label="Цвет портала">
-      {ACCENTS.map((accent) => (
-        <button
-          key={accent}
-          type="button"
-          className={switcher.option}
-          aria-pressed={current === accent}
-          onClick={() => applyAccent(accent)}
-        >
-          <span className={scss.swatch} data-accent={accent} aria-hidden="true">
-            {current === accent && <CheckIcon />}
-          </span>
-          <span className={switcher.label}>{LABELS[accent]}</span>
-        </button>
-      ))}
+    <div className={scss.frame}>
+      <div className={scss.picker} role="group" aria-label="Цвет портала">
+        {ACCENTS.map((accent) => (
+          <button
+            key={accent}
+            type="button"
+            className={scss.option}
+            aria-pressed={current === accent}
+            title={LABELS[accent]}
+            onClick={() => applyAccent(accent)}
+          >
+            <span className={scss.swatch} data-accent={accent} aria-hidden="true">
+              {current === accent && <CheckIcon />}
+            </span>
+            <span className={scss.label}>{LABELS[accent]}</span>
+          </button>
+        ))}
+      </div>
     </div>
   );
 };
