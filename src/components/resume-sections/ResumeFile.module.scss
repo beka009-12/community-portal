@@ -228,11 +228,24 @@ $wide: 1180px;
 
 /* Full view, in the dialog */
 
+// What the dialog takes around one page, top to bottom: its 16px margins
+// (Dialog.module.scss), the padding, the title row and its gap, the
+// viewer's padding. Across: the dialog's and the viewer's padding.
+$viewer-chrome-y: 32px + 24px + 44px + 20px + 2 * 12px + 28px;
+$viewer-chrome-x: 2 * 28px + 2 * 12px;
+
+// A whole page fits the window's height, and the dialog narrows to it:
+// no grey margins beside the sheet. Phones keep the full-width bottom
+// sheet and scroll: a page that short couldn't be read.
+:global(dialog):has(.viewer) {
+  --dialog-width: min(1040px, calc((100dvh - #{$viewer-chrome-y}) / 1.4142 + #{$viewer-chrome-x}));
+}
+
 .viewer {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 16px;
+  gap: 12px;
+  padding: 12px;
   border-radius: var(--radius-item);
   background: var(--surface-2);
 
