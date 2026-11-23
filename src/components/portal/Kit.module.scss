@@ -1361,14 +1361,15 @@ $identity-inset: 10px;
 
 /* Pager */
 
+// Under the list, centred: the pages first, then which rows they show.
 .pager {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
   font-size: 13px;
   color: var(--muted);
+  text-align: center;
 }
 
 .pagerBare {
@@ -1379,6 +1380,7 @@ $identity-inset: 10px;
 .pages {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 6px;
   list-style: none;
 }
@@ -1398,9 +1400,11 @@ $identity-inset: 10px;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
 
-  &:hover:not(:disabled) {
-    box-shadow: var(--hover-ring);
-    color: var(--text);
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      box-shadow: var(--hover-ring);
+      color: var(--text);
+    }
   }
 
   &[aria-current="page"] {
