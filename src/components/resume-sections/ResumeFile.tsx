@@ -175,7 +175,13 @@ const ResumeFilePicker: FC<IResumeFilePickerProps> = ({ resume }) => {
           <button type="button" className={form.smallButton} disabled={upload.isPending} aria-busy={upload.isPending} onClick={pick}>
             {busy ?? "Заменить"}
           </button>
-          <ConfirmButton label="Удалить" confirmLabel="Да, удалить" onConfirm={handleRemove} />
+          <ConfirmButton
+            label="Удалить"
+            title="Удалить файл резюме?"
+            description="Клиенты на витрине больше не смогут его скачать. Загрузить можно снова."
+            confirmLabel="Удалить файл"
+            onConfirm={handleRemove}
+          />
         </div>
       )}
       <input ref={inputRef} type="file" accept={RESUME_ACCEPT} hidden onChange={handleChange} />

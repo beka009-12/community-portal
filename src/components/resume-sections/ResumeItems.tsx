@@ -159,7 +159,7 @@ export const Tiles: FC<ITilesProps> = ({ tiles, addLabel, onAdd }) => (
                 alt=""
                 width={300}
                 height={400}
-                unoptimized
+                sizes="(max-width: 767px) 50vw, 240px"
               />
             ) : (
               <span className={scss.tileTitle}>{tile.title}</span>

@@ -6,15 +6,11 @@
  */
 
 export type UsersListParams = {
-role?: string;
-status?: string;
-is_active?: string;
-/**
- * A search term.
- */
-search?: string;
-/**
- * A page number within the paginated result set.
- */
-page?: number;
+  role?: string;
+  status?: string;
+  is_active?: string;
+  /** A search term. */
+  search?: string;
+  /** A page number within the paginated result set. */
+  page?: number;
 };

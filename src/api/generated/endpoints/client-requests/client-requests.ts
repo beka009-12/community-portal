@@ -125,6 +125,7 @@ export type ClientRequestsListQueryResult = NonNullable<Awaited<ReturnType<typeo
 export type ClientRequestsListQueryError = unknown
 
 
+/** @summary List client requests */
 export function useClientRequestsList<TData = Awaited<ReturnType<typeof clientRequestsList>>, TError = unknown>(
  params: undefined |  ClientRequestsListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof clientRequestsList>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -135,6 +136,7 @@ export function useClientRequestsList<TData = Awaited<ReturnType<typeof clientRe
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List client requests */
 export function useClientRequestsList<TData = Awaited<ReturnType<typeof clientRequestsList>>, TError = unknown>(
  params?: ClientRequestsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof clientRequestsList>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -145,14 +147,12 @@ export function useClientRequestsList<TData = Awaited<ReturnType<typeof clientRe
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List client requests */
 export function useClientRequestsList<TData = Awaited<ReturnType<typeof clientRequestsList>>, TError = unknown>(
  params?: ClientRequestsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof clientRequestsList>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary List client requests
- */
-
+/** @summary List client requests */
 export function useClientRequestsList<TData = Awaited<ReturnType<typeof clientRequestsList>>, TError = unknown>(
  params?: ClientRequestsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof clientRequestsList>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -224,9 +224,7 @@ const {mutation: mutationOptions} = options ?
     export type ClientRequestsCreateMutationError = unknown
     export type ClientRequestsCreateMutationVariables = {data: NonReadonly<ClientRequestCreate>}
 
-    /**
- * @summary Add client request
- */
+    /** @summary Add client request */
 export const useClientRequestsCreate = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof clientRequestsCreate>>, TError,ClientRequestsCreateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -284,6 +282,7 @@ export type ClientRequestsReadQueryResult = NonNullable<Awaited<ReturnType<typeo
 export type ClientRequestsReadQueryError = unknown
 
 
+/** @summary Get client request */
 export function useClientRequestsRead<TData = Awaited<ReturnType<typeof clientRequestsRead>>, TError = unknown>(
  id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof clientRequestsRead>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -294,6 +293,7 @@ export function useClientRequestsRead<TData = Awaited<ReturnType<typeof clientRe
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get client request */
 export function useClientRequestsRead<TData = Awaited<ReturnType<typeof clientRequestsRead>>, TError = unknown>(
  id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof clientRequestsRead>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -304,14 +304,12 @@ export function useClientRequestsRead<TData = Awaited<ReturnType<typeof clientRe
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get client request */
 export function useClientRequestsRead<TData = Awaited<ReturnType<typeof clientRequestsRead>>, TError = unknown>(
  id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof clientRequestsRead>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Get client request
- */
-
+/** @summary Get client request */
 export function useClientRequestsRead<TData = Awaited<ReturnType<typeof clientRequestsRead>>, TError = unknown>(
  id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof clientRequestsRead>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -384,9 +382,7 @@ const {mutation: mutationOptions} = options ?
     export type ClientRequestsPartialUpdateMutationError = unknown
     export type ClientRequestsPartialUpdateMutationVariables = {id: number;data: NonReadonly<ClientRequestDetail>}
 
-    /**
- * @summary Update client request
- */
+    /** @summary Update client request */
 export const useClientRequestsPartialUpdate = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof clientRequestsPartialUpdate>>, TError,ClientRequestsPartialUpdateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -449,9 +445,7 @@ const {mutation: mutationOptions} = options ?
     export type ClientRequestsProjectCreateMutationError = unknown
     export type ClientRequestsProjectCreateMutationVariables = {id: string}
 
-    /**
- * @summary Create project from request
- */
+    /** @summary Create project from request */
 export const useClientRequestsProjectCreate = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof clientRequestsProjectCreate>>, TError,ClientRequestsProjectCreateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<

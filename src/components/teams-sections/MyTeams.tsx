@@ -47,7 +47,7 @@ const MyTeams: FC = () => {
           <li key={team.id} className={scss.item} style={style}>
             <Link href={`/account/teams/${team.id}`} className={scss.team}>
               <span className={scss.logo} aria-hidden="true">
-                {logo ? <Image src={logo} alt="" width={160} height={160} unoptimized /> : team.name.charAt(0).toUpperCase()}
+                {logo ? <Image src={logo} alt="" width={76} height={76} /> : team.name.charAt(0).toUpperCase()}
               </span>
               <span className={scss.text}>
                 <span className={scss.name}>

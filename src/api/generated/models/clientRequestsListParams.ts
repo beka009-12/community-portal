@@ -6,13 +6,9 @@
  */
 
 export type ClientRequestsListParams = {
-status?: string;
-/**
- * A search term.
- */
-search?: string;
-/**
- * A page number within the paginated result set.
- */
-page?: number;
+  status?: string;
+  /** A search term. */
+  search?: string;
+  /** A page number within the paginated result set. */
+  page?: number;
 };

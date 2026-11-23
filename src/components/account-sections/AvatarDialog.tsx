@@ -45,7 +45,14 @@ const AvatarDialog: FC<IAvatarDialogProps> = ({ open, current, source, pending, 
           key={photo}
           src={photo}
           fresh={Boolean(source)}
-          remove={source ? undefined : <ConfirmButton label="Удалить фото" confirmLabel="Да, удалить" size="regular" onConfirm={onRemove} />}
+          remove={source ? undefined : <ConfirmButton
+                label="Удалить фото"
+                title="Удалить фото профиля?"
+                description="Вместо фото будут инициалы, в кабинете и на витрине."
+                confirmLabel="Удалить фото"
+                size="regular"
+                onConfirm={onRemove}
+              />}
           pending={pending}
           error={error}
           onPickAnother={pick}

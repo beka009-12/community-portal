@@ -180,7 +180,7 @@ const ProjectForm: FC<IProjectFormProps> = ({ project, withTeam = false, onDone 
         <div className={items.fileField}>
           {cover && (
             <a href={cover} target="_blank" rel="noreferrer" className={items.currentImage} aria-label="Открыть текущую обложку">
-              <Image src={cover} alt="" width={64} height={48} unoptimized />
+              <Image src={cover} alt="" width={64} height={48} />
             </a>
           )}
           <input {...control("image")} type="file" accept={IMAGE_ACCEPT} />

@@ -47,7 +47,14 @@ const ProjectCards: FC<IProjectCardsProps> = ({ projects, staged = false }) => (
             <span className={scss.cover} aria-hidden="true">
               {cover ? (
                 // The first cover is the page's largest picture: no lazy loading.
-                <Image src={cover} alt="" width={640} height={400} loading={index === 0 ? "eager" : undefined} unoptimized />
+                <Image
+                  src={cover}
+                  alt=""
+                  width={640}
+                  height={400}
+                  sizes="(max-width: 600px) 100vw, 480px"
+                  loading={index === 0 ? "eager" : undefined}
+                />
               ) : (
                 project.name.charAt(0).toUpperCase()
               )}

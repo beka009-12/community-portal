@@ -86,6 +86,7 @@ export type ChoicesListQueryResult = NonNullable<Awaited<ReturnType<typeof choic
 export type ChoicesListQueryError = unknown
 
 
+/** @summary Choices */
 export function useChoicesList<TData = Awaited<ReturnType<typeof choicesList>>, TError = unknown>(
   options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof choicesList>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -96,6 +97,7 @@ export function useChoicesList<TData = Awaited<ReturnType<typeof choicesList>>, 
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Choices */
 export function useChoicesList<TData = Awaited<ReturnType<typeof choicesList>>, TError = unknown>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof choicesList>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -106,14 +108,12 @@ export function useChoicesList<TData = Awaited<ReturnType<typeof choicesList>>, 
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Choices */
 export function useChoicesList<TData = Awaited<ReturnType<typeof choicesList>>, TError = unknown>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof choicesList>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Choices
- */
-
+/** @summary Choices */
 export function useChoicesList<TData = Awaited<ReturnType<typeof choicesList>>, TError = unknown>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof choicesList>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -178,6 +178,7 @@ export type HealthListQueryResult = NonNullable<Awaited<ReturnType<typeof health
 export type HealthListQueryError = unknown
 
 
+/** @summary Health check */
 export function useHealthList<TData = Awaited<ReturnType<typeof healthList>>, TError = unknown>(
   options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof healthList>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -188,6 +189,7 @@ export function useHealthList<TData = Awaited<ReturnType<typeof healthList>>, TE
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Health check */
 export function useHealthList<TData = Awaited<ReturnType<typeof healthList>>, TError = unknown>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof healthList>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -198,14 +200,12 @@ export function useHealthList<TData = Awaited<ReturnType<typeof healthList>>, TE
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Health check */
 export function useHealthList<TData = Awaited<ReturnType<typeof healthList>>, TError = unknown>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof healthList>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Health check
- */
-
+/** @summary Health check */
 export function useHealthList<TData = Awaited<ReturnType<typeof healthList>>, TError = unknown>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof healthList>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -270,6 +270,7 @@ export type StatsListQueryResult = NonNullable<Awaited<ReturnType<typeof statsLi
 export type StatsListQueryError = unknown
 
 
+/** @summary Stats */
 export function useStatsList<TData = Awaited<ReturnType<typeof statsList>>, TError = unknown>(
   options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof statsList>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -280,6 +281,7 @@ export function useStatsList<TData = Awaited<ReturnType<typeof statsList>>, TErr
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Stats */
 export function useStatsList<TData = Awaited<ReturnType<typeof statsList>>, TError = unknown>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof statsList>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -290,14 +292,12 @@ export function useStatsList<TData = Awaited<ReturnType<typeof statsList>>, TErr
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Stats */
 export function useStatsList<TData = Awaited<ReturnType<typeof statsList>>, TError = unknown>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof statsList>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Stats
- */
-
+/** @summary Stats */
 export function useStatsList<TData = Awaited<ReturnType<typeof statsList>>, TError = unknown>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof statsList>>, TError, TData>>, }
  , queryClient?: QueryClient

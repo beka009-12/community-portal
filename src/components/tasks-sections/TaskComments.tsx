@@ -107,7 +107,9 @@ const Comment: FC<ICommentProps> = ({ projectId, taskId, comment, access, onChan
             {canRemove && (
               <ConfirmButton
                 label="Удалить"
-                confirmLabel="Да, удалить"
+                title="Удалить комментарий?"
+                description="Его больше никто не увидит. Восстановить нельзя."
+                confirmLabel="Удалить комментарий"
                 onConfirm={async () => {
                   try {
                     await remove.mutateAsync(ids);

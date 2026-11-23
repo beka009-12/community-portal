@@ -124,7 +124,13 @@ const ProjectAdminView: FC<IProjectAdminViewProps> = ({ id }) => {
       <Dialog open={editing} title="Проект" onClose={() => setEditing(false)}>
         <ProjectForm project={{ ...data, id }} withTeam onDone={() => setEditing(false)} />
         <DangerZone text="Проект пропадёт с витрины и из команды вместе с составом. Восстановить нельзя.">
-          <ConfirmButton label="Удалить проект" confirmLabel="Да, удалить" onConfirm={removeProject} />
+          <ConfirmButton
+            label="Удалить проект"
+            title="Удалить проект?"
+            description="Проект пропадёт с витрины и из команды вместе с составом. Восстановить нельзя."
+            confirmLabel="Удалить проект"
+            onConfirm={removeProject}
+          />
         </DangerZone>
       </Dialog>
     </Section>

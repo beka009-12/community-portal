@@ -93,6 +93,7 @@ export type MembersListQueryResult = NonNullable<Awaited<ReturnType<typeof membe
 export type MembersListQueryError = unknown
 
 
+/** @summary List members */
 export function useMembersList<TData = Awaited<ReturnType<typeof membersList>>, TError = unknown>(
  params: undefined |  MembersListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof membersList>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -103,6 +104,7 @@ export function useMembersList<TData = Awaited<ReturnType<typeof membersList>>, 
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List members */
 export function useMembersList<TData = Awaited<ReturnType<typeof membersList>>, TError = unknown>(
  params?: MembersListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof membersList>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -113,14 +115,12 @@ export function useMembersList<TData = Awaited<ReturnType<typeof membersList>>, 
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List members */
 export function useMembersList<TData = Awaited<ReturnType<typeof membersList>>, TError = unknown>(
  params?: MembersListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof membersList>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary List members
- */
-
+/** @summary List members */
 export function useMembersList<TData = Awaited<ReturnType<typeof membersList>>, TError = unknown>(
  params?: MembersListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof membersList>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -185,6 +185,7 @@ export type MembersReadQueryResult = NonNullable<Awaited<ReturnType<typeof membe
 export type MembersReadQueryError = unknown
 
 
+/** @summary Get member */
 export function useMembersRead<TData = Awaited<ReturnType<typeof membersRead>>, TError = unknown>(
  id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof membersRead>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -195,6 +196,7 @@ export function useMembersRead<TData = Awaited<ReturnType<typeof membersRead>>, 
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get member */
 export function useMembersRead<TData = Awaited<ReturnType<typeof membersRead>>, TError = unknown>(
  id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof membersRead>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -205,14 +207,12 @@ export function useMembersRead<TData = Awaited<ReturnType<typeof membersRead>>, 
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get member */
 export function useMembersRead<TData = Awaited<ReturnType<typeof membersRead>>, TError = unknown>(
  id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof membersRead>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Get member
- */
-
+/** @summary Get member */
 export function useMembersRead<TData = Awaited<ReturnType<typeof membersRead>>, TError = unknown>(
  id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof membersRead>>, TError, TData>>, }
  , queryClient?: QueryClient

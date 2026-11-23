@@ -6,8 +6,6 @@
  */
 
 export type MeNotificationsListParams = {
-/**
- * A page number within the paginated result set.
- */
-page?: number;
+  /** A page number within the paginated result set. */
+  page?: number;
 };

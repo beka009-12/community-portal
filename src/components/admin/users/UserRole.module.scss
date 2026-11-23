@@ -1,0 +1,25 @@
+// What a new admin will be able to do, read before the button: the
+// accent's tint, the same as the form notices, so it reads as «know this»
+// rather than as an error.
+.warning {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: var(--radius-control);
+  background: var(--accent-soft);
+  color: var(--on-tint);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.warningTitle {
+  font-weight: 650;
+}
+
+.warningList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 18px;
+}

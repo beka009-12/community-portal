@@ -128,6 +128,7 @@ export type ProjectsListQueryResult = NonNullable<Awaited<ReturnType<typeof proj
 export type ProjectsListQueryError = unknown
 
 
+/** @summary List projects */
 export function useProjectsList<TData = Awaited<ReturnType<typeof projectsList>>, TError = unknown>(
  params: undefined |  ProjectsListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof projectsList>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -138,6 +139,7 @@ export function useProjectsList<TData = Awaited<ReturnType<typeof projectsList>>
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List projects */
 export function useProjectsList<TData = Awaited<ReturnType<typeof projectsList>>, TError = unknown>(
  params?: ProjectsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof projectsList>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -148,14 +150,12 @@ export function useProjectsList<TData = Awaited<ReturnType<typeof projectsList>>
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List projects */
 export function useProjectsList<TData = Awaited<ReturnType<typeof projectsList>>, TError = unknown>(
  params?: ProjectsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof projectsList>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary List projects
- */
-
+/** @summary List projects */
 export function useProjectsList<TData = Awaited<ReturnType<typeof projectsList>>, TError = unknown>(
  params?: ProjectsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof projectsList>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -227,9 +227,7 @@ const {mutation: mutationOptions} = options ?
     export type ProjectsCreateMutationError = unknown
     export type ProjectsCreateMutationVariables = {data: NonReadonly<ProjectDetail>}
 
-    /**
- * @summary Add project
- */
+    /** @summary Add project */
 export const useProjectsCreate = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof projectsCreate>>, TError,ProjectsCreateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -287,6 +285,7 @@ export type ProjectsReadQueryResult = NonNullable<Awaited<ReturnType<typeof proj
 export type ProjectsReadQueryError = unknown
 
 
+/** @summary Get project */
 export function useProjectsRead<TData = Awaited<ReturnType<typeof projectsRead>>, TError = unknown>(
  id: number, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof projectsRead>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -297,6 +296,7 @@ export function useProjectsRead<TData = Awaited<ReturnType<typeof projectsRead>>
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get project */
 export function useProjectsRead<TData = Awaited<ReturnType<typeof projectsRead>>, TError = unknown>(
  id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof projectsRead>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -307,14 +307,12 @@ export function useProjectsRead<TData = Awaited<ReturnType<typeof projectsRead>>
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get project */
 export function useProjectsRead<TData = Awaited<ReturnType<typeof projectsRead>>, TError = unknown>(
  id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof projectsRead>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Get project
- */
-
+/** @summary Get project */
 export function useProjectsRead<TData = Awaited<ReturnType<typeof projectsRead>>, TError = unknown>(
  id: number, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof projectsRead>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -387,9 +385,7 @@ const {mutation: mutationOptions} = options ?
     export type ProjectsPartialUpdateMutationError = unknown
     export type ProjectsPartialUpdateMutationVariables = {id: number;data: NonReadonly<ProjectDetail>}
 
-    /**
- * @summary Update project
- */
+    /** @summary Update project */
 export const useProjectsPartialUpdate = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof projectsPartialUpdate>>, TError,ProjectsPartialUpdateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -452,9 +448,7 @@ const {mutation: mutationOptions} = options ?
     export type ProjectsDeleteMutationError = unknown
     export type ProjectsDeleteMutationVariables = {id: number}
 
-    /**
- * @summary Delete project
- */
+    /** @summary Delete project */
 export const useProjectsDelete = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof projectsDelete>>, TError,ProjectsDeleteMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -516,6 +510,7 @@ export type ProjectsMembersListQueryResult = NonNullable<Awaited<ReturnType<type
 export type ProjectsMembersListQueryError = unknown
 
 
+/** @summary List project members */
 export function useProjectsMembersList<TData = Awaited<ReturnType<typeof projectsMembersList>>, TError = unknown>(
  projectId: string,
     params: undefined |  ProjectsMembersListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof projectsMembersList>>, TError, TData>> & Pick<
@@ -527,6 +522,7 @@ export function useProjectsMembersList<TData = Awaited<ReturnType<typeof project
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List project members */
 export function useProjectsMembersList<TData = Awaited<ReturnType<typeof projectsMembersList>>, TError = unknown>(
  projectId: string,
     params?: ProjectsMembersListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof projectsMembersList>>, TError, TData>> & Pick<
@@ -538,15 +534,13 @@ export function useProjectsMembersList<TData = Awaited<ReturnType<typeof project
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List project members */
 export function useProjectsMembersList<TData = Awaited<ReturnType<typeof projectsMembersList>>, TError = unknown>(
  projectId: string,
     params?: ProjectsMembersListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof projectsMembersList>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary List project members
- */
-
+/** @summary List project members */
 export function useProjectsMembersList<TData = Awaited<ReturnType<typeof projectsMembersList>>, TError = unknown>(
  projectId: string,
     params?: ProjectsMembersListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof projectsMembersList>>, TError, TData>>, }
@@ -620,9 +614,7 @@ const {mutation: mutationOptions} = options ?
     export type ProjectsMembersCreateMutationError = unknown
     export type ProjectsMembersCreateMutationVariables = {projectId: string;data: NonReadonly<ProjectMember>}
 
-    /**
- * @summary Add project member
- */
+    /** @summary Add project member */
 export const useProjectsMembersCreate = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof projectsMembersCreate>>, TError,ProjectsMembersCreateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -689,9 +681,7 @@ const {mutation: mutationOptions} = options ?
     export type ProjectsMembersPartialUpdateMutationError = unknown
     export type ProjectsMembersPartialUpdateMutationVariables = {projectId: string;userId: string;data: NonReadonly<ProjectMemberUpdate>}
 
-    /**
- * @summary Update project member
- */
+    /** @summary Update project member */
 export const useProjectsMembersPartialUpdate = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof projectsMembersPartialUpdate>>, TError,ProjectsMembersPartialUpdateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -755,9 +745,7 @@ const {mutation: mutationOptions} = options ?
     export type ProjectsMembersDeleteMutationError = unknown
     export type ProjectsMembersDeleteMutationVariables = {projectId: string;userId: string}
 
-    /**
- * @summary Delete project member
- */
+    /** @summary Delete project member */
 export const useProjectsMembersDelete = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof projectsMembersDelete>>, TError,ProjectsMembersDeleteMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<

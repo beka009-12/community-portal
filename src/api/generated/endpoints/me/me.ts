@@ -129,6 +129,7 @@ export type MeReadQueryResult = NonNullable<Awaited<ReturnType<typeof meRead>>>
 export type MeReadQueryError = unknown
 
 
+/** @summary My profile */
 export function useMeRead<TData = Awaited<ReturnType<typeof meRead>>, TError = unknown>(
   options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof meRead>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -139,6 +140,7 @@ export function useMeRead<TData = Awaited<ReturnType<typeof meRead>>, TError = u
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary My profile */
 export function useMeRead<TData = Awaited<ReturnType<typeof meRead>>, TError = unknown>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meRead>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -149,14 +151,12 @@ export function useMeRead<TData = Awaited<ReturnType<typeof meRead>>, TError = u
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary My profile */
 export function useMeRead<TData = Awaited<ReturnType<typeof meRead>>, TError = unknown>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meRead>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary My profile
- */
-
+/** @summary My profile */
 export function useMeRead<TData = Awaited<ReturnType<typeof meRead>>, TError = unknown>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meRead>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -228,9 +228,7 @@ const {mutation: mutationOptions} = options ?
     export type MePartialUpdateMutationError = unknown
     export type MePartialUpdateMutationVariables = {data: NonReadonly<Me>}
 
-    /**
- * @summary Update profile
- */
+    /** @summary Update profile */
 export const useMePartialUpdate = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof mePartialUpdate>>, TError,MePartialUpdateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -293,9 +291,7 @@ const {mutation: mutationOptions} = options ?
     export type MeDeleteMutationError = unknown
 
 
-    /**
- * @summary Delete account
- */
+    /** @summary Delete account */
 export const useMeDelete = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meDelete>>, TError,void, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -360,9 +356,7 @@ const {mutation: mutationOptions} = options ?
     export type MeCertificatesCreateMutationError = unknown
     export type MeCertificatesCreateMutationVariables = {data: NonReadonly<Certificate>}
 
-    /**
- * @summary Add certificate
- */
+    /** @summary Add certificate */
 export const useMeCertificatesCreate = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meCertificatesCreate>>, TError,MeCertificatesCreateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -428,9 +422,7 @@ const {mutation: mutationOptions} = options ?
     export type MeCertificatesPartialUpdateMutationError = unknown
     export type MeCertificatesPartialUpdateMutationVariables = {id: string;data: NonReadonly<Certificate>}
 
-    /**
- * @summary Update certificate
- */
+    /** @summary Update certificate */
 export const useMeCertificatesPartialUpdate = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meCertificatesPartialUpdate>>, TError,MeCertificatesPartialUpdateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -493,9 +485,7 @@ const {mutation: mutationOptions} = options ?
     export type MeCertificatesDeleteMutationError = unknown
     export type MeCertificatesDeleteMutationVariables = {id: string}
 
-    /**
- * @summary Delete certificate
- */
+    /** @summary Delete certificate */
 export const useMeCertificatesDelete = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meCertificatesDelete>>, TError,MeCertificatesDeleteMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -560,9 +550,7 @@ const {mutation: mutationOptions} = options ?
     export type MeEducationCreateMutationError = unknown
     export type MeEducationCreateMutationVariables = {data: NonReadonly<Education>}
 
-    /**
- * @summary Add education
- */
+    /** @summary Add education */
 export const useMeEducationCreate = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meEducationCreate>>, TError,MeEducationCreateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -628,9 +616,7 @@ const {mutation: mutationOptions} = options ?
     export type MeEducationPartialUpdateMutationError = unknown
     export type MeEducationPartialUpdateMutationVariables = {id: string;data: NonReadonly<Education>}
 
-    /**
- * @summary Update education
- */
+    /** @summary Update education */
 export const useMeEducationPartialUpdate = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meEducationPartialUpdate>>, TError,MeEducationPartialUpdateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -693,9 +679,7 @@ const {mutation: mutationOptions} = options ?
     export type MeEducationDeleteMutationError = unknown
     export type MeEducationDeleteMutationVariables = {id: string}
 
-    /**
- * @summary Delete education
- */
+    /** @summary Delete education */
 export const useMeEducationDelete = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meEducationDelete>>, TError,MeEducationDeleteMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -760,9 +744,7 @@ const {mutation: mutationOptions} = options ?
     export type MeLanguagesCreateMutationError = unknown
     export type MeLanguagesCreateMutationVariables = {data: NonReadonly<Language>}
 
-    /**
- * @summary Add language
- */
+    /** @summary Add language */
 export const useMeLanguagesCreate = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meLanguagesCreate>>, TError,MeLanguagesCreateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -828,9 +810,7 @@ const {mutation: mutationOptions} = options ?
     export type MeLanguagesPartialUpdateMutationError = unknown
     export type MeLanguagesPartialUpdateMutationVariables = {id: string;data: NonReadonly<Language>}
 
-    /**
- * @summary Update language
- */
+    /** @summary Update language */
 export const useMeLanguagesPartialUpdate = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meLanguagesPartialUpdate>>, TError,MeLanguagesPartialUpdateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -893,9 +873,7 @@ const {mutation: mutationOptions} = options ?
     export type MeLanguagesDeleteMutationError = unknown
     export type MeLanguagesDeleteMutationVariables = {id: string}
 
-    /**
- * @summary Delete language
- */
+    /** @summary Delete language */
 export const useMeLanguagesDelete = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meLanguagesDelete>>, TError,MeLanguagesDeleteMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -954,6 +932,7 @@ export type MeNotificationsListQueryResult = NonNullable<Awaited<ReturnType<type
 export type MeNotificationsListQueryError = unknown
 
 
+/** @summary List notifications */
 export function useMeNotificationsList<TData = Awaited<ReturnType<typeof meNotificationsList>>, TError = unknown>(
  params: undefined |  MeNotificationsListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof meNotificationsList>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -964,6 +943,7 @@ export function useMeNotificationsList<TData = Awaited<ReturnType<typeof meNotif
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List notifications */
 export function useMeNotificationsList<TData = Awaited<ReturnType<typeof meNotificationsList>>, TError = unknown>(
  params?: MeNotificationsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meNotificationsList>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -974,14 +954,12 @@ export function useMeNotificationsList<TData = Awaited<ReturnType<typeof meNotif
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List notifications */
 export function useMeNotificationsList<TData = Awaited<ReturnType<typeof meNotificationsList>>, TError = unknown>(
  params?: MeNotificationsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meNotificationsList>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary List notifications
- */
-
+/** @summary List notifications */
 export function useMeNotificationsList<TData = Awaited<ReturnType<typeof meNotificationsList>>, TError = unknown>(
  params?: MeNotificationsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof meNotificationsList>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -1051,9 +1029,7 @@ const {mutation: mutationOptions} = options ?
     export type MeNotificationsReadAllCreateMutationError = unknown
 
 
-    /**
- * @summary Mark all notifications read
- */
+    /** @summary Mark all notifications read */
 export const useMeNotificationsReadAllCreate = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meNotificationsReadAllCreate>>, TError,void, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -1119,9 +1095,7 @@ const {mutation: mutationOptions} = options ?
     export type MeNotificationsPartialUpdateMutationError = unknown
     export type MeNotificationsPartialUpdateMutationVariables = {id: string;data: NonReadonly<Notification>}
 
-    /**
- * @summary Update notification
- */
+    /** @summary Update notification */
 export const useMeNotificationsPartialUpdate = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meNotificationsPartialUpdate>>, TError,MeNotificationsPartialUpdateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -1186,9 +1160,7 @@ const {mutation: mutationOptions} = options ?
     export type MePasswordCreateMutationError = unknown
     export type MePasswordCreateMutationVariables = {data: ChangePassword}
 
-    /**
- * @summary Change password
- */
+    /** @summary Change password */
 export const useMePasswordCreate = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof mePasswordCreate>>, TError,MePasswordCreateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -1253,9 +1225,7 @@ const {mutation: mutationOptions} = options ?
     export type MeWorkCreateMutationError = unknown
     export type MeWorkCreateMutationVariables = {data: NonReadonly<WorkExperience>}
 
-    /**
- * @summary Add work experience
- */
+    /** @summary Add work experience */
 export const useMeWorkCreate = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meWorkCreate>>, TError,MeWorkCreateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -1321,9 +1291,7 @@ const {mutation: mutationOptions} = options ?
     export type MeWorkPartialUpdateMutationError = unknown
     export type MeWorkPartialUpdateMutationVariables = {id: string;data: NonReadonly<WorkExperience>}
 
-    /**
- * @summary Update work experience
- */
+    /** @summary Update work experience */
 export const useMeWorkPartialUpdate = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meWorkPartialUpdate>>, TError,MeWorkPartialUpdateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -1386,9 +1354,7 @@ const {mutation: mutationOptions} = options ?
     export type MeWorkDeleteMutationError = unknown
     export type MeWorkDeleteMutationVariables = {id: string}
 
-    /**
- * @summary Delete work experience
- */
+    /** @summary Delete work experience */
 export const useMeWorkDelete = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof meWorkDelete>>, TError,MeWorkDeleteMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<

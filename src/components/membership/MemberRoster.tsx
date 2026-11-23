@@ -194,7 +194,14 @@ const MemberRoster: FC<IMemberRosterProps> = ({
           )}
           {removable(selectedUserId, selected.role) && (
             <DangerZone text="Участник пропадёт из состава. Добавить его можно снова.">
-              <ConfirmButton label="Убрать из состава" confirmLabel="Да, убрать" onConfirm={() => remove(selectedUserId)} />
+              <ConfirmButton
+                label="Убрать из состава"
+                title="Убрать из состава?"
+                description={`${displayName(selected.user)} пропадёт из состава. Добавить можно снова.`}
+                confirmLabel="Убрать"
+                pendingLabel="Убираем…"
+                onConfirm={() => remove(selectedUserId)}
+              />
             </DangerZone>
           )}
         </Dialog>

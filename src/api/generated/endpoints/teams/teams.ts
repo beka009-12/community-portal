@@ -128,6 +128,7 @@ export type TeamsListQueryResult = NonNullable<Awaited<ReturnType<typeof teamsLi
 export type TeamsListQueryError = unknown
 
 
+/** @summary List teams */
 export function useTeamsList<TData = Awaited<ReturnType<typeof teamsList>>, TError = unknown>(
  params: undefined |  TeamsListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof teamsList>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -138,6 +139,7 @@ export function useTeamsList<TData = Awaited<ReturnType<typeof teamsList>>, TErr
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List teams */
 export function useTeamsList<TData = Awaited<ReturnType<typeof teamsList>>, TError = unknown>(
  params?: TeamsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof teamsList>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -148,14 +150,12 @@ export function useTeamsList<TData = Awaited<ReturnType<typeof teamsList>>, TErr
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List teams */
 export function useTeamsList<TData = Awaited<ReturnType<typeof teamsList>>, TError = unknown>(
  params?: TeamsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof teamsList>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary List teams
- */
-
+/** @summary List teams */
 export function useTeamsList<TData = Awaited<ReturnType<typeof teamsList>>, TError = unknown>(
  params?: TeamsListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof teamsList>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -227,9 +227,7 @@ const {mutation: mutationOptions} = options ?
     export type TeamsCreateMutationError = unknown
     export type TeamsCreateMutationVariables = {data: NonReadonly<TeamDetail>}
 
-    /**
- * @summary Add team
- */
+    /** @summary Add team */
 export const useTeamsCreate = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof teamsCreate>>, TError,TeamsCreateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -287,6 +285,7 @@ export type TeamsReadQueryResult = NonNullable<Awaited<ReturnType<typeof teamsRe
 export type TeamsReadQueryError = unknown
 
 
+/** @summary Get team */
 export function useTeamsRead<TData = Awaited<ReturnType<typeof teamsRead>>, TError = unknown>(
  id: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof teamsRead>>, TError, TData>> & Pick<
         DefinedInitialDataOptions<
@@ -297,6 +296,7 @@ export function useTeamsRead<TData = Awaited<ReturnType<typeof teamsRead>>, TErr
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get team */
 export function useTeamsRead<TData = Awaited<ReturnType<typeof teamsRead>>, TError = unknown>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof teamsRead>>, TError, TData>> & Pick<
         UndefinedInitialDataOptions<
@@ -307,14 +307,12 @@ export function useTeamsRead<TData = Awaited<ReturnType<typeof teamsRead>>, TErr
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Get team */
 export function useTeamsRead<TData = Awaited<ReturnType<typeof teamsRead>>, TError = unknown>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof teamsRead>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary Get team
- */
-
+/** @summary Get team */
 export function useTeamsRead<TData = Awaited<ReturnType<typeof teamsRead>>, TError = unknown>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof teamsRead>>, TError, TData>>, }
  , queryClient?: QueryClient
@@ -387,9 +385,7 @@ const {mutation: mutationOptions} = options ?
     export type TeamsPartialUpdateMutationError = unknown
     export type TeamsPartialUpdateMutationVariables = {id: string;data: NonReadonly<TeamDetail>}
 
-    /**
- * @summary Update team
- */
+    /** @summary Update team */
 export const useTeamsPartialUpdate = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof teamsPartialUpdate>>, TError,TeamsPartialUpdateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -452,9 +448,7 @@ const {mutation: mutationOptions} = options ?
     export type TeamsDeleteMutationError = unknown
     export type TeamsDeleteMutationVariables = {id: string}
 
-    /**
- * @summary Delete team
- */
+    /** @summary Delete team */
 export const useTeamsDelete = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof teamsDelete>>, TError,TeamsDeleteMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -516,6 +510,7 @@ export type TeamsMembersListQueryResult = NonNullable<Awaited<ReturnType<typeof 
 export type TeamsMembersListQueryError = unknown
 
 
+/** @summary List team members */
 export function useTeamsMembersList<TData = Awaited<ReturnType<typeof teamsMembersList>>, TError = unknown>(
  teamId: string,
     params: undefined |  TeamsMembersListParams, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof teamsMembersList>>, TError, TData>> & Pick<
@@ -527,6 +522,7 @@ export function useTeamsMembersList<TData = Awaited<ReturnType<typeof teamsMembe
       >, }
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List team members */
 export function useTeamsMembersList<TData = Awaited<ReturnType<typeof teamsMembersList>>, TError = unknown>(
  teamId: string,
     params?: TeamsMembersListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof teamsMembersList>>, TError, TData>> & Pick<
@@ -538,15 +534,13 @@ export function useTeamsMembersList<TData = Awaited<ReturnType<typeof teamsMembe
       >, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary List team members */
 export function useTeamsMembersList<TData = Awaited<ReturnType<typeof teamsMembersList>>, TError = unknown>(
  teamId: string,
     params?: TeamsMembersListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof teamsMembersList>>, TError, TData>>, }
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
-/**
- * @summary List team members
- */
-
+/** @summary List team members */
 export function useTeamsMembersList<TData = Awaited<ReturnType<typeof teamsMembersList>>, TError = unknown>(
  teamId: string,
     params?: TeamsMembersListParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof teamsMembersList>>, TError, TData>>, }
@@ -620,9 +614,7 @@ const {mutation: mutationOptions} = options ?
     export type TeamsMembersCreateMutationError = unknown
     export type TeamsMembersCreateMutationVariables = {teamId: string;data: NonReadonly<TeamMember>}
 
-    /**
- * @summary Add team member
- */
+    /** @summary Add team member */
 export const useTeamsMembersCreate = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof teamsMembersCreate>>, TError,TeamsMembersCreateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -689,9 +681,7 @@ const {mutation: mutationOptions} = options ?
     export type TeamsMembersPartialUpdateMutationError = unknown
     export type TeamsMembersPartialUpdateMutationVariables = {teamId: string;userId: string;data: NonReadonly<TeamMemberUpdate>}
 
-    /**
- * @summary Update team member
- */
+    /** @summary Update team member */
 export const useTeamsMembersPartialUpdate = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof teamsMembersPartialUpdate>>, TError,TeamsMembersPartialUpdateMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
@@ -755,9 +745,7 @@ const {mutation: mutationOptions} = options ?
     export type TeamsMembersDeleteMutationError = unknown
     export type TeamsMembersDeleteMutationVariables = {teamId: string;userId: string}
 
-    /**
- * @summary Delete team member
- */
+    /** @summary Delete team member */
 export const useTeamsMembersDelete = <TError = unknown,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof teamsMembersDelete>>, TError,TeamsMembersDeleteMutationVariables, TContext>, }
  , queryClient?: QueryClient): UseMutationResult<
