@@ -13,6 +13,7 @@ import ConfirmButton from "@/src/ui/ConfirmButton";
 import form from "@/src/ui/form/form.module.scss";
 import Credentials from "./Credentials";
 import UserDelete from "./UserDelete";
+import UserRole from "./UserRole";
 
 interface IUserAccessProps {
   user: UserDetail & { id: number };
@@ -63,6 +64,7 @@ const UserAccess: FC<IUserAccessProps> = ({ user }) => {
 
   return (
     <Section title="Доступ">
+      <UserRole user={user} onChanged={refresh} />
       <SettingRow
         title={blocked ? "Аккаунт заблокирован" : "Блокировка и удаление"}
         description={
