@@ -85,8 +85,9 @@ $wide: 1180px;
   cursor: zoom-in;
   transition: box-shadow 0.2s ease;
 
+  // Neutral like every hover ring (--hover-ring), outside the page's edge.
   &:hover {
-    box-shadow: 0 0 0 2px var(--accent-mark);
+    box-shadow: 0 0 0 2px var(--text);
   }
 }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { type FC, type ReactNode, useEffect, useEffectEvent, useState } from "react";
+import { type FC, type ReactNode, useEffect, useEffectEvent, useRef, useState } from "react";
 import type { Choice } from "@/src/api/choices";
 import { useHydrated } from "@/src/lib/use-hydrated";
 import { SearchIcon } from "@/src/ui/icons";
@@ -37,12 +37,33 @@ interface IFilterPillsProps<T extends string> {
   onChange: (value: T) => void;
 }
 
+// Keeps the chosen pill in view when the line scrolls sideways (a phone):
+// only the line moves, never the page. Measured again whenever the pills'
+// widths change (`layout`: their counts arrive after hydration).
+const useChosenInView = (layout: string) => {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const group = ref.current;
+    const pill = group?.querySelector('[aria-pressed="true"]');
+    if (!group || !pill) return;
+    const edge = 16;
+    const line = group.getBoundingClientRect();
+    const box = pill.getBoundingClientRect();
+    if (box.left < line.left + edge) group.scrollLeft += box.left - line.left - edge;
+    else if (box.right > line.right - edge) group.scrollLeft += box.right - line.right + edge;
+  }, [layout]);
+
+  return ref;
+};
+
 // One pill on at a time, each with its count. Counts can share a query with
 // the rail's badge, so they wait for hydration (see useHydrated).
 export function FilterPills<T extends string>({ label, options, value, onChange }: IFilterPillsProps<T>) {
   const hydrated = useHydrated();
+  const ref = useChosenInView(`${value}:${hydrated ? options.map((option) => option.count ?? "").join() : ""}`);
   return (
-    <div className={scss.pills} role="group" aria-label={label}>
+    <div ref={ref} className={scss.pills} role="group" aria-label={label}>
       {options.map((option) => (
         <button
           key={option.value}
