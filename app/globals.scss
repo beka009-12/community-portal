@@ -316,6 +316,19 @@ $accents: (
   --on-inverse: #ffffff;
   --on-inverse-2: #c9cfd7;
 
+  // What the phone frame covers at the screen's edges (PortalShell): the
+  // content, the save bar, the toast and the admin's switcher keep clear of
+  // it. --save-bar grows while the profile's save bar floats.
+  --top-bar: 0px;
+  --bottom-nav: 0px;
+  --save-bar: 0px;
+
+  // $nav - 1 in src/styles/_portal.scss (this file doesn't load it).
+  @media (max-width: 767px) {
+    --top-bar: calc(56px + env(safe-area-inset-top));
+    --bottom-nav: calc(64px + env(safe-area-inset-bottom));
+  }
+
   --success: #1f7a3f;
   --danger: #c8281e;
   --danger-bg: #fdefed;

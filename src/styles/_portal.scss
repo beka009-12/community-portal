@@ -4,6 +4,9 @@
 
 $phone: 600px;
 $tablet: 900px;
+// Below it the cabinet and the admin get a top bar and a bottom menu; from
+// it up, the icon rail.
+$nav: 768px;
 
 // A white card on the grey page. No border and no shadow: the tone change
 // is the edge. Inside it, fields and rows turn grey (see --fill).

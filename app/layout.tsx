@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Onest, Unbounded } from "next/font/google";
 import { ACCENT_SCRIPT } from "@/src/lib/accent";
 import { THEME_SCRIPT } from "@/src/lib/theme";
@@ -27,6 +27,14 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Motion Community",
   robots: { index: false, follow: false },
+};
+
+// cover: the page runs under the notch and the home bar, and the phone
+// frame pads itself with env(safe-area-inset-*).
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -18,7 +18,7 @@ const layout: FC<ILayout> = ({ children }) => {
     <PortalShell
       area="account"
       account={
-        <Suspense fallback={<PortalAccountSkeleton area="account" />}>
+        <Suspense fallback={<PortalAccountSkeleton />}>
           <PortalAccount area="account" />
         </Suspense>
       }

@@ -49,6 +49,14 @@ $wide: 1180px;
   white-space: nowrap;
 }
 
+// «Motion · кабинет»: a phone's top bar already says it (MobileTopBar); a
+// back link in the same spot stays.
+.crumbArea {
+  @media (max-width: $nav - 1) {
+    display: none;
+  }
+}
+
 .crumbChip {
   padding: 4px 10px;
   border-radius: 999px;
