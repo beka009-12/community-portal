@@ -61,19 +61,63 @@
     animation: fade 0.2s ease-out both;
   }
 
-  // Words over the buttons when both don't fit: a card, not a pill.
-  @media (max-width: $phone) {
-    bottom: max(8px, env(safe-area-inset-bottom));
-    width: 100%;
-    padding: 12px;
-    border-radius: 24px;
+  // A phone: still one line, over the bottom menu. The words get shorter
+  // and «Отменить» turns into its icon (.short, .undo).
+  @media (max-width: $nav - 1) {
+    bottom: calc(var(--bottom-nav) + 12px);
+    flex-wrap: nowrap;
+    gap: 12px;
+    padding: 6px 6px 6px 18px;
   }
 }
 
 // While it floats, a field reached by Tab or by typing scrolls up clear of
-// it instead of ending under it.
+// it instead of ending under it. On a phone it also lifts the admin's
+// switcher and the area toast over it (--save-bar).
 :root:has(.saveBarActive) {
-  scroll-padding-bottom: 104px;
+  scroll-padding-bottom: calc(var(--bottom-nav) + 104px);
+
+  @media (max-width: $nav - 1) {
+    --save-bar: 72px;
+  }
+}
+
+.short {
+  display: none;
+}
+
+.undo > svg {
+  display: none;
+}
+
+@media (max-width: $nav - 1) {
+  .long {
+    display: none;
+  }
+
+  .short {
+    display: inline;
+  }
+
+  // An icon in a 44px circle; its word stays for screen readers.
+  .undo {
+    position: relative;
+    width: 44px;
+    padding: 0;
+
+    > svg {
+      display: block;
+    }
+  }
+
+  .undoText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 .status {

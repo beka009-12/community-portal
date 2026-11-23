@@ -10,6 +10,7 @@ import { type Me, MePosition } from "@/src/api/generated/models";
 import Section from "@/src/components/dashboard/Section";
 import { PROFILE_FIELDS, parseProfile, type ProfileValues } from "@/src/lib/validation/account";
 import Field from "@/src/ui/form/Field";
+import { UndoIcon } from "@/src/ui/icons";
 import { FormSkeleton, LoadError } from "@/src/ui/form/LoadState";
 import form from "@/src/ui/form/form.module.scss";
 import Select from "@/src/ui/Select";
@@ -92,7 +93,20 @@ const ProfileFields: FC<IProfileFieldsProps> = ({ me }) => {
     }
   };
 
-  const status = pending ? "Сохраняем…" : dirty ? "Есть несохранённые изменения" : saved ? "Сохранено" : "";
+  // A phone's pill has room for the short words only (the other is hidden,
+  // so the status reads once).
+  const status = pending ? (
+    "Сохраняем…"
+  ) : dirty ? (
+    <>
+      <span className={scss.long}>Есть несохранённые изменения</span>
+      <span className={scss.short}>Не сохранено</span>
+    </>
+  ) : saved ? (
+    "Сохранено"
+  ) : (
+    ""
+  );
 
   return (
     <form ref={formRef} className={scss.ProfileForm} onSubmit={handleSubmit} onInput={handleInput} noValidate>
@@ -150,8 +164,9 @@ const ProfileFields: FC<IProfileFieldsProps> = ({ me }) => {
         {(dirty || pending) && (
           <div className={scss.saveActions}>
             {!pending && (
-              <button type="button" className={`${form.button} ${form.buttonGhost}`} onClick={handleReset}>
-                Отменить
+              <button type="button" className={`${form.button} ${form.buttonGhost} ${scss.undo}`} onClick={handleReset}>
+                <UndoIcon />
+                <span className={scss.undoText}>Отменить</span>
               </button>
             )}
             <button type="submit" className={form.button} disabled={pending} aria-busy={pending}>
