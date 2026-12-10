@@ -79,7 +79,7 @@ const UserRole: FC<IUserRoleProps> = ({ user, onChanged }) => {
               <li>управление командами, проектами и заявками клиентов;</li>
               <li>назначение и снятие администраторов, в том числе вас.</li>
             </ul>
-            {!user.show_on_showcase && <p>Карточка скроется с витрины, пока вы не включите показ в блоке «Витрина».</p>}
+            {!user.show_on_showcase && <p>Карточка скроется с витрины, пока {login} не включит показ в своём профиле.</p>}
           </div>
         )}
         <div className={form.actions} data-actions>

@@ -161,7 +161,7 @@ const ProjectAdminView: FC<IProjectAdminViewProps> = ({ id }) => {
             members.length > 0 ? `${members.length} ${plural(members.length, "участник", "участника", "участников")}` : undefined
           }
           action={
-            <button type="button" className={`${form.smallButton} ${form.smallText}`} onClick={() => setRoster(true)}>
+            <button type="button" className={`${form.smallButton} ${form.smallText} ${form.smallFlush}`} onClick={() => setRoster(true)}>
               <PencilIcon />
               Изменить
             </button>

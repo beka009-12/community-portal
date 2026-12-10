@@ -83,7 +83,9 @@ const TeamRow: FC<ITeamTableRow> = ({ team, detail, loading }) => {
       <span className={`${scss.cell} ${scss.people}`}>
         <span className={scss.label}>Участники</span>
         {count === 0 ? (
-          <span className={scss.none}>Нет</span>
+          <span className={scss.none}>
+            Нет<span className={scss.srOnly}>&nbsp;участников</span>
+          </span>
         ) : (
           <span className={scss.value}>
             <b className={scss.number}>{count}</b>

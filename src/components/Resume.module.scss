@@ -10,7 +10,7 @@ $wide: 1180px;
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  column-gap: 32px;
+  column-gap: 20px;
   align-items: start;
 
   @media (min-width: $wide) {

@@ -31,7 +31,7 @@
 
   @media (hover: hover) {
     &:hover:not(:disabled) {
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
     }
   }
 
@@ -45,7 +45,7 @@
 
 // Scrolls on its own, so the button under it stays in the dialog. The next
 // row peeks past the edge: there's more below. The padding keeps the focus
-// ring and the hover ring inside the scrolling box.
+// ring inside the scrolling box.
 .pickList {
   max-height: min(400px, 45dvh);
   margin: -4px;
@@ -61,7 +61,7 @@
 
   @media (hover: hover) {
     &:hover {
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
     }
   }
 
@@ -277,7 +277,7 @@
 .cardLink {
   @media (hover: hover) {
     &:hover {
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
     }
   }
 }

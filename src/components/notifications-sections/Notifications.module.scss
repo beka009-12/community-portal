@@ -31,12 +31,11 @@ $wide: 1180px;
 }
 
 .row {
-  position: relative;
   display: flex;
   align-items: flex-start;
   gap: 12px;
   width: 100%;
-  padding: 12px 12px 12px 26px;
+  padding: 12px;
   border-radius: var(--radius-item);
   --note-bg: var(--surface);
   background: transparent;
@@ -47,12 +46,12 @@ $wide: 1180px;
 
   @media (hover: hover) {
     &:hover {
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
     }
   }
 }
 
-// Unread: tinted, with a dot in the margin (NotificationSummary).
+// Unread: tinted, with a dot at the end of the name (NotificationSummary).
 .unread {
   --note-bg: var(--accent-soft);
   background: var(--note-bg);
@@ -60,6 +59,7 @@ $wide: 1180px;
 
 .selected,
 .selected:hover {
+  --ring-wash: transparent;
   box-shadow: inset 0 0 0 2px var(--accent-mark);
 }
 

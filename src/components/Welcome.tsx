@@ -205,7 +205,7 @@ const Welcome: FC = () => {
               Внутренний сайт сообщества Motion IT
             </span>
             <h1 className={scss.title}>
-              Рабочее пространство участников Motion&nbsp;Community
+              Рабочее пространство участников Motion Community
             </h1>
             <p className={scss.lead}>
               Здесь разработчики и дизайнеры сообщества ведут свой профиль и

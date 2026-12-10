@@ -204,7 +204,7 @@
 
   @media (hover: hover) {
     &:hover:not(:disabled) {
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
       color: var(--text);
     }
   }
@@ -260,9 +260,11 @@
   background: var(--fill);
   color: var(--text);
 
+  // The fill is repeated: .button's hover would put the accent under --text.
   @media (hover: hover) {
     &:hover:not(:disabled) {
-      box-shadow: var(--hover-ring);
+      background: var(--fill);
+      @include hover-wash;
     }
   }
 }
@@ -307,7 +309,7 @@
 
   @media (hover: hover) {
     &:hover:not(:disabled) {
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
     }
   }
 
@@ -329,18 +331,26 @@
 
   @media (hover: hover) {
     &:hover:not(:disabled) {
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
       color: var(--text);
     }
   }
 }
 
+// At the end of a card's title row: the label, not the unseen padding, ends
+// at the card's inset.
+.smallFlush {
+  margin-inline-end: -14px;
+}
+
+// These three have a hover fill of their own, without .smallButton's wash.
 .smallDanger {
   color: var(--danger);
 
   @media (hover: hover) {
     &:hover:not(:disabled) {
       background: var(--surface-3);
+      box-shadow: none;
     }
   }
 }
@@ -353,6 +363,7 @@
   @media (hover: hover) {
     &:hover:not(:disabled) {
       background: var(--accent-hover);
+      box-shadow: none;
     }
   }
 }
@@ -364,6 +375,7 @@
   @media (hover: hover) {
     &:hover:not(:disabled) {
       background: var(--danger);
+      box-shadow: none;
       opacity: 0.9;
     }
   }

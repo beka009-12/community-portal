@@ -59,7 +59,7 @@
 
   @media (hover: hover) {
     &:hover > span {
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
     }
   }
 

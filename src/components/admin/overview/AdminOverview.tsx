@@ -162,8 +162,8 @@ const AdminOverview: FC = () => {
             {requests.map((request) => (
               <li key={request.id ?? request.title}>
                 <Link href={`/admin/requests/${request.id}`} className={kit.attentionRow}>
-                  <span className={`${kit.rowText} ${scss.wraps}`}>
-                    <b className={scss.title}>{request.title}</b>
+                  <span className={kit.rowText}>
+                    <b>{request.title}</b>
                     <small>{[request.company, request.created_at ? formatDay(request.created_at) : ""].filter(Boolean).join(", ")}</small>
                   </span>
                   {request.status && (

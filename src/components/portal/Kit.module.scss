@@ -18,7 +18,20 @@ $wide: 1180px;
   justify-content: space-between;
   gap: 16px 24px;
   margin-bottom: 20px;
-  padding: 4px 4px 0;
+  padding-top: 4px;
+
+  // The date and the button beside it: one row of pills.
+  &:has(.titleRow) {
+    column-gap: 8px;
+  }
+}
+
+// Bare text steps in from the cards' round corners; pills and buttons in the
+// header keep to the cards' edges.
+.crumb,
+.title,
+.description {
+  padding-inline-start: 4px;
 }
 
 .headerText {
@@ -160,7 +173,7 @@ a.crumb {
 // Side by side, both cards as tall as the taller one.
 .pair {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 0 16px;
 }
 
@@ -465,7 +478,7 @@ $identity-inset: 10px;
     padding: 10px 10px 12px;
 
     .identityTile > & {
-      padding: 0 10px 0 0;
+      padding: 6px 10px 6px 0;
     }
   }
 }
@@ -528,8 +541,10 @@ $identity-inset: 10px;
   color: var(--on-accent);
 }
 
+// On a card. In a grey row the row sets --tag-quiet, or the pill melts into
+// it and only its padding is left.
 .tagQuiet {
-  background: var(--surface-2);
+  background: var(--tag-quiet, var(--surface-2));
   color: var(--text-2);
 }
 
@@ -545,6 +560,17 @@ $identity-inset: 10px;
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: 16px;
   margin-bottom: 16px;
+
+  // Four: in one row or two by two, never three and one. Under 728px (four
+  // of 170px and the gaps) the middle value is huge, so a column takes half.
+  @media (min-width: $nav) {
+    &:has(> :nth-child(4):last-child) {
+      grid-template-columns: repeat(
+        auto-fit,
+        minmax(clamp(25% - 12px, (728px - 100%) * 999, 50% - 8px), 1fr)
+      );
+    }
+  }
 
   // Two by two on a phone, not four full-width cards one under another; an
   // odd last one takes the whole row.
@@ -682,7 +708,7 @@ $identity-inset: 10px;
 
   @media (hover: hover) {
     &:hover {
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
       color: var(--text);
     }
   }
@@ -766,7 +792,8 @@ $identity-inset: 10px;
     list-style: none;
   }
 
-  li + li {
+  // The rows only: the pager under them is a list too.
+  > ul > li + li {
     border-top: 1px solid var(--line);
   }
 }
@@ -782,7 +809,7 @@ $identity-inset: 10px;
 
   @media (hover: hover) {
     &:hover {
-      background: var(--surface-2);
+      @include hover-wash;
     }
   }
 }
@@ -852,16 +879,53 @@ $identity-inset: 10px;
   display: flex;
   flex: 0 0 136px;
   justify-content: flex-end;
-
-  @media (max-width: $phone) {
-    flex-basis: auto;
-  }
 }
 
 .chevron {
   display: inline-flex;
   flex: none;
   color: var(--muted);
+}
+
+// A phone has no room for the tag beside the name: it goes under it, as in
+// the members' lists (Membership.module.scss).
+@media (max-width: $phone) {
+  .row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "avatar text chevron"
+      "avatar tag chevron";
+    align-content: center;
+    row-gap: 0;
+
+    > .avatar {
+      grid-area: avatar;
+    }
+
+    > .rowText {
+      grid-area: text;
+
+      b,
+      small {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+    }
+
+    > .chevron {
+      grid-area: chevron;
+    }
+  }
+
+  .row > .rowTag {
+    grid-area: tag;
+    justify-content: flex-start;
+
+    &:not(:empty) {
+      margin-top: 6px;
+    }
+  }
 }
 
 .rowsFooter {
@@ -893,6 +957,11 @@ $identity-inset: 10px;
 // A phone: one row, a card and the edge of the next, snapping card by card,
 // edge to edge of the screen. The dots under it are CoverCarousel's.
 .coversCarousel {
+  // Its dots come last, so .covers:last-child misses it.
+  @media (min-width: $nav) {
+    margin-bottom: 0;
+  }
+
   @media (max-width: $nav - 1) {
     display: flex;
     gap: 12px;
@@ -963,7 +1032,7 @@ $identity-inset: 10px;
 
   @media (hover: hover) {
     &:hover {
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
     }
   }
 }
@@ -997,6 +1066,11 @@ $identity-inset: 10px;
   position: absolute;
   top: 10px;
   left: 10px;
+
+  // No picture: the cover is the tag's own white.
+  .coverImage:not(:has(img)) > & {
+    background: var(--fill);
+  }
 }
 
 .coverBody {
@@ -1042,6 +1116,10 @@ $identity-inset: 10px;
 
   > div:first-child {
     padding-top: 0;
+  }
+
+  > div:last-child {
+    padding-bottom: 0;
   }
 
   dt {
@@ -1229,6 +1307,7 @@ $identity-inset: 10px;
 }
 
 .attentionRow {
+  --tag-quiet: var(--fill-alt);
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1240,7 +1319,7 @@ $identity-inset: 10px;
 
   @media (hover: hover) {
     &:hover {
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
     }
   }
 
@@ -1252,6 +1331,21 @@ $identity-inset: 10px;
   small {
     font-size: 12px;
     color: var(--muted);
+  }
+
+  // Wraps instead of hiding behind the tag or the count.
+  .rowText > * {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+// In a grey row: --accent-soft all but vanishes there, and the letters look
+// pushed in from the row's edge.
+.attentionRow,
+.team {
+  > .avatar {
+    background: var(--accent-tint);
   }
 }
 
@@ -1340,7 +1434,7 @@ $identity-inset: 10px;
 
   @media (hover: hover) {
     &:hover {
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
     }
   }
 }
@@ -1369,7 +1463,7 @@ $identity-inset: 10px;
 
   @media (hover: hover) {
     &:hover {
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
     }
   }
 }
@@ -1504,7 +1598,7 @@ $identity-inset: 10px;
 
   @media (hover: hover) {
     &:hover:not(:disabled) {
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
       color: var(--text);
     }
   }
@@ -1539,7 +1633,9 @@ $identity-inset: 10px;
   overflow: hidden;
   border-radius: 50%;
   background: var(--accent-tint);
-  box-shadow: 0 0 0 2px var(--surface);
+  box-shadow:
+    0 0 0 2px var(--ring-wash, transparent),
+    0 0 0 2px var(--surface);
   color: var(--on-tint);
   font-size: 11px;
   font-weight: 700;

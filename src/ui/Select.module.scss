@@ -1,3 +1,5 @@
+@use "../styles/portal" as *;
+
 // The button looks like the field or pill it replaces; the list is one
 // look for both.
 
@@ -68,7 +70,7 @@
 
   @media (hover: hover) {
     &:hover:not(:disabled) {
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
       color: var(--text);
     }
   }
@@ -148,12 +150,12 @@
 
   &:focus-visible {
     outline: none;
-    box-shadow: var(--hover-ring);
+    box-shadow: inset 0 0 0 2px var(--text);
   }
 
   @media (hover: hover) {
     &:hover {
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
     }
   }
 

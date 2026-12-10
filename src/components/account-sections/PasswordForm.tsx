@@ -58,8 +58,14 @@ const PasswordForm: FC = () => {
 
   return (
     <>
-      <button type="button" className={`${scss.button} ${scss.buttonGhost}`} onClick={() => setOpen(true)}>
-        Сменить пароль
+      <button
+        type="button"
+        className={`${scss.button} ${scss.buttonGhost}`}
+        aria-haspopup="dialog"
+        aria-label="Сменить пароль"
+        onClick={() => setOpen(true)}
+      >
+        Сменить
       </button>
       <Dialog
         open={open}

@@ -4,8 +4,11 @@ import { type FC, useState, useTransition } from "react";
 import { logout } from "@/src/actions/auth";
 import { toFormFailure } from "@/src/api/errors";
 import { useMeDelete, useMeRead } from "@/src/api/generated/endpoints/me/me";
+import SettingRow from "@/src/components/dashboard/SettingRow";
 import Dialog from "@/src/ui/Dialog";
 import scss from "@/src/ui/form/form.module.scss";
+
+const TITLE = "Удаление аккаунта";
 
 // Asks in a dialog, which says what goes with the account: the row itself
 // is a title and a button (spec 2026-11-23).
@@ -19,7 +22,7 @@ const DeleteAccount: FC = () => {
 
   // The admin account keeps the whole cabinet running: it isn't removed from here.
   if (me.data?.role === "Admin") {
-    return <p className={scss.hint}>Аккаунт администратора удалить нельзя.</p>;
+    return <SettingRow inline title={TITLE} description="Недоступно администратору." />;
   }
 
   const close = () => {
@@ -43,15 +46,16 @@ const DeleteAccount: FC = () => {
   };
 
   return (
-    <>
+    <SettingRow inline title={TITLE}>
       <button
         type="button"
         className={`${scss.button} ${scss.buttonDanger}`}
         disabled={me.isPending}
         aria-haspopup="dialog"
+        aria-label="Удалить аккаунт"
         onClick={() => setOpen(true)}
       >
-        Удалить аккаунт
+        Удалить
       </button>
       <Dialog
         open={open}
@@ -81,7 +85,7 @@ const DeleteAccount: FC = () => {
           </button>
         </div>
       </Dialog>
-    </>
+    </SettingRow>
   );
 };
 
