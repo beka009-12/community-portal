@@ -204,7 +204,7 @@
 
   @media (hover: hover) {
     &:hover:not(:disabled) {
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
       color: var(--text);
     }
   }
@@ -264,7 +264,7 @@
   @media (hover: hover) {
     &:hover:not(:disabled) {
       background: var(--fill);
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
     }
   }
 }
@@ -309,7 +309,7 @@
 
   @media (hover: hover) {
     &:hover:not(:disabled) {
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
     }
   }
 
@@ -331,18 +331,20 @@
 
   @media (hover: hover) {
     &:hover:not(:disabled) {
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
       color: var(--text);
     }
   }
 }
 
+// These three have a hover fill of their own, without .smallButton's wash.
 .smallDanger {
   color: var(--danger);
 
   @media (hover: hover) {
     &:hover:not(:disabled) {
       background: var(--surface-3);
+      box-shadow: none;
     }
   }
 }
@@ -355,6 +357,7 @@
   @media (hover: hover) {
     &:hover:not(:disabled) {
       background: var(--accent-hover);
+      box-shadow: none;
     }
   }
 }
@@ -366,6 +369,7 @@
   @media (hover: hover) {
     &:hover:not(:disabled) {
       background: var(--danger);
+      box-shadow: none;
       opacity: 0.9;
     }
   }

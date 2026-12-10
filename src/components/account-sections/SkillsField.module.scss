@@ -110,7 +110,7 @@
 
   @media (hover: hover) {
     &:hover {
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
     }
   }
 
@@ -146,7 +146,7 @@
 
   @media (hover: hover) {
     &:hover {
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
       color: var(--text);
     }
   }

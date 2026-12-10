@@ -32,7 +32,7 @@
 
   @media (hover: hover) {
     &:hover {
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
     }
   }
 
@@ -145,7 +145,7 @@
 
   @media (hover: hover) {
     &:hover {
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
     }
   }
 
@@ -275,7 +275,7 @@ button.addRowPhone {
 
   @media (hover: hover) {
     &:hover::after {
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
     }
   }
 

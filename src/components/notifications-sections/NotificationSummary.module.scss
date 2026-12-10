@@ -40,7 +40,9 @@
   height: 20px;
   border-radius: 50%;
   background: var(--inverse);
-  box-shadow: 0 0 0 3px var(--note-bg, var(--surface));
+  box-shadow:
+    0 0 0 3px var(--ring-wash, transparent),
+    0 0 0 3px var(--note-bg, var(--surface));
   color: var(--on-inverse);
 
   svg {

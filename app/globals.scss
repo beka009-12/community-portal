@@ -251,8 +251,11 @@ $accents: (
   // The glow around a focused field.
   @if $theme == light {
     --focus-ring: #{color.change(map.get($tokens, accent), $alpha: 0.3)};
+    // Accent text on a hovered row (on-wash in _portal.scss).
+    --accent-on-wash: #{color.mix(black, map.get($tokens, accent-text), 18%)};
   } @else {
     --focus-ring: #{color.change(map.get($tokens, accent-mark), $alpha: 0.35)};
+    --accent-on-wash: #{map.get($tokens, accent-text)};
   }
 }
 
@@ -271,6 +274,10 @@ $accents: (
   // and fields have no borders.
   --line: #e3e7ed;
   --line-strong: #cfd5dd;
+  // Laid over a quiet control under the pointer (hover-wash in
+  // _portal.scss). Slate, not a thinned black, which looked dirty on white;
+  // any lighter and a white pill melts into the grey page.
+  --wash: rgba(60, 84, 116, 0.16);
 }
 
 @mixin dark-neutrals {
@@ -283,6 +290,7 @@ $accents: (
   --muted: #95a0ad;
   --line: #2a323c;
   --line-strong: #3a434e;
+  --wash: rgba(238, 242, 246, 0.08);
 }
 
 @mixin dark-tokens {
@@ -298,6 +306,7 @@ $accents: (
   // reach, so neither shouts over the other.
   --success: #62ce85;
   --danger: #ec9c92;
+  --danger-on-wash: #ec9c92;
   --danger-bg: #2c1715;
 
   --shadow: rgba(0, 0, 0, 0.6);
@@ -314,13 +323,6 @@ $accents: (
   @include light-neutrals;
 
   @include accent-tokens("ultramarine", light);
-  // A quiet control (pill, row, card, ghost button) under the pointer: a
-  // ring, the fill stays. A tint on hover melted into the white (user,
-  // 2026-10-28). Neutral, not the member's colour: black on the light
-  // theme, white on the dark one (user, 2026-11-23). Declared once: var()
-  // resolves on <html>, where the theme lives.
-  --hover-ring: inset 0 0 0 2px var(--text);
-
   // The contrasting block: dark on the light theme, light on the dark one.
   --inverse: #0f1720;
   --on-inverse: #ffffff;
@@ -341,6 +343,7 @@ $accents: (
 
   --success: #1f7a3f;
   --danger: #c8281e;
+  --danger-on-wash: #a51d14;
   --danger-bg: #fdefed;
 
   --shadow: rgba(15, 23, 32, 0.22);

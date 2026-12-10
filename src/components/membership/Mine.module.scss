@@ -63,7 +63,7 @@ $inset: 10px;
 
   @media (hover: hover) {
     &:hover {
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
     }
   }
 
@@ -175,7 +175,7 @@ $inset: 10px;
 
   @media (hover: hover) {
     &:hover {
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
     }
   }
 }

@@ -33,7 +33,7 @@
 
   @media (hover: hover) {
     &:hover:not(:disabled) {
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
     }
   }
 
@@ -89,7 +89,7 @@
   @media (hover: hover) {
     &:hover {
       color: var(--text);
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
     }
   }
 }

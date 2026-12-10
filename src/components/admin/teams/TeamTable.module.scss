@@ -60,7 +60,7 @@ $wide: 1200px;
 
   @media (hover: hover) {
     &:hover {
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
     }
   }
 

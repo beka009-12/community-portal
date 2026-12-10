@@ -83,14 +83,6 @@ $wide: 1180px;
   box-shadow: 0 0 0 1px var(--image-edge);
   font-family: var(--font-body);
   cursor: zoom-in;
-  transition: box-shadow 0.2s ease;
-
-  // Neutral like every hover ring (--hover-ring), outside the page's edge.
-  @media (hover: hover) {
-    &:hover {
-      box-shadow: 0 0 0 2px var(--text);
-    }
-  }
 }
 
 .page {
@@ -143,12 +135,6 @@ $wide: 1180px;
   background: var(--surface);
   box-shadow: none;
   cursor: default;
-
-  @media (hover: hover) {
-    &:hover {
-      box-shadow: none;
-    }
-  }
 }
 
 // A white card: buttons in it go grey.

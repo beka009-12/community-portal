@@ -220,7 +220,7 @@ $split: 960px;
 
   @media (hover: hover) {
     &:hover {
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
     }
   }
 }

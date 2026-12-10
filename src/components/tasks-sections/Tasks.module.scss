@@ -69,7 +69,7 @@
 
   @media (hover: hover) {
     &:hover {
-      box-shadow: inset 0 0 0 1.5px var(--accent);
+      @include hover-wash;
     }
   }
 }
@@ -490,9 +490,10 @@ $mine-tile: 20px;
   // The box the title's link stretches over: see .mineLink.
   tbody tr {
     position: relative;
+    z-index: 0;
   }
 
-  // Hairlines between rows. The hovered row's ring is its own edge.
+  // Hairlines between rows. The hovered row's tone is its own edge.
   tbody tr + tr td {
     border-top: 1px solid var(--line);
   }
@@ -501,6 +502,23 @@ $mine-tile: 20px;
     tbody tr:hover td,
     tbody tr:hover + tr td {
       border-top-color: transparent;
+    }
+
+    // Only rows with a link open something. The wash is a box of its own:
+    // a table row can't be rounded, and the link's box lies over the labels.
+    // From the title's cell: on the row itself it would count as a cell and
+    // push the columns.
+    tbody tr:hover:has(.mineLink) {
+      @include on-wash;
+
+      > .mineTitle::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: var(--radius-item);
+        background: var(--wash);
+      }
     }
   }
 }
@@ -548,7 +566,7 @@ $mine-tile: 20px;
   -webkit-line-clamp: 2;
 
   // Stretched over the row (the nearest positioned box): the whole row opens
-  // the task, and the ring and focus mark the row, not just the title.
+  // the task, and hover and focus mark the row, not just the title.
   &::after {
     content: "";
     position: absolute;
@@ -562,12 +580,6 @@ $mine-tile: 20px;
 
   &:focus-visible::after {
     outline: 2px solid var(--accent-text);
-  }
-
-  @media (hover: hover) {
-    tr:hover > td > &::after {
-      box-shadow: var(--hover-ring);
-    }
   }
 }
 

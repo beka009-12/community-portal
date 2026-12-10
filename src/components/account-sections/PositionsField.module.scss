@@ -1,3 +1,5 @@
+@use "../../styles/portal" as *;
+
 // Same as a field's <label>: the group of toggles has no single control to point at.
 .label {
   font-size: 14px;
@@ -34,7 +36,7 @@
 
   @media (hover: hover) {
     &:hover {
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
       color: var(--text);
     }
   }
@@ -60,4 +62,10 @@
   font-size: 12px;
   font-weight: 500;
   opacity: 0.75;
+
+  @media (hover: hover) {
+    .option:hover > & {
+      opacity: 1;
+    }
+  }
 }

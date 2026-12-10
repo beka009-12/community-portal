@@ -110,12 +110,11 @@
   font-family: var(--font-body);
   text-align: left;
   cursor: pointer;
-  transition: box-shadow 0.15s ease;
 
   // The chosen one keeps its ring under the pointer.
   @media (hover: hover) {
     &:not([aria-pressed="true"]):hover {
-      box-shadow: var(--hover-ring);
+      @include hover-wash;
     }
   }
 
