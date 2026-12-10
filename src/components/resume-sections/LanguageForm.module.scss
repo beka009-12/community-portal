@@ -57,8 +57,10 @@
       color 0.15s ease;
   }
 
-  &:hover > span {
-    box-shadow: var(--hover-ring);
+  @media (hover: hover) {
+    &:hover > span {
+      box-shadow: var(--hover-ring);
+    }
   }
 
   input:checked + span {

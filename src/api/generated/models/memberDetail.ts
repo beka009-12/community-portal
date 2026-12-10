@@ -8,6 +8,7 @@ import type { Certificate } from './certificate';
 import type { Education } from './education';
 import type { Language } from './language';
 import type { MemberDetailPositionsItem } from './memberDetailPositionsItem';
+import type { MemberDetailRole } from './memberDetailRole';
 import type { MemberProject } from './memberProject';
 import type { MemberTeam } from './memberTeam';
 import type { WorkExperience } from './workExperience';
@@ -20,6 +21,7 @@ export interface MemberDetail {
   last_name?: string;
   /** @nullable */
   readonly avatar?: string | null;
+  role?: MemberDetailRole;
   bio?: string;
   /** @minLength 1 */
   readonly position?: string;

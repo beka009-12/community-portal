@@ -108,8 +108,10 @@
   background: var(--accent);
   color: var(--on-accent);
 
-  &:hover {
-    background: var(--accent-hover);
+  @media (hover: hover) {
+    &:hover {
+      background: var(--accent-hover);
+    }
   }
 }
 
@@ -118,7 +120,9 @@
   color: var(--text);
   cursor: pointer;
 
-  &:hover {
-    box-shadow: var(--hover-ring);
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: var(--hover-ring);
+    }
   }
 }

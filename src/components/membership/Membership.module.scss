@@ -29,8 +29,10 @@
   cursor: pointer;
   transition: background-color 0.2s ease;
 
-  &:hover:not(:disabled) {
-    box-shadow: var(--hover-ring);
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      box-shadow: var(--hover-ring);
+    }
   }
 
   &:disabled {

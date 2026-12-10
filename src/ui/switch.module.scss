@@ -1,0 +1,69 @@
+// The label is the 44px target around a 28px track.
+.Switch {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  input {
+    position: relative;
+    width: 48px;
+    height: 28px;
+    border: 2px solid var(--muted);
+    border-radius: 999px;
+    background: var(--fill);
+    appearance: none;
+    cursor: inherit;
+    transition:
+      background-color 0.15s ease-out,
+      border-color 0.15s ease-out;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--muted);
+      transition: background-color 0.15s ease-out;
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition:
+          background-color 0.15s ease-out,
+          translate 0.15s ease-out;
+      }
+    }
+
+    &:checked {
+      border-color: var(--accent-mark);
+      background: var(--accent-mark);
+
+      &::before {
+        background: var(--surface);
+        translate: 20px 0;
+      }
+    }
+
+    &[aria-busy="true"] {
+      opacity: 0.7;
+      cursor: progress;
+    }
+  }
+
+  // Forced colours drop the fills that tell on from off: the system's own
+  // checkbox instead.
+  @media (forced-colors: active) {
+    input {
+      width: 24px;
+      height: 24px;
+      appearance: auto;
+
+      &::before {
+        content: none;
+      }
+    }
+  }
+}

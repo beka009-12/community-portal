@@ -1,9 +1,8 @@
 "use client";
 
 import type { FC } from "react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import { toError, toFormFailure } from "@/src/api/errors";
-import { getUsersListQueryKey, getUsersReadQueryKey } from "@/src/api/generated/endpoints/users/users";
 import type { UserDetail } from "@/src/api/generated/models";
 import { patchUser } from "@/src/api/users";
 import Section from "@/src/components/dashboard/Section";
@@ -13,6 +12,7 @@ import form from "@/src/ui/form/form.module.scss";
 import PasswordReset from "./PasswordReset";
 import UserDelete from "./UserDelete";
 import UserRole from "./UserRole";
+import { useRefreshUser } from "./use-refresh-user";
 
 interface IUserAccessProps {
   user: UserDetail & { id: number };
@@ -20,15 +20,9 @@ interface IUserAccessProps {
 
 // What only the admin does to someone else's account.
 const UserAccess: FC<IUserAccessProps> = ({ user }) => {
-  const queryClient = useQueryClient();
+  const refresh = useRefreshUser(user.id);
   const access = useMutation({ mutationFn: (isActive: boolean) => patchUser(user.id, { is_active: isActive }) });
   const blocked = user.is_active === false;
-
-  const refresh = () =>
-    Promise.all([
-      queryClient.invalidateQueries({ queryKey: getUsersReadQueryKey(user.id) }),
-      queryClient.invalidateQueries({ queryKey: getUsersListQueryKey() }),
-    ]);
 
   const block = async () => {
     try {

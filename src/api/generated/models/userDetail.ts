@@ -30,5 +30,6 @@ export interface UserDetail {
   readonly status?: UserDetailStatus;
   /** Отметьте, если пользователь должен считаться активным. Уберите эту отметку вместо удаления учётной записи. */
   is_active?: boolean;
+  show_on_showcase?: boolean;
   readonly created_at?: string;
 }

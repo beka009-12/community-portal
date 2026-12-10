@@ -173,9 +173,11 @@
     }
   }
 
-  &:hover span {
-    box-shadow: var(--hover-ring);
-    color: var(--text);
+  @media (hover: hover) {
+    &:hover span {
+      box-shadow: var(--hover-ring);
+      color: var(--text);
+    }
   }
 
   input:checked + span {
@@ -273,8 +275,10 @@
   font-weight: 600;
   cursor: pointer;
 
-  &:hover {
-    box-shadow: var(--hover-ring);
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: var(--hover-ring);
+    }
   }
 
   &:focus-visible {
