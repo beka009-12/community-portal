@@ -853,16 +853,53 @@ $identity-inset: 10px;
   display: flex;
   flex: 0 0 136px;
   justify-content: flex-end;
-
-  @media (max-width: $phone) {
-    flex-basis: auto;
-  }
 }
 
 .chevron {
   display: inline-flex;
   flex: none;
   color: var(--muted);
+}
+
+// A phone has no room for the tag beside the name: it goes under it, as in
+// the members' lists (Membership.module.scss).
+@media (max-width: $phone) {
+  .row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "avatar text chevron"
+      "avatar tag chevron";
+    align-content: center;
+    row-gap: 0;
+
+    > .avatar {
+      grid-area: avatar;
+    }
+
+    > .rowText {
+      grid-area: text;
+
+      b,
+      small {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+    }
+
+    > .chevron {
+      grid-area: chevron;
+    }
+  }
+
+  .row > .rowTag {
+    grid-area: tag;
+    justify-content: flex-start;
+
+    &:not(:empty) {
+      margin-top: 6px;
+    }
+  }
 }
 
 .rowsFooter {
