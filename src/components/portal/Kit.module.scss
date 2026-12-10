@@ -766,7 +766,8 @@ $identity-inset: 10px;
     list-style: none;
   }
 
-  li + li {
+  // The rows only: the pager under them is a list too.
+  > ul > li + li {
     border-top: 1px solid var(--line);
   }
 }
