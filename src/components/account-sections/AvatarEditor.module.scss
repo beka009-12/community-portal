@@ -107,9 +107,11 @@ $frame: 320px;
   transition-duration: 150ms;
   transition-timing-function: ease-out;
 
-  &:hover:not(:disabled) {
-    background: var(--fill);
-    color: var(--text);
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background: var(--fill);
+      color: var(--text);
+    }
   }
 
   &:disabled {

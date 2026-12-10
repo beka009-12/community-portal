@@ -22,8 +22,10 @@
   text-align: left;
   cursor: pointer;
 
-  &:hover {
-    box-shadow: var(--hover-ring);
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: var(--hover-ring);
+    }
   }
 }
 
@@ -82,8 +84,10 @@
   color: var(--muted);
   transition: color 0.15s ease;
 
-  .row:hover & {
-    color: var(--text);
+  @media (hover: hover) {
+    .row:hover & {
+      color: var(--text);
+    }
   }
 }
 

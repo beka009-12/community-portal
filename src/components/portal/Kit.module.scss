@@ -268,8 +268,10 @@ a.crumb {
     background: var(--surface);
     color: var(--text);
 
-    &:hover:not(:disabled) {
-      background: var(--surface-2);
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        background: var(--surface-2);
+      }
     }
   }
 }
@@ -678,9 +680,11 @@ $identity-inset: 10px;
   font-weight: 600;
   cursor: pointer;
 
-  &:hover {
-    box-shadow: var(--hover-ring);
-    color: var(--text);
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: var(--hover-ring);
+      color: var(--text);
+    }
   }
 
   &[aria-pressed="true"] {
@@ -776,8 +780,10 @@ $identity-inset: 10px;
   border-radius: var(--radius-item);
   color: var(--text);
 
-  &:hover {
-    background: var(--surface-2);
+  @media (hover: hover) {
+    &:hover {
+      background: var(--surface-2);
+    }
   }
 }
 
@@ -955,8 +961,10 @@ $identity-inset: 10px;
   background: var(--fill);
   color: var(--text);
 
-  &:hover {
-    box-shadow: var(--hover-ring);
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: var(--hover-ring);
+    }
   }
 }
 
@@ -1053,8 +1061,10 @@ $identity-inset: 10px;
   a {
     color: var(--accent-text);
 
-    &:hover {
-      text-decoration: underline;
+    @media (hover: hover) {
+      &:hover {
+        text-decoration: underline;
+      }
     }
   }
 }
@@ -1095,8 +1105,10 @@ $identity-inset: 10px;
   font-weight: 600;
   color: var(--accent-text);
 
-  &:hover {
-    color: var(--text);
+  @media (hover: hover) {
+    &:hover {
+      color: var(--text);
+    }
   }
 }
 
@@ -1109,8 +1121,10 @@ $identity-inset: 10px;
   border-radius: 50%;
   color: var(--text);
 
-  &:hover {
-    background: var(--fill);
+  @media (hover: hover) {
+    &:hover {
+      background: var(--fill);
+    }
   }
 }
 
@@ -1224,8 +1238,10 @@ $identity-inset: 10px;
   background: var(--fill);
   color: var(--text);
 
-  &:hover {
-    box-shadow: var(--hover-ring);
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: var(--hover-ring);
+    }
   }
 
   b {
@@ -1322,8 +1338,10 @@ $identity-inset: 10px;
   color: var(--text);
   overflow-wrap: anywhere;
 
-  &:hover {
-    box-shadow: var(--hover-ring);
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: var(--hover-ring);
+    }
   }
 }
 
@@ -1349,8 +1367,10 @@ $identity-inset: 10px;
   background: var(--note-bg);
   color: var(--text);
 
-  &:hover {
-    box-shadow: var(--hover-ring);
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: var(--hover-ring);
+    }
   }
 }
 

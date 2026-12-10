@@ -45,8 +45,10 @@ $wide: 1180px;
   text-align: left;
   cursor: pointer;
 
-  &:hover {
-    box-shadow: var(--hover-ring);
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: var(--hover-ring);
+    }
   }
 }
 

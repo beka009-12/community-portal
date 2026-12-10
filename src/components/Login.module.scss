@@ -218,8 +218,10 @@ $split: 960px;
   font-size: 15px;
   font-weight: 500;
 
-  &:hover {
-    box-shadow: var(--hover-ring);
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: var(--hover-ring);
+    }
   }
 }
 

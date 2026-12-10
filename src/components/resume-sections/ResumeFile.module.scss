@@ -86,8 +86,10 @@ $wide: 1180px;
   transition: box-shadow 0.2s ease;
 
   // Neutral like every hover ring (--hover-ring), outside the page's edge.
-  &:hover {
-    box-shadow: 0 0 0 2px var(--text);
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: 0 0 0 2px var(--text);
+    }
   }
 }
 
@@ -142,8 +144,10 @@ $wide: 1180px;
   box-shadow: none;
   cursor: default;
 
-  &:hover {
-    box-shadow: none;
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: none;
+    }
   }
 }
 
