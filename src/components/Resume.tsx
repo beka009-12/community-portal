@@ -14,7 +14,7 @@ const Resume: FC = () => {
       <PortalHeader
         area="account"
         title="Резюме"
-        description="Клиенты видят его на вашей странице на витрине, когда профиль заполнен."
+        description="Клиенты видят его на вашей странице, пока вы на витрине."
       />
       <div className={scss.layout}>
         <ResumeFile />

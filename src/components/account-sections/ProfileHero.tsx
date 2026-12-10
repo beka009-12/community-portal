@@ -11,6 +11,7 @@ import type { Me } from "@/src/api/generated/models";
 import { removeAvatar, uploadAvatar } from "@/src/api/me";
 import { mediaUrl } from "@/src/lib/media";
 import { displayName, initials } from "@/src/lib/people";
+import { type ShowcaseState, showcaseState } from "@/src/lib/showcase";
 import { avatarError } from "@/src/lib/validation/account";
 import { IMAGE_ACCEPT } from "@/src/lib/validation/form";
 import { HeroRings } from "@/src/components/portal/Hero";
@@ -31,14 +32,13 @@ function gapsOf(me: Me): string[] {
   return gaps;
 }
 
-// The API's rule: a member is on the showcase once a name, bio or skills are
-// filled. What exactly is missing, the gaps card beside it says. An admin is
-// never shown: the page's description says so (profile/page.tsx).
-function visibilityOf(me: Me): { live: boolean; text: string } | null {
-  if (me.role === "Admin") return null;
-  if (me.status === "Active") return { live: true, text: "Виден на витрине" };
-  return { live: false, text: "Заполните профиль" };
-}
+// What exactly is missing, the gaps card beside it says. Where a hidden admin
+// turns the card on, the page's description says (profile/page.tsx).
+const VISIBILITY: Record<ShowcaseState, string> = {
+  live: "Виден на витрине",
+  incomplete: "Заполните профиль",
+  hidden: "Скрыт с витрины",
+};
 
 interface ICardProps {
   me: Me;
@@ -55,8 +55,8 @@ const Card: FC<ICardProps> = ({ me }) => {
   const [source, setSource] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const src = mediaUrl(me.avatar);
-  const visibility = visibilityOf(me);
-  const gaps = me.role === "Admin" ? [] : gapsOf(me);
+  const showcase = showcaseState(me);
+  const gaps = showcase === "hidden" ? [] : gapsOf(me);
 
   useEffect(() => {
     if (!source) return;
@@ -150,12 +150,10 @@ const Card: FC<ICardProps> = ({ me }) => {
       <div className={scss.identity}>
         <h1 className={scss.name}>{displayName(me)}</h1>
         <p className={scss.position}>{positionLabels(choices.data?.positions, me) || "Направление не выбрано"}</p>
-        {visibility && (
-          <p className={scss.status} data-live={visibility.live}>
-            <span className={scss.dot} aria-hidden="true" />
-            {visibility.text}
-          </p>
-        )}
+        <p className={scss.status} data-live={showcase === "live"}>
+          <span className={scss.dot} aria-hidden="true" />
+          {VISIBILITY[showcase]}
+        </p>
         {error && !dialogOpen && (
           <p role="alert" className={scss.error}>
             {error}

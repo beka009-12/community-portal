@@ -18,7 +18,8 @@ const page = () => (
 );
 
 // The role comes from the session cookie (no API call): an admin's card is
-// never on the showcase, so the description says that instead.
+// on the showcase only when switched on, so the description says where.
+// Whether it's on now, the card itself says (ProfileHero).
 async function Header() {
   const { role } = await requireRole();
   return (
@@ -26,7 +27,9 @@ async function Header() {
       area="account"
       title="Профиль"
       description={
-        role === "Admin" ? "Аккаунт администратора на витрине не показывается." : "Так вас видят на витрине и в поиске тимлидов."
+        role === "Admin"
+          ? "Показ на витрине включается в админке, на вашей странице в «Участниках»."
+          : "Так вас видят на витрине и в поиске тимлидов."
       }
     />
   );
