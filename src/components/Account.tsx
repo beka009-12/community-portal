@@ -5,14 +5,15 @@ import PasswordForm from "./account-sections/PasswordForm";
 import ProfileForm from "./account-sections/ProfileForm";
 import ProfileHero from "./account-sections/ProfileHero";
 import ProfileLinks from "./account-sections/ProfileLinks";
+import ShowcaseSetting from "./account-sections/showcase-setting";
 import Section from "./dashboard/Section";
 import { Columns } from "./portal/Columns";
 import SettingRow from "./dashboard/SettingRow";
 import scss from "./Account.module.scss";
 
-// The card on top is how the showcase shows the member. Under it, on the
-// left, what clients read (name, skills, bio); on the right, the links and
-// the account's own settings. Each part loads and saves on its own.
+// The card on top is how the showcase shows the member. Below, on the left,
+// what clients read (name, skills, bio); on the right, the links and the
+// account's own settings. Each part loads and saves on its own.
 const Account: FC = () => {
   return (
     <div className={scss.Account}>
@@ -22,16 +23,15 @@ const Account: FC = () => {
           <>
             <ProfileLinks />
             <Section title="Аккаунт">
-              {/* Titles and buttons only: what each one does is said in its dialog. */}
-              <SettingRow title="Пароль">
+              {/* An admin's switch, then titles and buttons only: what each one does is said in its dialog. */}
+              <ShowcaseSetting />
+              <SettingRow inline title="Пароль">
                 <PasswordForm />
               </SettingRow>
-              <SettingRow title="Выход">
+              <SettingRow inline title="Выход">
                 <LogoutButton />
               </SettingRow>
-              <SettingRow title="Удаление аккаунта">
-                <DeleteAccount />
-              </SettingRow>
+              <DeleteAccount />
             </Section>
           </>
         }

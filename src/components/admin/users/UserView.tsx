@@ -6,7 +6,6 @@ import { choiceLabel, useChoices } from "@/src/api/choices";
 import { isNotFound } from "@/src/api/errors";
 import { useMeRead } from "@/src/api/generated/endpoints/me/me";
 import { useUsersRead } from "@/src/api/generated/endpoints/users/users";
-import { UserDetailRole } from "@/src/api/generated/models";
 import PortalHeader from "@/src/components/portal/PortalHeader";
 import { Columns } from "@/src/components/portal/Columns";
 import Facts from "@/src/components/portal/Facts";
@@ -20,12 +19,11 @@ import { type ShowcaseState, showcaseState } from "@/src/lib/showcase";
 import { FormSkeleton, LoadError } from "@/src/ui/form/LoadState";
 import form from "@/src/ui/form/form.module.scss";
 import UserAccess from "./UserAccess";
-import UserShowcase from "./user-showcase";
 
 const SHOWCASE_NOTES: Record<ShowcaseState, string> = {
   live: "Виден на витрине и в поиске тимлидов.",
   incomplete: "Появится на витрине, когда заполнит имя, «о себе» или навыки.",
-  hidden: "Скрыт с витрины: показ для этого администратора выключен.",
+  hidden: "Скрыт с витрины. Показ администратор включает сам в своём профиле.",
 };
 
 interface IUserViewProps {
@@ -55,14 +53,13 @@ const UserView: FC<IUserViewProps> = ({ id }) => {
   const data = user.data;
   const name = `${data.first_name ?? ""} ${data.last_name ?? ""}`.trim();
   const blocked = data.is_active === false;
-  const admin = data.role === UserDetailRole.Admin;
   const showcase = showcaseState(data);
   const listed = showcase === "live";
   // Until GET me/ answers it's unknown whose account this is: the block and
   // delete buttons wait, so the admin never sees them on their own page.
   const self = me.data?.id === id;
 
-  const access = self ? (
+  const aside = self ? (
     <Section title="Это вы">
       <p className={form.hint}>
         Пароль и профиль меняются в <Link href="/account/profile">кабинете</Link>. Заблокировать или удалить свой аккаунт
@@ -71,12 +68,6 @@ const UserView: FC<IUserViewProps> = ({ id }) => {
     </Section>
   ) : (
     me.data && data.id !== undefined && <UserAccess user={{ ...data, id: data.id }} />
-  );
-  const aside = (
-    <>
-      {admin && <UserShowcase user={{ ...data, id }} />}
-      {access}
-    </>
   );
 
   return (
@@ -96,14 +87,10 @@ const UserView: FC<IUserViewProps> = ({ id }) => {
           }
           title={`@${data.username}`}
           body={null}
-          note={
-            blocked
-              ? "Войти не может. Профиль, команды и проекты сохранены."
-              : SHOWCASE_NOTES[showcase]
-          }
+          note={blocked ? "Войти не может. Профиль, команды и проекты сохранены." : SHOWCASE_NOTES[showcase]}
         />
         {/* Read-only: the admin blocks, deletes or resets the password
-            (in «Доступ») and shows admins on the showcase, the member fills in the rest (user, 2026-11-23). */}
+            (in «Доступ»), the member fills in the rest (user, 2026-11-23). */}
         <Section title="Аккаунт" description="Профиль и резюме участник заполняет сам в кабинете.">
           <Facts
             facts={[

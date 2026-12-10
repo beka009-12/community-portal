@@ -98,6 +98,16 @@
   min-width: 0;
 }
 
+// The control drops under the text only when the longest word has no room
+// beside it (enlarged text).
+.settingInline {
+  gap: 12px 16px;
+
+  .settingText {
+    flex-basis: min-content;
+  }
+}
+
 .settingTitle {
   font-size: 15px;
   font-weight: 650;
