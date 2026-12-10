@@ -117,7 +117,8 @@
   border-radius: 8px;
   background: transparent;
   color: var(--muted);
-  opacity: 0.5;
+  // 3:1 on the card and on a grey well; lower and the dots fade out.
+  opacity: 0.75;
   cursor: grab;
 
   &:focus-visible {

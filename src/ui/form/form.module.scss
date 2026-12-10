@@ -260,8 +260,10 @@
   background: var(--fill);
   color: var(--text);
 
+  // The fill is repeated: .button's hover would put the accent under --text.
   @media (hover: hover) {
     &:hover:not(:disabled) {
+      background: var(--fill);
       box-shadow: var(--hover-ring);
     }
   }
