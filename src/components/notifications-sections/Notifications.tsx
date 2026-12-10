@@ -21,7 +21,6 @@ import kit from "@/src/components/portal/Kit.module.scss";
 import { displayName } from "@/src/lib/people";
 import { formatDay } from "@/src/lib/resume-format";
 import { formatDateTime, isOverdue, taskHref } from "@/src/lib/tasks";
-import { formatAgo } from "@/src/lib/time-ago";
 import { useHydrated } from "@/src/lib/use-hydrated";
 import Dialog from "@/src/ui/Dialog";
 import { FormSkeleton } from "@/src/ui/form/LoadState";
@@ -62,26 +61,18 @@ interface IInboxRowProps {
   onSelect: (item: Item) => void;
 }
 
-const InboxRow: FC<IInboxRowProps> = ({ item, selected, now, onSelect }) => {
-  const choices = useChoices();
-  return (
-    <li>
-      <button
-        type="button"
-        className={`${scss.row} ${item.is_read ? "" : scss.unread} ${selected ? scss.selected : ""}`}
-        aria-current={selected ? "true" : undefined}
-        onClick={() => onSelect(item)}
-      >
-        <NotificationSummary
-          item={item}
-          meta={[choiceLabel(choices.data?.notification_types, item.type), now ? formatAgo(item.created_at, now) : ""]
-            .filter(Boolean)
-            .join(" · ")}
-        />
-      </button>
-    </li>
-  );
-};
+const InboxRow: FC<IInboxRowProps> = ({ item, selected, now, onSelect }) => (
+  <li>
+    <button
+      type="button"
+      className={`${scss.row} ${item.is_read ? "" : scss.unread} ${selected ? scss.selected : ""}`}
+      aria-current={selected ? "true" : undefined}
+      onClick={() => onSelect(item)}
+    >
+      <NotificationSummary item={item} now={now} />
+    </button>
+  </li>
+);
 
 interface IDetailProps {
   item: Item;
@@ -104,7 +95,7 @@ const Detail: FC<IDetailProps> = ({ item }) => {
         <TypedAvatar item={item} big />
         <span>
           <span className={summary.sentence}>
-            <b>{actor}</b> {verbOf(item).full}
+            <b>{actor}</b> {verbOf(item).text}
           </span>
           <small>{formatDateTime(item.created_at)}</small>
         </span>

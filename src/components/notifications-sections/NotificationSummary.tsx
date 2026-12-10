@@ -4,7 +4,8 @@ import type { FC, ReactNode } from "react";
 import { type Notification, NotificationType } from "@/src/api/generated/models";
 import { RowAvatar } from "@/src/components/portal/PortalRows";
 import kit from "@/src/components/portal/Kit.module.scss";
-import { initials, shortName } from "@/src/lib/people";
+import { displayName, initials } from "@/src/lib/people";
+import { formatAgo } from "@/src/lib/time-ago";
 import { useHydrated } from "@/src/lib/use-hydrated";
 import { AtIcon, BubbleIcon, SmallPlusIcon } from "@/src/ui/icons";
 import scss from "./NotificationSummary.module.scss";
@@ -12,14 +13,14 @@ import scss from "./NotificationSummary.module.scss";
 export type NotificationItem = Notification & { id: number };
 
 // The verb of each kind, present tense: no guessing the actor's gender.
-export const VERBS: Record<NotificationType, { short: string; full: string; icon: ReactNode }> = {
-  [NotificationType.Assigned]: { short: "назначает вас", full: "назначает вас исполнителем задачи", icon: <SmallPlusIcon /> },
-  [NotificationType.Comment]: { short: "комментирует", full: "комментирует задачу", icon: <BubbleIcon /> },
-  [NotificationType.Mention]: { short: "упоминает вас", full: "упоминает вас в задаче", icon: <AtIcon /> },
+export const VERBS: Record<NotificationType, { text: string; icon: ReactNode }> = {
+  [NotificationType.Assigned]: { text: "назначает вас исполнителем задачи", icon: <SmallPlusIcon /> },
+  [NotificationType.Comment]: { text: "комментирует задачу", icon: <BubbleIcon /> },
+  [NotificationType.Mention]: { text: "упоминает вас в задаче", icon: <AtIcon /> },
 };
 
 export const verbOf = (item: NotificationItem) =>
-  item.type ? VERBS[item.type] : { short: "пишет про", full: "пишет про задачу", icon: null };
+  item.type ? VERBS[item.type] : { text: "пишет про задачу", icon: null };
 
 // The clock for "13 мин назад": the visitor's, once hydrated.
 export const useNow = (): Date | null => (useHydrated() ? new Date() : null);
@@ -40,32 +41,32 @@ export const TypedAvatar: FC<ITypedAvatarProps> = ({ item, big = false }) => (
 
 interface INotificationSummaryProps {
   item: NotificationItem;
-  // The grey line under the sentence: kind or project, and when.
-  meta: string;
+  now: Date | null;
 }
 
-// One notification as a line of the inbox or a card on the home page: the
-// unread dot, who, what, which task. The parent is the row itself: it needs
-// position: relative and 26px of left padding for the dot.
-const NotificationSummary: FC<INotificationSummaryProps> = ({ item, meta }) => {
-  const actor = item.actor ? shortName(item.actor) || "Без имени" : "Кто-то";
-  return (
-    <>
-      {!item.is_read && (
-        <>
-          <span className={scss.dot} aria-hidden="true" />
-          <span className={kit.srOnly}>Новое. </span>
-        </>
-      )}
-      <TypedAvatar item={item} />
-      <span className={scss.text}>
-        <span className={scss.sentence}>
-          <b>{actor}</b> {verbOf(item).short}: <span className={scss.task}>{item.task?.title ?? "задача"}</span>
-        </span>
-        {meta && <small>{meta}</small>}
+// One notification as a line of the inbox: who, with a dot at the end while
+// unread, and under it which task and when (user, 2026-12-10). What happened
+// is the avatar's badge, in words for screen readers.
+const NotificationSummary: FC<INotificationSummaryProps> = ({ item, now }) => (
+  <>
+    {!item.is_read && <span className={kit.srOnly}>Новое. </span>}
+    <TypedAvatar item={item} />
+    <span className={scss.text}>
+      <span className={kit.noteHead}>
+        <b className={scss.actor}>{item.actor ? displayName(item.actor) || "Без имени" : "Кто-то"}</b>
+        {!item.is_read && <span className={kit.noteDot} aria-hidden="true" />}
       </span>
-    </>
-  );
-};
+      <span className={kit.srOnly}> {verbOf(item).text} </span>
+      <span className={scss.about}>
+        <span className={scss.task}>{item.task?.title ?? "Задача"}</span>
+        {now && (
+          <time className={scss.time} dateTime={item.created_at}>
+            {formatAgo(item.created_at, now)}
+          </time>
+        )}
+      </span>
+    </span>
+  </>
+);
 
 export default NotificationSummary;
