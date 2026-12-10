@@ -265,6 +265,42 @@
   list-style: none;
 }
 
+.file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-item);
+  background: var(--surface-2);
+  // Buttons on the grey row go white.
+  --fill: var(--surface);
+}
+
+.fileIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--accent-tint);
+  color: var(--on-tint);
+}
+
+.fileName {
+  font-weight: 600;
+  color: var(--text);
+  overflow-wrap: anywhere;
+
+  @media (hover: hover) {
+    &:is(a, button):hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}
+
 .thumb {
   flex: none;
   width: 44px;
@@ -321,11 +357,6 @@
   flex-direction: column;
   gap: 2px;
   min-width: 0;
-
-  // The résumé row's name grows sideways; in this column it would grow down.
-  > * {
-    flex: none;
-  }
 }
 
 .comment {

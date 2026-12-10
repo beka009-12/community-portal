@@ -8,7 +8,6 @@ import {
   useProjectsTasksAttachmentsDelete,
 } from "@/src/api/generated/endpoints/tasks/tasks";
 import type { TaskAttachment, TaskDetail } from "@/src/api/generated/models";
-import items from "@/src/components/resume-sections/ResumeItems.module.scss";
 import { mediaUrl } from "@/src/lib/media";
 import { displayName } from "@/src/lib/people";
 import { canDeleteTask, formatDateTime, type ITaskAccess } from "@/src/lib/tasks";
@@ -116,7 +115,7 @@ const AttachmentRow: FC<IAttachmentRowProps> = ({ projectId, taskId, attachment,
   };
 
   return (
-    <li className={items.file}>
+    <li className={scss.file}>
       {photo && !retried ? (
         // The mouse's way in; the keyboard's is the name beside it.
         <button
@@ -140,21 +139,21 @@ const AttachmentRow: FC<IAttachmentRowProps> = ({ projectId, taskId, attachment,
           />
         </button>
       ) : (
-        <span className={items.fileIcon} aria-hidden="true">
+        <span className={scss.fileIcon} aria-hidden="true">
           {photo ? <PhotoIcon /> : <ResumeIcon />}
         </span>
       )}
       <span className={scss.fileText}>
         {photo ? (
-          <button type="button" className={`${items.fileName} ${scss.fileButton}`} onClick={() => void handleView()}>
+          <button type="button" className={`${scss.fileName} ${scss.fileButton}`} onClick={() => void handleView()}>
             {title}
           </button>
         ) : href ? (
-          <a href={href} download={name} className={items.fileName} onClick={(event) => void handleOpen(event)}>
+          <a href={href} download={name} className={scss.fileName} onClick={(event) => void handleOpen(event)}>
             {name}
           </a>
         ) : (
-          <span className={items.fileName}>{title}</span>
+          <span className={scss.fileName}>{title}</span>
         )}
         <span className={scss.cardMeta}>
           {[attachment.author ? displayName(attachment.author) : "", formatDateTime(attachment.created_at)]
@@ -163,7 +162,7 @@ const AttachmentRow: FC<IAttachmentRowProps> = ({ projectId, taskId, attachment,
         </span>
       </span>
       {canRemove && (
-        <div className={items.fileActions}>
+        <div>
           <ConfirmButton
             label="Удалить"
             title="Удалить вложение?"
