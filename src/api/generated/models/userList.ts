@@ -26,4 +26,5 @@ export interface UserList {
   status?: UserListStatus;
   /** Отметьте, если пользователь должен считаться активным. Уберите эту отметку вместо удаления учётной записи. */
   is_active?: boolean;
+  show_on_showcase?: boolean;
 }

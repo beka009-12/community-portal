@@ -5,6 +5,7 @@
  * OpenAPI spec version: v1
  */
 import type { MemberShortPositionsItem } from './memberShortPositionsItem';
+import type { MemberShortRole } from './memberShortRole';
 
 export interface MemberShort {
   readonly id?: number;
@@ -17,4 +18,5 @@ export interface MemberShort {
   positions?: MemberShortPositionsItem[];
   /** @nullable */
   readonly avatar?: string | null;
+  role?: MemberShortRole;
 }

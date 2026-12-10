@@ -22,6 +22,7 @@ export interface Me {
   last_name?: string;
   /** @nullable */
   readonly avatar?: string | null;
+  readonly role?: MeRole;
   bio?: string;
   /** @minLength 1 */
   readonly position?: string;
@@ -57,7 +58,7 @@ export interface Me {
   readonly username?: string;
   /** @maxLength 254 */
   email?: string;
-  readonly role?: MeRole;
   readonly status?: MeStatus;
+  readonly show_on_showcase?: boolean;
   readonly created_at?: string;
 }
