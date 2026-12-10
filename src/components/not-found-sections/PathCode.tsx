@@ -33,7 +33,7 @@ const PathCode: FC = () => {
         className={scss.node}
         initial={reduce ? false : { scale: 0 }}
         animate={{ scale: 1 }}
-        transition={{ ...springs.bouncy, delay: motionTokens.duration.slow }}
+        transition={{ ...springs.settle, delay: motionTokens.duration.slow }}
       />
       <span className={scss.digit}>4</span>
     </div>
