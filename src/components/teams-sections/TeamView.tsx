@@ -105,7 +105,7 @@ const TeamView: FC<ITeamViewProps> = ({ id }) => {
           title="Состав"
           action={
             manage && (
-              <button type="button" className={`${form.smallButton} ${form.smallText}`} onClick={() => setRoster(true)}>
+              <button type="button" className={`${form.smallButton} ${form.smallText} ${form.smallFlush}`} onClick={() => setRoster(true)}>
                 <PencilIcon />
                 Изменить
               </button>

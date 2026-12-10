@@ -337,6 +337,12 @@
   }
 }
 
+// At the end of a card's title row: the label, not the unseen padding, ends
+// at the card's inset.
+.smallFlush {
+  margin-inline-end: -14px;
+}
+
 // These three have a hover fill of their own, without .smallButton's wash.
 .smallDanger {
   color: var(--danger);

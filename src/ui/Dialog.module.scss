@@ -104,6 +104,12 @@
     > a {
       flex: 1 1 0;
     }
+
+    // A status with nothing to say yet stays for screen readers, but out of
+    // the row: its gap would push the button off the sheet's inset.
+    > :empty {
+      position: absolute;
+    }
   }
 }
 

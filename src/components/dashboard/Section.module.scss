@@ -21,9 +21,13 @@
     --fill: var(--surface);
     --fill-alt: var(--surface-2);
     gap: 12px;
-    padding: 0 4px;
+    padding: 0;
     border-radius: 0;
     background: none;
+
+    .head {
+      padding-inline: 4px;
+    }
   }
 }
 
@@ -58,10 +62,14 @@
   color: var(--muted);
 }
 
+// As tall as the title's line, the button centred on it: a taller one would
+// sit lower than the title and push the content down.
 .action {
   display: flex;
   flex: none;
+  align-items: center;
   gap: 8px;
+  height: 24px;
 }
 
 .body {

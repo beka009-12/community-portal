@@ -93,6 +93,13 @@
     height: 104px;
     font-size: 32px;
   }
+
+  // The narrowest phones: the name needs the room, or it breaks mid-word.
+  @media (max-width: 359px) {
+    width: 72px;
+    height: 72px;
+    font-size: 24px;
+  }
 }
 
 .badge {
@@ -107,6 +114,18 @@
   background: var(--inverse);
   color: var(--on-inverse);
   box-shadow: 0 0 0 3px var(--accent);
+
+  @media (max-width: 359px) {
+    right: -4px;
+    bottom: -4px;
+    width: 26px;
+    height: 26px;
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
 }
 
 // Over the rings, which sit behind everything.

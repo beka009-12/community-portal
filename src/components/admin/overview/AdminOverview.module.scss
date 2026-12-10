@@ -1,11 +1,5 @@
 @use "../../../styles/portal" as *;
 
-// A request's title wraps instead of hiding behind its status.
-.wraps .title {
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-
 /* Loading: rows with grey where their text goes */
 
 @keyframes breathe {

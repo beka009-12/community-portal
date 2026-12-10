@@ -19,14 +19,15 @@
   align-items: center;
   gap: 6px;
   min-height: 36px;
-  padding: 0 14px;
+  max-width: 100%;
+  padding: 4px 14px;
   border-radius: 999px;
   background: var(--fill);
   color: var(--text-2);
   font-family: var(--font-body);
   font-size: 14px;
   font-weight: 600;
-  white-space: nowrap;
+  text-align: start;
   cursor: pointer;
 
   svg {

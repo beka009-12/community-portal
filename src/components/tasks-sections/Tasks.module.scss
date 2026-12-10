@@ -376,7 +376,18 @@
   justify-content: space-between;
   gap: 4px 12px;
   min-height: 36px;
-  margin: -4px -6px 0 0;
+  margin-top: -4px;
+
+  // Text buttons: their labels, not the unseen padding, keep to the
+  // comment's edges, also when they wrap under the author. Children only: a
+  // confirm dialog opens from inside.
+  > div {
+    margin-inline: -8px;
+
+    > button {
+      padding-inline: 8px;
+    }
+  }
 }
 
 .commentAuthor {

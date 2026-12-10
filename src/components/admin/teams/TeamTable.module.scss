@@ -390,10 +390,16 @@ $wide: 1200px;
   }
 
   .people .value {
-    gap: 4px;
+    gap: 4px 6px;
+  }
+
+  .people .none {
+    min-height: 0;
+    font-size: 13px;
   }
 
   .people .number {
+    min-width: 0;
     font-size: 14px;
   }
 
@@ -406,9 +412,5 @@ $wide: 1200px;
     clip-path: none;
     font-size: 13px;
     color: var(--muted);
-  }
-
-  .faces {
-    margin-left: 8px;
   }
 }
