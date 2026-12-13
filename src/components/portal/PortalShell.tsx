@@ -3,6 +3,7 @@ import type { DashboardArea } from "@/src/components/dashboard/nav-sections";
 import BackTrailRecorder from "./BackTrailRecorder";
 import BottomNav from "./BottomNav";
 import MobileTopBar from "./MobileTopBar";
+import PageSnow from "./page-snow";
 import TopBarFace, { TopBarFaceSkeleton } from "./TopBarFace";
 import PortalRail from "./PortalRail";
 import scss from "./PortalShell.module.scss";
@@ -18,6 +19,7 @@ interface IPortalShellProps {
 // it, or on a phone a bar on top and a menu at the bottom (CSS picks one).
 const PortalShell: FC<IPortalShellProps> = ({ area, account, children }) => (
   <div className={scss.shell}>
+    <PageSnow />
     <MobileTopBar
       area={area}
       face={

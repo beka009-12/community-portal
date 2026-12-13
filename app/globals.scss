@@ -281,6 +281,8 @@ $accents: (
   // Lighter, for cards and rows (hover-wash-soft): under --wash a white
   // card went darker than the page around it.
   --wash-soft: rgba(60, 84, 116, 0.06);
+  // The page's falling snow (page-snow.tsx): white would vanish on this grey.
+  --snow: rgba(60, 84, 116, 0.22);
 }
 
 @mixin dark-neutrals {
@@ -295,6 +297,7 @@ $accents: (
   --line-strong: #3a434e;
   --wash: rgba(238, 242, 246, 0.08);
   --wash-soft: rgba(238, 242, 246, 0.06);
+  --snow: rgba(238, 242, 246, 0.22);
 }
 
 @mixin dark-tokens {

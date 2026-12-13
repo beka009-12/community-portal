@@ -10,6 +10,9 @@ $shorter: 599px;
 .shell {
   --radius-button: 999px;
   --radius-button-small: 999px;
+  // Its own stack: the page's snow (page-snow.tsx) lies over this
+  // background and under everything else.
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   min-height: 100dvh;

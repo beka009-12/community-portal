@@ -1,0 +1,64 @@
+// Fixed to the screen and behind the shell's content (the shell isolates
+// it), above the page's background. Each column is as tall as the screen,
+// so moving it by 100% takes its flake from above the top to below the
+// bottom; the flake sways and turns inside it.
+.PageSnow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: none;
+  overflow: hidden;
+  color: var(--snow);
+  pointer-events: none;
+}
+
+.column {
+  position: absolute;
+  top: 0;
+  width: var(--size);
+  height: 100%;
+}
+
+.flake {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: var(--size);
+  height: var(--size);
+}
+
+@keyframes page-fall {
+  from {
+    translate: 0 0;
+  }
+
+  to {
+    translate: 0 calc(100% + var(--size));
+  }
+}
+
+@keyframes page-sway {
+  from {
+    translate: calc(var(--sway) * -1) 0;
+    rotate: -30deg;
+  }
+
+  to {
+    translate: var(--sway) 0;
+    rotate: 30deg;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(:root[data-snow="on"]) .PageSnow {
+    display: block;
+  }
+
+  .column {
+    animation: page-fall var(--duration) linear var(--delay) infinite;
+  }
+
+  .flake {
+    animation: page-sway calc(var(--duration) / 4) ease-in-out var(--delay) infinite alternate;
+  }
+}

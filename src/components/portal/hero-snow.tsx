@@ -41,6 +41,21 @@ const Flake: FC<IFlake> = ({ x, y, size, turn }) => (
   </g>
 );
 
+interface ISnowflakeGlyphProps {
+  className: string;
+}
+
+// A small falling flake: the same six arms, a bolder stroke for its size.
+export const SnowflakeGlyph: FC<ISnowflakeGlyphProps> = ({ className }) => (
+  <svg className={className} viewBox="0 0 100 100">
+    <g fill="none" stroke="currentColor" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round">
+      {ARMS.map((angle) => (
+        <path key={angle} d={ARM} transform={`rotate(${angle} 50 50)`} />
+      ))}
+    </g>
+  </svg>
+);
+
 interface IFalling {
   // From the banner's right edge, in % of its width.
   right: number;
@@ -96,13 +111,7 @@ const HeroSnow: FC = () => (
             } as CSSProperties
           }
         >
-          <svg className={scss.heroFallFlake} viewBox="0 0 100 100">
-            <g fill="none" stroke="currentColor" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round">
-              {ARMS.map((angle) => (
-                <path key={angle} d={ARM} transform={`rotate(${angle} 50 50)`} />
-              ))}
-            </g>
-          </svg>
+          <SnowflakeGlyph className={scss.heroFallFlake} />
         </span>
       ))}
     </span>
