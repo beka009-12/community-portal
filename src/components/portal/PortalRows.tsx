@@ -20,6 +20,8 @@ export interface IPortalRow {
   // Under the subtitle, not interactive: the whole row is the link.
   extra?: ReactNode;
   tag?: { text: string; tone: TagTone };
+  // A word after the subtitle instead of a tag: the row keeps one height.
+  status?: { text: string; danger?: boolean };
 }
 
 interface IPortalRowsProps {
@@ -45,33 +47,45 @@ export const RowAvatar: FC<IRowAvatarProps> = ({ image, fallback, square }) => {
 };
 
 // People and requests: a row per item, the whole row opens its page.
-const PortalRows: FC<IPortalRowsProps> = ({ rows, empty, footer }) => (
-  <div className={scss.rows}>
-    {rows.length === 0 ? (
-      <p className={scss.plainEmpty}>{empty}</p>
-    ) : (
-      <ul>
-        {rows.map((row) => (
-          <li key={row.key}>
-            <Link href={row.href} className={scss.row}>
-              <RowAvatar image={row.image} fallback={row.fallback} square={row.square} />
-              <span className={scss.rowText}>
-                <b>{row.title}</b>
-                {row.subtitle && <small>{row.subtitle}</small>}
-                {row.extra}
-              </span>
-              {row.meta !== undefined && <span className={scss.rowMeta}>{row.meta}</span>}
-              <span className={scss.rowTag}>{row.tag && <Tag text={row.tag.text} tone={row.tag.tone} />}</span>
-              <span className={scss.chevron}>
-                <ChevronRightIcon />
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    )}
-    {footer && <div className={scss.rowsFooter}>{footer}</div>}
-  </div>
-);
+const PortalRows: FC<IPortalRowsProps> = ({ rows, empty, footer }) => {
+  // The tag column only where some row has a tag, so the meta column lines up.
+  const tagged = rows.some((row) => row.tag);
+  return (
+    <div className={scss.rows}>
+      {rows.length === 0 ? (
+        <p className={scss.plainEmpty}>{empty}</p>
+      ) : (
+        <ul>
+          {rows.map((row) => (
+            <li key={row.key}>
+              <Link href={row.href} className={scss.row}>
+                <RowAvatar image={row.image} fallback={row.fallback} square={row.square} />
+                <span className={scss.rowText}>
+                  <b>{row.title}</b>
+                  {(row.subtitle || row.status) && (
+                    <small>
+                      {row.subtitle}
+                      {row.subtitle && row.status && " · "}
+                      {row.status && (
+                        <span className={row.status.danger ? scss.rowStatusDanger : undefined}>{row.status.text}</span>
+                      )}
+                    </small>
+                  )}
+                  {row.extra}
+                </span>
+                {row.meta !== undefined && <span className={scss.rowMeta}>{row.meta}</span>}
+                {tagged && <span className={scss.rowTag}>{row.tag && <Tag text={row.tag.text} tone={row.tag.tone} />}</span>}
+                <span className={scss.chevron}>
+                  <ChevronRightIcon />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+      {footer && <div className={scss.rowsFooter}>{footer}</div>}
+    </div>
+  );
+};
 
 export default PortalRows;
