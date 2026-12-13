@@ -8,7 +8,6 @@ import ProfileLinks from "./account-sections/ProfileLinks";
 import ShowcaseSetting from "./account-sections/showcase-setting";
 import Section from "./dashboard/Section";
 import { Columns } from "./portal/Columns";
-import SettingRow from "./dashboard/SettingRow";
 import scss from "./Account.module.scss";
 
 // The card on top is how the showcase shows the member. Below, on the left,
@@ -22,15 +21,11 @@ const Account: FC = () => {
         aside={
           <>
             <ProfileLinks />
-            <Section title="Аккаунт" phoneBare>
-              {/* An admin's switch, then titles and buttons only: what each one does is said in its dialog. */}
+            <Section title="Аккаунт" bare>
+              {/* An admin's switch, then a row per action: what each one does is said in its dialog. */}
               <ShowcaseSetting />
-              <SettingRow inline title="Пароль">
-                <PasswordForm />
-              </SettingRow>
-              <SettingRow inline title="Выход">
-                <LogoutButton />
-              </SettingRow>
+              <PasswordForm />
+              <LogoutButton look="row" />
               <DeleteAccount />
             </Section>
           </>

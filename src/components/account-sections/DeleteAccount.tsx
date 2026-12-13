@@ -4,14 +4,16 @@ import { type FC, useState, useTransition } from "react";
 import { logout } from "@/src/actions/auth";
 import { toFormFailure } from "@/src/api/errors";
 import { useMeDelete, useMeRead } from "@/src/api/generated/endpoints/me/me";
+import SettingButton from "@/src/components/dashboard/setting-button";
 import SettingRow from "@/src/components/dashboard/SettingRow";
 import Dialog from "@/src/ui/Dialog";
 import scss from "@/src/ui/form/form.module.scss";
+import { TrashIcon } from "@/src/ui/icons";
 
 const TITLE = "Удаление аккаунта";
 
 // Asks in a dialog, which says what goes with the account: the row itself
-// is a title and a button (spec 2026-11-23).
+// is the button.
 const DeleteAccount: FC = () => {
   const me = useMeRead();
   const remove = useMeDelete();
@@ -46,17 +48,14 @@ const DeleteAccount: FC = () => {
   };
 
   return (
-    <SettingRow inline title={TITLE}>
-      <button
-        type="button"
-        className={`${scss.button} ${scss.buttonDanger}`}
+    <>
+      <SettingButton
+        title="Удалить аккаунт"
+        icon={<TrashIcon />}
+        tone="danger"
         disabled={me.isPending}
-        aria-haspopup="dialog"
-        aria-label="Удалить аккаунт"
         onClick={() => setOpen(true)}
-      >
-        Удалить
-      </button>
+      />
       <Dialog
         open={open}
         title="Удалить аккаунт?"
@@ -85,7 +84,7 @@ const DeleteAccount: FC = () => {
           </button>
         </div>
       </Dialog>
-    </SettingRow>
+    </>
   );
 };
 
