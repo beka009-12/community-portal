@@ -14,7 +14,7 @@ import { displayName, initials } from "@/src/lib/people";
 import { type ShowcaseState, showcaseState } from "@/src/lib/showcase";
 import { avatarError } from "@/src/lib/validation/account";
 import { IMAGE_ACCEPT } from "@/src/lib/validation/form";
-import { HeroRings } from "@/src/components/portal/Hero";
+import HeroSnow from "@/src/components/portal/hero-snow";
 import { LoadError } from "@/src/ui/form/LoadState";
 import { PencilIcon } from "@/src/ui/icons";
 import AvatarDialog from "./AvatarDialog";
@@ -118,7 +118,7 @@ const Card: FC<ICardProps> = ({ me }) => {
 
   return (
     <section className={scss.ProfileHero} aria-label="Ваша карточка на витрине">
-      <HeroRings />
+      <HeroSnow />
       <button
         type="button"
         className={scss.avatar}
@@ -183,7 +183,7 @@ const ProfileHero: FC = () => {
   if (me.isPending) {
     return (
       <section className={scss.ProfileHero} aria-busy="true" aria-label="Загрузка">
-        <HeroRings />
+        <HeroSnow />
         <span className={`${scss.avatar} ${scss.placeholder}`} />
         <div className={scss.identity}>
           <span className={scss.line} />

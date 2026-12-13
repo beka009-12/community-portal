@@ -194,7 +194,7 @@ const AdminOverview: FC = () => {
       <Columns aside={aside}>
         {banner ? (
           <Hero
-            rings
+            snow
             title={banner.title}
             body={banner.body}
             action={
@@ -206,7 +206,7 @@ const AdminOverview: FC = () => {
             }
           />
         ) : fresh.isError || reviewing.isError ? (
-          <Hero rings title="Заявки не загрузились" body="Нажмите «Повторить» над баннером." />
+          <Hero snow title="Заявки не загрузились" body="Нажмите «Повторить» над баннером." />
         ) : (
           <HeroBones />
         )}
