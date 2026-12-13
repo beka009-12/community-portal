@@ -1364,8 +1364,7 @@ $identity-inset: 10px;
 
 // In a grey row: --accent-soft all but vanishes there, and the letters look
 // pushed in from the row's edge.
-.attentionRow,
-.team {
+.attentionRow {
   > .avatar {
     background: var(--accent-tint);
   }
@@ -1440,17 +1439,40 @@ $identity-inset: 10px;
 
 /* Teams: a member's teams by logo and name */
 
-.teams {
+// Teams and notes in a Section: rows straight on the card, edge to edge
+// (out past the section's padding), split by lines. Their content lines up
+// with the section's title.
+.teams,
+.notes {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  margin-inline: -24px;
   list-style: none;
+
+  > li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: $phone) {
+    margin-inline: -16px;
+  }
+}
+
+.team,
+.note {
+  padding: 12px 24px;
+
+  // Inside the row: the card's edge is right beside it.
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+
+  @media (max-width: $phone) {
+    padding-inline: 16px;
+  }
 }
 
 .team {
-  padding: 10px 12px;
-  border-radius: var(--radius-item);
-  background: var(--fill);
   color: var(--text);
   overflow-wrap: anywhere;
 
@@ -1463,13 +1485,6 @@ $identity-inset: 10px;
 
 /* Notes: notifications in a card */
 
-.notes {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  list-style: none;
-}
-
 // A card per notification on the home page: the avatar with its type
 // badge, the name, the project and when; an unread one has a dot at the end
 // of the name. --note-bg also rings the badge (NotificationSummary).
@@ -1477,9 +1492,7 @@ $identity-inset: 10px;
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 12px 14px;
-  border-radius: var(--radius-item);
-  --note-bg: var(--fill);
+  --note-bg: var(--surface);
   background: var(--note-bg);
   color: var(--text);
 
