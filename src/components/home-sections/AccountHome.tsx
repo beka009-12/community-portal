@@ -239,7 +239,7 @@ const AccountHome: FC = () => {
     if (!tasksReady) return <HeroBones />;
     if (open === 0) {
       return (
-        <Hero snow title="Открытых задач нет" body="Задачи назначают на доске проекта: как только вас назначат, они появятся здесь." />
+        <Hero snow title="Открытых задач нет" />
       );
     }
     // The title alone: the columns are in «Мои задачи» right under it, the
