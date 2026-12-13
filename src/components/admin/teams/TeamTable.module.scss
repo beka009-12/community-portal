@@ -11,7 +11,9 @@ $wide: 1200px;
   @extend %card;
   --columns: minmax(0, 1fr) minmax(0, 220px) 170px 140px 18px;
   margin-bottom: 16px;
-  padding: 8px;
+  // Rows run edge to edge: the hover wash and the lines reach the card's
+  // sides, the card's corners clip the last row.
+  overflow: clip;
 
   @media (max-width: $wide) {
     --columns: minmax(0, 1fr) minmax(0, 200px) 96px 140px 18px;
@@ -22,7 +24,7 @@ $wide: 1200px;
   display: grid;
   grid-template-columns: var(--columns);
   gap: 24px;
-  padding: 10px 14px 12px;
+  padding: 18px 22px 12px;
   font-size: 13px;
   font-weight: 500;
   color: var(--muted);
@@ -53,10 +55,14 @@ $wide: 1200px;
   align-items: center;
   gap: 24px;
   min-height: 80px;
-  padding: 12px 14px;
-  border-radius: var(--radius-item);
+  padding: 12px 22px;
   color: var(--text);
   text-decoration: none;
+
+  // Inside the row: the card clips anything outside it.
+  &:focus-visible {
+    outline-offset: -2px;
+  }
 
   @media (hover: hover) {
     &:hover {
@@ -72,7 +78,7 @@ $wide: 1200px;
       "lead people projects .";
     align-items: start;
     gap: 16px 20px;
-    padding: 14px;
+    padding: 14px 22px;
   }
 
   // Room for the count and four faces, the projects the rest.
@@ -308,7 +314,7 @@ $wide: 1200px;
 }
 
 .footer {
-  padding: 12px 14px 6px;
+  padding: 12px 22px 14px;
 
   // The pager renders nothing on a single page.
   &:empty {
@@ -361,7 +367,7 @@ $wide: 1200px;
       "logo people chevron";
     align-items: center;
     gap: 4px 14px;
-    padding: 12px 14px 12px 12px;
+    padding: 12px 22px 12px 20px;
   }
 
   .team {

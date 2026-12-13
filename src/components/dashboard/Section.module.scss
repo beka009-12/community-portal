@@ -28,6 +28,12 @@
     .head {
       padding-inline: 4px;
     }
+
+    // Its settings' wells go white on the grey page; buttons in them, grey.
+    .setting {
+      --fill: var(--surface-2);
+      background: var(--surface);
+    }
   }
 }
 

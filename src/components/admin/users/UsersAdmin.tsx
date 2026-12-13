@@ -37,9 +37,9 @@ const toParams = (filter: Partial<Record<Filter, string>>): UsersListParams => (
   status: filter.profile || undefined,
 });
 
-const userTag = (user: UserList): IPortalRow["tag"] => {
-  if (user.is_active === false) return { text: "Заблокирован", tone: "danger" };
-  if (user.status === UserListStatus.Inactive) return { text: "Без профиля", tone: "soft" };
+const userStatus = (user: UserList): IPortalRow["status"] => {
+  if (user.is_active === false) return { text: "Заблокирован", danger: true };
+  if (user.status === UserListStatus.Inactive) return { text: "Без профиля" };
   return undefined;
 };
 
@@ -76,7 +76,7 @@ const UsersAdmin: FC = () => {
               image: user.avatar,
               fallback: initials(user),
               meta: choiceLabel(choices.data?.roles, user.role),
-              tag: userTag(user),
+              status: userStatus(user),
             };
           })}
           empty={filtered ? "Никого не нашли. Измените поиск или фильтр." : "Участников пока нет."}

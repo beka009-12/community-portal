@@ -22,7 +22,7 @@ const Account: FC = () => {
         aside={
           <>
             <ProfileLinks />
-            <Section title="Аккаунт">
+            <Section title="Аккаунт" phoneBare>
               {/* An admin's switch, then titles and buttons only: what each one does is said in its dialog. */}
               <ShowcaseSetting />
               <SettingRow inline title="Пароль">

@@ -8,6 +8,35 @@
   gap: 12px;
   overflow-x: auto;
   padding-bottom: 8px;
+
+  // A phone: a column at a time, the next one peeking in at the edge, edge
+  // to edge. Each column as tall as its cards, not as the longest one.
+  @media (max-width: $nav - 1) {
+    grid-template-columns: none;
+    grid-auto-columns: calc(100% - 64px);
+    grid-auto-flow: column;
+    align-items: start;
+    gap: 8px;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 16px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    > .column {
+      scroll-snap-align: start;
+    }
+
+    // Snapping would pull the drag's auto-scroll back to the same column.
+    &[data-dragging] {
+      scroll-snap-type: none;
+    }
+  }
 }
 
 // A white column on the grey page, like every card; the tasks in it are grey.
@@ -805,8 +834,8 @@ $mine-tile: 20px;
   }
 }
 
-/* My tasks' filters on a phone (spec 2026-11-23): the projects' pills, one
-   sideways row of selects (the column among them), then the search. */
+/* Filters on a phone (my tasks, spec 2026-11-23; the board): one sideways
+   row of selects instead of a select per line. */
 
 .myFilters > label {
   @media (max-width: $nav - 1) {

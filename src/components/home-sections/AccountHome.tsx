@@ -75,10 +75,10 @@ const NoteBones: FC = () => (
   <ul className={kit.notes} aria-hidden="true">
     {WIDTHS.map((width) => (
       <li key={width} className={`${kit.note} ${scss.ghost}`}>
-        <span className={bone(scss.alt, scss.round)} />
+        <span className={bone(scss.round)} />
         <span className={scss.text}>
-          <span className={bone(scss.alt, scss.line)} style={{ width }} />
-          <span className={bone(scss.alt, scss.line)} style={{ width: "80%" }} />
+          <span className={bone(scss.line)} style={{ width }} />
+          <span className={bone(scss.line)} style={{ width: "80%" }} />
         </span>
       </li>
     ))}
@@ -96,8 +96,8 @@ const HomeSkeleton: FC = () => (
             <ul className={kit.teams} aria-hidden="true">
               {WIDTHS.slice(0, 2).map((width) => (
                 <li key={width} className={`${kit.named} ${kit.team} ${scss.ghost}`}>
-                  <span className={bone(scss.alt, scss.square)} />
-                  <span className={bone(scss.alt, scss.line)} style={{ width }} />
+                  <span className={bone(scss.square)} />
+                  <span className={bone(scss.line)} style={{ width }} />
                 </li>
               ))}
             </ul>

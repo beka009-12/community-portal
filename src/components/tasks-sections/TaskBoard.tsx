@@ -20,6 +20,7 @@ import form from "@/src/ui/form/form.module.scss";
 import { PlusIcon } from "@/src/ui/icons";
 import BoardColumns from "./BoardColumns";
 import TaskForm from "./TaskForm";
+import scss from "./Tasks.module.scss";
 
 const FILTERS = ["search", "type", "label", "assignee"] as const;
 
@@ -96,29 +97,32 @@ const TaskBoard: FC<ITaskBoardProps> = ({ projectId }) => {
       />
       <Toolbar>
         <PillSearch label="Поиск" placeholder="Название задачи" value={values.search} onSearch={(search) => set({ search })} />
-        <SelectPill
-          label="Тип"
-          value={values.type}
-          allLabel="Все типы"
-          options={enumOptions(TaskListType, choices.data?.task_types)}
-          onChange={(type) => set({ type })}
-        />
-        <SelectPill
-          label="Метка"
-          value={values.label}
-          allLabel="Все метки"
-          options={(labels.data ?? []).map((label) => ({ value: label, label }))}
-          onChange={(label) => set({ label })}
-        />
-        <SelectPill
-          label="Исполнитель"
-          value={values.assignee}
-          allLabel="Все исполнители"
-          options={members.flatMap(({ user }) =>
-            user?.id === undefined ? [] : [{ value: String(user.id), label: displayName(user) || "Без имени" }],
-          )}
-          onChange={(assignee) => set({ assignee })}
-        />
+        {/* One row that scrolls sideways on a phone, under the search. */}
+        <div className={scss.selects}>
+          <SelectPill
+            label="Тип"
+            value={values.type}
+            allLabel="Все типы"
+            options={enumOptions(TaskListType, choices.data?.task_types)}
+            onChange={(type) => set({ type })}
+          />
+          <SelectPill
+            label="Метка"
+            value={values.label}
+            allLabel="Все метки"
+            options={(labels.data ?? []).map((label) => ({ value: label, label }))}
+            onChange={(label) => set({ label })}
+          />
+          <SelectPill
+            label="Исполнитель"
+            value={values.assignee}
+            allLabel="Все исполнители"
+            options={members.flatMap(({ user }) =>
+              user?.id === undefined ? [] : [{ value: String(user.id), label: displayName(user) || "Без имени" }],
+            )}
+            onChange={(assignee) => set({ assignee })}
+          />
+        </div>
       </Toolbar>
       <BoardColumns projectId={projectId} filters={filters} access={access} />
       <Dialog open={creating} title="Новая задача" size="md" onClose={() => setCreating(false)}>
