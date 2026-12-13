@@ -1,0 +1,166 @@
+@use "../../../styles/portal" as *;
+
+// A labelled part of the profile: the label small and muted, its value
+// under it. Parts are spaced apart (Section's gap), not lined.
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.value {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.bio {
+  max-width: 64ch;
+  font-size: 15px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.none {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+
+  // A long address is cut short inside the card, not pushed past its edge.
+  > li {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 0 14px 0 12px;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+
+  svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+  }
+
+  span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      @include hover-wash;
+    }
+  }
+
+  @media (pointer: coarse) {
+    min-height: 44px;
+  }
+}
+
+/* Work, education, certificates: lines of a CV */
+
+.entries {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  list-style: none;
+}
+
+.entry {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+
+  b {
+    font-size: 15px;
+    font-weight: 650;
+  }
+}
+
+.place {
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.period {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.text {
+  max-width: 64ch;
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  text-wrap: pretty;
+}
+
+/* Languages */
+
+.languages {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+  gap: 16px;
+  list-style: none;
+}
+
+.language {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+
+  > span:last-child {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  b {
+    font-size: 15px;
+    font-weight: 650;
+  }
+
+  small {
+    font-size: 13px;
+    color: var(--muted);
+  }
+}

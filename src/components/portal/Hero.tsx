@@ -80,12 +80,14 @@ interface IIdentityCardProps {
   // A small muted line about the record itself (e.g. whether a person is on
   // the showcase), not part of its description.
   note?: string;
+  // Top right: the record's actions (three dots).
+  menu?: ReactNode;
 }
 
 // What a project, team or person is, on top of their page: their own
 // picture and description on a plain card. The accent stays for the
 // page's one action and for the dashboards' banners.
-export const IdentityCard: FC<IIdentityCardProps> = ({ shape, image, fallback, tags, title, body, empty, note }) => {
+export const IdentityCard: FC<IIdentityCardProps> = ({ shape, image, fallback, tags, title, body, empty, note, menu }) => {
   const src = mediaUrl(image);
   const text = body?.trim() ? body : empty;
   return (
@@ -99,6 +101,7 @@ export const IdentityCard: FC<IIdentityCardProps> = ({ shape, image, fallback, t
         {text && <p className={`${scss.identityBody} ${text === body ? "" : scss.identityEmpty}`}>{text}</p>}
         {note && <p className={scss.identityNote}>{note}</p>}
       </div>
+      {menu && <div className={scss.identityMenu}>{menu}</div>}
     </section>
   );
 };

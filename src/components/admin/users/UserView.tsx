@@ -5,6 +5,7 @@ import Link from "next/link";
 import { choiceLabel, useChoices } from "@/src/api/choices";
 import { isNotFound } from "@/src/api/errors";
 import { useMeRead } from "@/src/api/generated/endpoints/me/me";
+import { useMembersRead } from "@/src/api/generated/endpoints/members/members";
 import { useUsersRead } from "@/src/api/generated/endpoints/users/users";
 import PortalHeader from "@/src/components/portal/PortalHeader";
 import { Columns } from "@/src/components/portal/Columns";
@@ -18,7 +19,8 @@ import { formatDay } from "@/src/lib/resume-format";
 import { type ShowcaseState, showcaseState } from "@/src/lib/showcase";
 import { FormSkeleton, LoadError } from "@/src/ui/form/LoadState";
 import form from "@/src/ui/form/form.module.scss";
-import UserAccess from "./UserAccess";
+import UserActions from "./user-actions";
+import { MemberAbout, MemberResume, MemberWork } from "./user-profile";
 
 const SHOWCASE_NOTES: Record<ShowcaseState, string> = {
   live: "Виден на витрине и в поиске тимлидов.",
@@ -33,6 +35,7 @@ interface IUserViewProps {
 const UserView: FC<IUserViewProps> = ({ id }) => {
   const user = useUsersRead(id);
   const me = useMeRead();
+  const member = useMembersRead(id);
   const choices = useChoices();
 
   const back = { href: "/admin/users", label: "Участники" };
@@ -55,19 +58,58 @@ const UserView: FC<IUserViewProps> = ({ id }) => {
   const blocked = data.is_active === false;
   const showcase = showcaseState(data);
   const listed = showcase === "live";
-  // Until GET me/ answers it's unknown whose account this is: the block and
-  // delete buttons wait, so the admin never sees them on their own page.
+  // Until GET me/ answers it's unknown whose account this is: the menu
+  // waits, so the admin never sees it on their own page.
   const self = me.data?.id === id;
 
-  const aside = self ? (
-    <Section title="Это вы">
-      <p className={form.hint}>
-        Пароль и профиль меняются в <Link href="/account/profile">кабинете</Link>. Заблокировать или удалить свой аккаунт
-        отсюда нельзя.
-      </p>
-    </Section>
-  ) : (
-    me.data && data.id !== undefined && <UserAccess user={{ ...data, id: data.id }} />
+  // The API gives the profile and resume only of someone on the showcase:
+  // for anyone else members/{id}/ answers 404.
+  const profile = () => {
+    if (member.isPending) return <FormSkeleton rows={3} />;
+    if (member.isError) {
+      return isNotFound(member.error) ? (
+        <Section title="Профиль">
+          <p className={form.hint}>
+            {listed
+              ? "Профиль не загрузился. Обновите страницу."
+              : "Профиль и резюме видны здесь, только когда участник на витрине. Сейчас его там нет."}
+          </p>
+        </Section>
+      ) : (
+        <LoadError onRetry={() => void member.refetch()} />
+      );
+    }
+    return (
+      <>
+        <MemberAbout member={member.data} />
+        <MemberResume member={member.data} />
+      </>
+    );
+  };
+
+  const aside = (
+    <>
+      <Section title="Аккаунт">
+        <Facts
+          facts={[
+            { label: "Логин", value: data.username },
+            { label: "Имя", value: name || "Не указано" },
+            { label: "Email", value: data.email ? <a href={`mailto:${data.email}`}>{data.email}</a> : "Не указан" },
+            { label: "Роль", value: choiceLabel(choices.data?.roles, data.role) || "Не указана" },
+            ...(data.created_at ? [{ label: "Создан", value: formatDay(data.created_at) }] : []),
+          ]}
+        />
+      </Section>
+      {member.data && <MemberWork member={member.data} />}
+      {self && (
+        <Section title="Это вы">
+          <p className={form.hint}>
+            Пароль и профиль меняются в <Link href="/account/profile">кабинете</Link>. Заблокировать или удалить свой
+            аккаунт отсюда нельзя.
+          </p>
+        </Section>
+      )}
+    </>
   );
 
   return (
@@ -88,20 +130,9 @@ const UserView: FC<IUserViewProps> = ({ id }) => {
           title={`@${data.username}`}
           body={null}
           note={blocked ? "Войти не может. Профиль, команды и проекты сохранены." : SHOWCASE_NOTES[showcase]}
+          menu={!self && me.data && data.id !== undefined && <UserActions user={{ ...data, id: data.id }} />}
         />
-        {/* Read-only: the admin blocks, deletes or resets the password
-            (in «Доступ»), the member fills in the rest (user, 2026-11-23). */}
-        <Section title="Аккаунт" description="Профиль и резюме участник заполняет сам в кабинете.">
-          <Facts
-            facts={[
-              { label: "Логин", value: data.username },
-              { label: "Имя", value: name || "Не указано" },
-              { label: "Email", value: data.email ? <a href={`mailto:${data.email}`}>{data.email}</a> : "Не указан" },
-              { label: "Роль", value: choiceLabel(choices.data?.roles, data.role) || "Не указана" },
-              ...(data.created_at ? [{ label: "Создан", value: formatDay(data.created_at) }] : []),
-            ]}
-          />
-        </Section>
+        {profile()}
       </Columns>
     </>
   );

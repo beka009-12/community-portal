@@ -130,6 +130,15 @@ export const MenuIcon: FC = () => (
   </Icon>
 );
 
+// Three dots: a menu of actions. Filled dots read at this size, strokes don't.
+export const DotsIcon: FC = () => (
+  <Icon size={20}>
+    <circle cx="5" cy="12" r="1.25" fill="currentColor" />
+    <circle cx="12" cy="12" r="1.25" fill="currentColor" />
+    <circle cx="19" cy="12" r="1.25" fill="currentColor" />
+  </Icon>
+);
+
 export const CloseIcon: FC = () => (
   <Icon size={20}>
     <path d="M6 6l12 12M18 6 6 18" />
