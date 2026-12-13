@@ -254,6 +254,70 @@ a.crumb {
   }
 }
 
+// Falling snow: hidden unless <html> has data-snow="on" (winter, not turned
+// off in the settings) and motion isn't reduced. Each column is as tall as
+// the banner, so moving it by 100% takes its flake from above the top edge to
+// below the bottom one, whatever the banner's height; the banner clips it.
+.heroFall {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: none;
+  color: var(--accent-hover);
+  pointer-events: none;
+}
+
+.heroFallColumn {
+  position: absolute;
+  top: 0;
+  width: var(--size);
+  height: 100%;
+}
+
+.heroFallFlake {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: var(--size);
+  height: var(--size);
+}
+
+@keyframes hero-fall {
+  from {
+    translate: 0 0;
+  }
+
+  to {
+    translate: 0 calc(100% + var(--size));
+  }
+}
+
+@keyframes hero-sway {
+  from {
+    translate: calc(var(--sway) * -1) 0;
+    rotate: -20deg;
+  }
+
+  to {
+    translate: var(--sway) 0;
+    rotate: 20deg;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(:root[data-snow="on"]) .heroFall {
+    display: block;
+  }
+
+  .heroFallColumn {
+    animation: hero-fall var(--duration) linear var(--delay) infinite;
+  }
+
+  .heroFallFlake {
+    animation: hero-sway calc(var(--duration) / 3) ease-in-out var(--delay) infinite alternate;
+  }
+}
+
 .heroText {
   position: relative;
   display: flex;

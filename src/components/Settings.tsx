@@ -1,5 +1,6 @@
 import type { FC } from "react";
 import AccentPicker from "@/src/ui/AccentPicker";
+import SnowSwitch from "@/src/ui/snow-switch";
 import { ThemeCards } from "@/src/ui/ThemeSwitcher";
 import LogoutButton from "./account-sections/LogoutButton";
 import Section from "./dashboard/Section";
@@ -32,6 +33,7 @@ const Settings: FC = () => (
         </div>
         <AccentPicker />
       </div>
+      <SnowSwitch />
     </Section>
   </Columns>
 );

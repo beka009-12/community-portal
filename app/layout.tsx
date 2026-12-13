@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Onest, Unbounded } from "next/font/google";
 import { ACCENT_SCRIPT } from "@/src/lib/accent";
+import { SNOW_SCRIPT } from "@/src/lib/snow";
 import { THEME_SCRIPT } from "@/src/lib/theme";
 import { Provider } from "@/src/provider/Provider";
 import "./globals.scss";
@@ -39,8 +40,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // suppressHydrationWarning: the <head> scripts set data-theme and
-    // data-accent on <html> before React hydrates, so the attributes differ
+    // suppressHydrationWarning: the <head> scripts set data-theme,
+    // data-accent and data-snow on <html> before React hydrates, so the attributes differ
     // from the server HTML by design.
     <html
       lang="ru"
@@ -48,7 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + ACCENT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + ACCENT_SCRIPT + SNOW_SCRIPT }} />
       </head>
       <body cz-shortcut-listen="true">
         <Provider>{children}</Provider>
