@@ -32,7 +32,7 @@
 
   @media (hover: hover) {
     &:hover {
-      @include hover-wash;
+      @include hover-wash-soft;
     }
   }
 

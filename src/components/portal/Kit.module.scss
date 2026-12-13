@@ -827,7 +827,7 @@ $identity-inset: 10px;
 
   @media (hover: hover) {
     &:hover {
-      @include hover-wash;
+      @include hover-wash-soft;
     }
   }
 }
@@ -1054,7 +1054,7 @@ $identity-inset: 10px;
 
   @media (hover: hover) {
     &:hover {
-      @include hover-wash;
+      @include hover-wash-soft;
     }
   }
 }
@@ -1341,7 +1341,7 @@ $identity-inset: 10px;
 
   @media (hover: hover) {
     &:hover {
-      @include hover-wash;
+      @include hover-wash-soft;
     }
   }
 
@@ -1478,7 +1478,7 @@ $identity-inset: 10px;
 
   @media (hover: hover) {
     &:hover {
-      @include hover-wash;
+      @include hover-wash-soft;
     }
   }
 }
@@ -1498,7 +1498,7 @@ $identity-inset: 10px;
 
   @media (hover: hover) {
     &:hover {
-      @include hover-wash;
+      @include hover-wash-soft;
     }
   }
 }
