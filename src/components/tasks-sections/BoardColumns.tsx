@@ -207,7 +207,7 @@ const BoardColumns: FC<IBoardColumnsProps> = ({ projectId, filters, access }) =>
           setOverStatus(null);
         }}
       >
-        <div className={scss.board}>
+        <div className={scss.board} data-dragging={dragged ? "" : undefined}>
           {STATUSES.map((status) => (
             <TaskColumn
               key={status}
