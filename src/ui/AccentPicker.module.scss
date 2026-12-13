@@ -5,13 +5,6 @@
   container-type: inline-size;
 }
 
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 20px;
-}
-
 .picker {
   display: grid;
   grid-template-columns: repeat(4, 44px);
@@ -50,19 +43,10 @@
 }
 
 .swatch {
-  display: grid;
-  place-items: center;
   width: 32px;
   height: 32px;
   border-radius: 50%;
   background: var(--accent);
-  color: var(--on-accent);
-}
-
-.current {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-2);
 }
 
 .label {
