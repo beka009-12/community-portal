@@ -21,19 +21,25 @@ $nav: 768px;
 // A quiet control (pill, row, card, ghost button) under the pointer: the
 // whole of it changes tone, no outline (user, 2026-12-10). An inset shadow,
 // so it lies over whatever fill the control has, under its content.
-@mixin hover-wash {
-  @include on-wash;
-  box-shadow: inset 0 0 0 100vmax var(--wash);
+@mixin hover-wash($wash: var(--wash)) {
+  @include on-wash($wash);
+  box-shadow: inset 0 0 0 100vmax $wash;
+}
+
+// The same on a card or a row: a big surface takes a lighter wash, or on the
+// light theme a white card sinks below the grey page and reads as disabled.
+@mixin hover-wash-soft {
+  @include hover-wash(var(--wash-soft));
 }
 
 // What sits on the wash: muted, red and accent text go a step stronger to stay
 // readable, and --ring-wash tones the rings that cut out badges and faces in
 // the row's colour.
-@mixin on-wash {
+@mixin on-wash($wash: var(--wash)) {
   --muted: var(--text-2);
   --danger: var(--danger-on-wash);
   --accent-text: var(--accent-on-wash);
-  --ring-wash: var(--wash);
+  --ring-wash: #{$wash};
 }
 
 %button {

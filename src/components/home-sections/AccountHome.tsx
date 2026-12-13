@@ -225,7 +225,7 @@ const AccountHome: FC = () => {
     if (profileEmpty) {
       return (
         <Hero
-          rings
+          snow
           title="Заполните профиль"
           body="Пока профиль пуст, вас не видно на витрине и тимлиды не найдут вас в поиске."
           action={
@@ -239,14 +239,14 @@ const AccountHome: FC = () => {
     if (!tasksReady) return <HeroBones />;
     if (open === 0) {
       return (
-        <Hero rings title="Открытых задач нет" body="Задачи назначают на доске проекта: как только вас назначат, они появятся здесь." />
+        <Hero snow title="Открытых задач нет" />
       );
     }
     // The title alone: the columns are in «Мои задачи» right under it, the
     // due dates in the calendar by the page title (user, 2026-11-23).
     return (
       <Hero
-        rings
+        snow
         title={`${open} ${plural(open, "задача ждёт", "задачи ждут", "задач ждут")} вас${overdue.length > 0 ? `, ${overdue.length} ${plural(overdue.length, "просрочена", "просрочены", "просрочено")}` : ""}`}
       />
     );

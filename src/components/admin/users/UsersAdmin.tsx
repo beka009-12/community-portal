@@ -92,7 +92,7 @@ const UsersAdmin: FC = () => {
         stats={[
           { label: "Всего", value: count("all") },
           { label: "На витрине", value: stats.data?.members_count },
-          { label: "Без профиля", value: count("noProfile"), hot: Boolean(count("noProfile")) },
+          { label: "Без профиля", value: count("noProfile") },
           { label: "Заблокированы", value: count("blocked") },
         ]}
       />

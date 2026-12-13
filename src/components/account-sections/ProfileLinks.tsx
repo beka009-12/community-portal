@@ -168,7 +168,7 @@ const ProfileLinks: FC = () => {
   const me = useMeRead();
 
   return (
-    <Section title="Ссылки" description="Клиенты переходят по ним с вашей карточки. Пустые не показываются." phoneBare>
+    <Section title="Ссылки" bare>
       {me.isPending ? (
         <FormSkeleton rows={3} />
       ) : me.isError ? (

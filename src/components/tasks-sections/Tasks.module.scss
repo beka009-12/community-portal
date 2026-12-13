@@ -98,7 +98,7 @@
 
   @media (hover: hover) {
     &:hover {
-      @include hover-wash;
+      @include hover-wash-soft;
     }
   }
 }
@@ -580,7 +580,7 @@ $mine-tile: 20px;
     // From the title's cell: on the row itself it would count as a cell and
     // push the columns.
     tbody tr:hover:has(.mineLink) {
-      @include on-wash;
+      @include on-wash(var(--wash-soft));
 
       > .mineTitle::before {
         content: "";
@@ -588,7 +588,7 @@ $mine-tile: 20px;
         inset: 0;
         z-index: -1;
         border-radius: var(--radius-item);
-        background: var(--wash);
+        background: var(--wash-soft);
       }
     }
   }

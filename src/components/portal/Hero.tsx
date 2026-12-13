@@ -1,32 +1,21 @@
 import type { FC, ReactNode } from "react";
 import Image from "next/image";
 import { mediaUrl } from "@/src/lib/media";
+import HeroSnow from "./hero-snow";
 import scss from "./Kit.module.scss";
 
 interface IHeroProps {
   title?: string;
   body?: string;
   action?: ReactNode;
-  // The overview's banner: rings in the corner, as in the mockup.
-  rings?: boolean;
+  // The dashboards' banner: snowflakes on the right.
+  snow?: boolean;
 }
 
-// A step off the accent fill in the banner's corner: decoration only. The
-// view box takes in the outer ring's stroke, or its edge is cut straight.
-export const HeroRings: FC = () => (
-  <svg className={scss.heroRings} width="260" height="260" viewBox="-4 -4 208 208" aria-hidden="true">
-    <g fill="none" stroke="currentColor" strokeWidth="18">
-      <circle cx="100" cy="100" r="30" />
-      <circle cx="100" cy="100" r="62" />
-      <circle cx="100" cy="100" r="94" />
-    </g>
-  </svg>
-);
-
 // The accent banner on top of a dashboard: what needs doing now.
-const Hero: FC<IHeroProps> = ({ title, body, action, rings = false }) => (
+const Hero: FC<IHeroProps> = ({ title, body, action, snow = false }) => (
   <section className={scss.hero}>
-    {rings && <HeroRings />}
+    {snow && <HeroSnow />}
     <div className={scss.heroText}>
       {title && <h2 className={scss.heroTitle}>{title}</h2>}
       {body && <p className={scss.heroBody}>{body}</p>}
@@ -38,7 +27,7 @@ const Hero: FC<IHeroProps> = ({ title, body, action, rings = false }) => (
 // The banner while its words load: faint bars in the text's own colour.
 export const HeroBones: FC = () => (
   <section className={scss.hero} aria-hidden="true">
-    <HeroRings />
+    <HeroSnow />
     <div className={scss.heroText}>
       <span className={`${scss.heroBone} ${scss.heroBoneTitle}`} style={{ width: "62%" }} />
       <span className={scss.heroBone} style={{ width: "88%" }} />

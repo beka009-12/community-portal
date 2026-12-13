@@ -3,7 +3,6 @@
 import type { FC } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { positionLabels, useChoices } from "@/src/api/choices";
 import type { MemberShort } from "@/src/api/generated/models";
 import type { IMembership } from "@/src/lib/membership";
 import { mediaUrl } from "@/src/lib/media";
@@ -24,10 +23,9 @@ interface IMemberCardsProps {
 const rank = (member: Member, meId: number | undefined): number =>
   member.role === "Team_Lead" ? 0 : member.user.id === meId ? 1 : 2;
 
-// The roster of a team or project: a card per person, face and name on the
-// left, what they do under the name.
+// The roster of a team or project: a card per person, face and name; the
+// lead is marked under the name, everyone else is just a name.
 const MemberCards: FC<IMemberCardsProps> = ({ members, meId, empty, href }) => {
-  const choices = useChoices();
   const people = members
     .filter((member): member is Member => member.user?.id !== undefined)
     .sort((a, b) => rank(a, meId) - rank(b, meId));
@@ -39,7 +37,6 @@ const MemberCards: FC<IMemberCardsProps> = ({ members, meId, empty, href }) => {
         const name = displayName(user);
         const src = mediaUrl(user.avatar);
         const lead = role === "Team_Lead";
-        const position = positionLabels(choices.data?.positions, user);
         const body = (
           <>
             <span className={`${scss.avatar} ${scss.cardAvatar}`} aria-hidden="true">
@@ -50,11 +47,9 @@ const MemberCards: FC<IMemberCardsProps> = ({ members, meId, empty, href }) => {
                 {name || "Без имени"}
                 {user.id === meId && <span className={scss.you}> (вы)</span>}
               </span>
-              {(lead || position) && (
+              {lead && (
                 <span className={scss.meta}>
-                  {lead && <span className={scss.leadText}>Тимлид</span>}
-                  {lead && position && ", "}
-                  {position}
+                  <span className={scss.leadText}>Тимлид</span>
                 </span>
               )}
             </span>

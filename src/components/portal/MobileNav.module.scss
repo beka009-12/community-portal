@@ -73,7 +73,7 @@
   }
 }
 
-// The avatar sits in the same 44px target; the current page rings it.
+// The avatar sits in the same 44px target, unmarked on its own page too.
 .face {
   display: grid;
   place-items: center;
@@ -96,12 +96,6 @@
   &:has(img) {
     outline: 1px solid var(--image-edge);
     outline-offset: -1px;
-  }
-
-  .round[aria-current="page"] & {
-    box-shadow:
-      0 0 0 2px var(--surface),
-      0 0 0 4px var(--text);
   }
 }
 
@@ -240,7 +234,7 @@
 
   @media (hover: hover) {
     &:hover {
-      @include hover-wash;
+      @include hover-wash-soft;
     }
   }
 

@@ -114,7 +114,7 @@
   // The chosen one keeps its ring under the pointer.
   @media (hover: hover) {
     &:not([aria-pressed="true"]):hover {
-      @include hover-wash;
+      @include hover-wash-soft;
     }
   }
 

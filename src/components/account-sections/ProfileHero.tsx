@@ -4,17 +4,16 @@ import { type ChangeEvent, type FC, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { positionLabels, useChoices } from "@/src/api/choices";
 import { toFormFailure } from "@/src/api/errors";
 import { getMeReadQueryKey, useMeRead } from "@/src/api/generated/endpoints/me/me";
 import type { Me } from "@/src/api/generated/models";
 import { removeAvatar, uploadAvatar } from "@/src/api/me";
 import { mediaUrl } from "@/src/lib/media";
 import { displayName, initials } from "@/src/lib/people";
-import { type ShowcaseState, showcaseState } from "@/src/lib/showcase";
+import { showcaseState } from "@/src/lib/showcase";
 import { avatarError } from "@/src/lib/validation/account";
 import { IMAGE_ACCEPT } from "@/src/lib/validation/form";
-import { HeroRings } from "@/src/components/portal/Hero";
+import HeroSnow from "@/src/components/portal/hero-snow";
 import { LoadError } from "@/src/ui/form/LoadState";
 import { PencilIcon } from "@/src/ui/icons";
 import AvatarDialog from "./AvatarDialog";
@@ -32,14 +31,6 @@ function gapsOf(me: Me): string[] {
   return gaps;
 }
 
-// What exactly is missing, the gaps card beside it says. Where a hidden admin
-// turns the card on, the page's description says (profile/page.tsx).
-const VISIBILITY: Record<ShowcaseState, string> = {
-  live: "Виден на витрине",
-  incomplete: "Заполните профиль",
-  hidden: "Скрыт с витрины",
-};
-
 interface ICardProps {
   me: Me;
 }
@@ -47,7 +38,6 @@ interface ICardProps {
 const Card: FC<ICardProps> = ({ me }) => {
   const queryClient = useQueryClient();
   const router = useRouter();
-  const choices = useChoices();
   const upload = useMutation({ mutationFn: uploadAvatar });
   const [error, setError] = useState<string | null>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -55,8 +45,8 @@ const Card: FC<ICardProps> = ({ me }) => {
   const [source, setSource] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const src = mediaUrl(me.avatar);
-  const showcase = showcaseState(me);
-  const gaps = showcase === "hidden" ? [] : gapsOf(me);
+  // A card hidden by the admin's switch has nothing to fill in for clients.
+  const gaps = showcaseState(me) === "hidden" ? [] : gapsOf(me);
 
   useEffect(() => {
     if (!source) return;
@@ -118,7 +108,7 @@ const Card: FC<ICardProps> = ({ me }) => {
 
   return (
     <section className={scss.ProfileHero} aria-label="Ваша карточка на витрине">
-      <HeroRings />
+      <HeroSnow />
       <button
         type="button"
         className={scss.avatar}
@@ -149,11 +139,6 @@ const Card: FC<ICardProps> = ({ me }) => {
 
       <div className={scss.identity}>
         <h1 className={scss.name}>{displayName(me)}</h1>
-        <p className={scss.position}>{positionLabels(choices.data?.positions, me) || "Направление не выбрано"}</p>
-        <p className={scss.status} data-live={showcase === "live"}>
-          <span className={scss.dot} aria-hidden="true" />
-          {VISIBILITY[showcase]}
-        </p>
         {error && !dialogOpen && (
           <p role="alert" className={scss.error}>
             {error}
@@ -183,11 +168,10 @@ const ProfileHero: FC = () => {
   if (me.isPending) {
     return (
       <section className={scss.ProfileHero} aria-busy="true" aria-label="Загрузка">
-        <HeroRings />
+        <HeroSnow />
         <span className={`${scss.avatar} ${scss.placeholder}`} />
         <div className={scss.identity}>
           <span className={scss.line} />
-          <span className={`${scss.line} ${scss.lineShort}`} />
         </div>
       </section>
     );

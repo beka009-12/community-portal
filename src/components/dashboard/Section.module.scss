@@ -14,26 +14,35 @@
   }
 }
 
-// Straight on the page on a phone: its title over the content, no card.
-// What it holds sits on the grey page, so it takes the page's white fills.
+// Straight on the page: its title over the content, no card. What it holds
+// sits on the grey page, so it takes the page's white fills.
+@mixin bare {
+  --fill: var(--surface);
+  --fill-alt: var(--surface-2);
+  gap: 12px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+
+  .head {
+    padding-inline: 4px;
+  }
+
+  // Its settings' wells go white on the grey page; buttons in them, grey.
+  .setting {
+    --fill: var(--surface-2);
+    background: var(--surface);
+  }
+}
+
+.bare {
+  @include bare;
+}
+
+// Only on a phone (a carousel); a card on wider screens.
 .phoneBare {
   @media (max-width: $nav - 1) {
-    --fill: var(--surface);
-    --fill-alt: var(--surface-2);
-    gap: 12px;
-    padding: 0;
-    border-radius: 0;
-    background: none;
-
-    .head {
-      padding-inline: 4px;
-    }
-
-    // Its settings' wells go white on the grey page; buttons in them, grey.
-    .setting {
-      --fill: var(--surface-2);
-      background: var(--surface);
-    }
+    @include bare;
   }
 }
 
@@ -125,6 +134,56 @@
 .settingTitle {
   font-size: 15px;
   font-weight: 650;
+}
+
+// The whole well opens its dialog; on the right, a tile with its mark, as
+// the link rows have.
+.settingButton {
+  flex-wrap: nowrap;
+  width: 100%;
+  min-height: 68px;
+  padding-block: 12px;
+  padding-inline-end: 12px;
+  border: 0;
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+
+  @media (hover: hover) {
+    &:enabled:hover {
+      @include hover-wash-soft;
+    }
+
+    &:enabled:hover .settingIcon {
+      color: var(--text);
+    }
+  }
+
+  &[data-tone="danger"] {
+    color: var(--danger);
+
+    .settingIcon {
+      color: var(--danger);
+    }
+  }
+}
+
+.settingIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--fill);
+  color: var(--muted);
+  transition: color 0.15s ease;
 }
 
 .settingControl {

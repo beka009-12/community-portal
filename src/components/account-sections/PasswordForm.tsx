@@ -4,18 +4,20 @@ import { type FC, type FormEvent, useState } from "react";
 import { endSessionAfterPasswordChange } from "@/src/actions/auth";
 import { toFormFailure, type FormFailure } from "@/src/api/errors";
 import { useMePasswordCreate, useMeRead } from "@/src/api/generated/endpoints/me/me";
+import SettingButton from "@/src/components/dashboard/setting-button";
 import { parsePasswordChange } from "@/src/lib/validation/account";
 import Dialog from "@/src/ui/Dialog";
 import Field from "@/src/ui/form/Field";
 import FormActions from "@/src/ui/form/FormActions";
 import scss from "@/src/ui/form/form.module.scss";
+import { ChevronRightIcon } from "@/src/ui/icons";
 
 const FIELDS = ["old_password", "new_password", "new_password_repeat"] as const;
 type PasswordField = (typeof FIELDS)[number];
 
 const NO_ERRORS: FormFailure = { fieldErrors: {} };
 
-// Folded into one button until it's needed: most visits don't change it.
+// Folded into one row until it's needed: most visits don't change it.
 const PasswordForm: FC = () => {
   const me = useMeRead();
   const change = useMePasswordCreate();
@@ -58,15 +60,7 @@ const PasswordForm: FC = () => {
 
   return (
     <>
-      <button
-        type="button"
-        className={`${scss.button} ${scss.buttonGhost}`}
-        aria-haspopup="dialog"
-        aria-label="Сменить пароль"
-        onClick={() => setOpen(true)}
-      >
-        Сменить
-      </button>
+      <SettingButton title="Сменить пароль" icon={<ChevronRightIcon />} onClick={() => setOpen(true)} />
       <Dialog
         open={open}
         title="Смена пароля"

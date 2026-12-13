@@ -278,6 +278,9 @@ $accents: (
   // _portal.scss). Slate, not a thinned black, which looked dirty on white;
   // any lighter and a white pill melts into the grey page.
   --wash: rgba(60, 84, 116, 0.16);
+  // Lighter, for cards and rows (hover-wash-soft): under --wash a white
+  // card went darker than the page around it.
+  --wash-soft: rgba(60, 84, 116, 0.06);
 }
 
 @mixin dark-neutrals {
@@ -291,6 +294,7 @@ $accents: (
   --line: #2a323c;
   --line-strong: #3a434e;
   --wash: rgba(238, 242, 246, 0.08);
+  --wash-soft: rgba(238, 242, 246, 0.06);
 }
 
 @mixin dark-tokens {

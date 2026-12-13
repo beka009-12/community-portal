@@ -31,7 +31,7 @@
 
   @media (hover: hover) {
     &:hover:not(:disabled) {
-      @include hover-wash;
+      @include hover-wash-soft;
     }
   }
 
@@ -61,7 +61,7 @@
 
   @media (hover: hover) {
     &:hover {
-      @include hover-wash;
+      @include hover-wash-soft;
     }
   }
 
@@ -277,7 +277,7 @@
 .cardLink {
   @media (hover: hover) {
     &:hover {
-      @include hover-wash;
+      @include hover-wash-soft;
     }
   }
 }

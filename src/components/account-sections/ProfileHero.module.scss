@@ -128,7 +128,7 @@
   }
 }
 
-// Over the rings, which sit behind everything.
+// Over the snowflakes, which sit behind everything.
 .identity,
 .gaps {
   position: relative;
@@ -148,43 +148,6 @@
   line-height: 1.05;
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
-}
-
-.position {
-  font-size: 17px;
-  font-weight: 500;
-  color: var(--on-accent-2);
-
-  @media (max-width: $phone) {
-    font-size: 15px;
-  }
-}
-
-// Solid dot: on the showcase now; a ring: not yet.
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 6px;
-  padding: 6px 12px 6px 10px;
-  border-radius: 999px;
-  background: var(--surface);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.4;
-  color: var(--text);
-}
-
-.dot {
-  flex: none;
-  width: 9px;
-  height: 9px;
-  border: 2px solid var(--text);
-  border-radius: 50%;
-
-  .status[data-live="true"] & {
-    background: var(--text);
-  }
 }
 
 .error {
@@ -245,9 +208,4 @@
   height: 28px;
   border-radius: 8px;
   background: var(--accent-hover);
-}
-
-.lineShort {
-  width: min(180px, 50%);
-  height: 16px;
 }

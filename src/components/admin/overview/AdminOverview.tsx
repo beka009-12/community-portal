@@ -51,7 +51,7 @@ interface ILead {
 function requestsBanner(fresh: number, reviewing: number) {
   const waiting = fresh + reviewing;
   if (waiting === 0) {
-    return { title: "Все заявки разобраны", body: "Новые заявки приходят с формы на сайте и появятся здесь.", href: null };
+    return { title: "Все заявки разобраны", body: undefined, href: null };
   }
   const parts = [
     fresh > 0 ? `${fresh} ${plural(fresh, "новая", "новые", "новых")}` : "",
@@ -152,7 +152,7 @@ const AdminOverview: FC = () => {
   const aside = (
     <>
       {/* A phone opens the requests from its top bar. */}
-      <Section title="Последние заявки" description="С формы на сайте, новые сверху" className={scss.wideOnly}>
+      <Section title="Последние заявки" bare className={scss.wideOnly}>
         {latest.isPending ? (
           <RowBones rows={3} />
         ) : requests.length === 0 ? (
@@ -194,7 +194,7 @@ const AdminOverview: FC = () => {
       <Columns aside={aside}>
         {banner ? (
           <Hero
-            rings
+            snow
             title={banner.title}
             body={banner.body}
             action={
@@ -206,7 +206,7 @@ const AdminOverview: FC = () => {
             }
           />
         ) : fresh.isError || reviewing.isError ? (
-          <Hero rings title="Заявки не загрузились" body="Нажмите «Повторить» над баннером." />
+          <Hero snow title="Заявки не загрузились" body="Нажмите «Повторить» над баннером." />
         ) : (
           <HeroBones />
         )}
